@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매물 상세 · 지족공인중개사사무소</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Poppins","Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif; color:#0f1b2d; background:#fff; }
+  a { color:inherit; text-decoration:none; }
+  header { display:flex; justify-content:space-between; gap:12px; padding:20px clamp(16px,4vw,56px); border-bottom:1px solid #d9dad6; }
+  header b { font-size:19px; } header span { font-size:14px; color:#9a7a2e; font-weight:600; }
+  main { max-width:1240px; margin:0 auto; padding:28px clamp(16px,4vw,56px) 72px; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:start; }
+  .big { aspect-ratio:16/10; background-size:cover; position:relative; }
+  .big em { position:absolute; left:12px; bottom:12px; font-style:normal; font-size:12px; color:#fff; background:rgba(9,27,60,.7); padding:5px 10px; }
+  .thumbs { margin-top:8px; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .thumbs button { aspect-ratio:4/3; border:0; background-size:cover; cursor:pointer; opacity:.55; }
+  .thumbs button.on { opacity:1; outline:2px solid #0f2f66; }
+  h2 { margin:40px 0 0; font-size:17px; padding-bottom:12px; border-bottom:1px solid #0f1b2d; }
+  .spec { display:grid; grid-template-columns:repeat(2,110px 1fr); font-size:14px; }
+  .spec dt, .spec dd { padding:13px 4px; border-bottom:1px solid #d9dad6; } .spec dt { color:#8a8f98; }
+  .text { margin-top:16px; line-height:1.9; color:#4a5568; font-size:15px; word-break:keep-all; }
+  .map { margin-top:16px; height:260px; background:#eceee9; display:flex; align-items:center; justify-content:center; font-size:14px; color:#6b7280; text-align:center; line-height:1.8; }
+  .who { border-top:1px solid #d9dad6; padding-top:18px; }
+  aside { position:sticky; top:24px; border-top:1px solid #0f1b2d; padding-top:22px; }
+  .kind { font-size:13px; font-weight:600; color:#9a7a2e; }
+  h1 { margin-top:8px; font-family:"Playfair Display","Noto Serif KR","AppleMyungjo",serif; font-weight:500; font-size:clamp(24px,2.6vw,34px); line-height:1.4; word-break:keep-all; }
+  .price { margin-top:14px; font-size:24px; font-weight:600; }
+  .who { margin-top:24px; font-size:14px; color:#4a5568; }
+  .ask { display:flex; justify-content:space-between; margin-top:14px; padding:17px 20px; background:#0f2f66; color:#fff; font-weight:600; }
+  .call { margin-top:16px; font-size:14px; color:#6b7280; } .call a { font-weight:600; color:#0f1b2d; }
+  footer { max-width:1240px; margin:0 auto; padding:24px clamp(16px,4vw,56px) 40px; border-top:1px solid #d9dad6; }
+  .office { font-size:13px; line-height:1.9; color:#6b7280; }
+  .note { margin-top:14px; font-size:12px; color:#8a8f98; }
+  @media (max-width:860px){ main { grid-template-columns:1fr; } aside { position:static; order:-1; } .spec { grid-template-columns:110px 1fr; } }
+</style></head><body>
+<header><a href="draft-all.html" class="back"><b>← 매물 목록</b></a><span>문의전화 042-822-8924</span></header>
+<main>
+  <div>
+    <div class="big"><em>예시 이미지</em></div>
+    <div class="thumbs"></div>
+    <h2>매물 정보</h2><dl class="spec"></dl>
+    <h2>상세 설명</h2><p class="text">이곳에는 담당자가 쓴 매물 설명이 들어갑니다. 위치의 장점, 주변 상권이나 학군, 현재 임차 현황, 협의 가능한 조건 등을 적습니다.</p>
+    <h2>위치</h2><div class="map">네이버 지도 자리 (연결 전)<br>대략적인 위치로 표시됩니다</div>
+  </div>
+  <aside>
+    <p class="kind"></p><h1></h1><p class="price"></p>
+    <p class="who"></p>
+    <a class="ask" href="draft-contact.html">상담 남기기<span>→</span></a>
+    <p class="call">전화 상담 <a href="tel:0428228924">042-822-8924</a></p>
+  </aside>
+</main>
+<footer>
+    <div class="office">지족공인중개사사무소 · 대표 조익현<br>대전 유성구 은구비로 31 상가동 103호<br>042-822-8924 · 010-9860-6256<br>중개사무소 등록번호 (확인 후 입력)</div>
+    <p class="note">예시 매물입니다. 실제 정보가 아닙니다.</p>
+</footer>
+<script>
+  const data = [{"id": 0, "cat": "shop", "kind": "상가 · 임대", "title": "지족역 대로변 1층 상가", "info": "전용 ○○㎡ · 1층 · 주차 가능", "price": "보증금 ○,○○○ / 월 ○○○", "img": "bg-building.jpg", "pos": "30% 90%"}, {"id": 1, "cat": "shop", "kind": "빌딩 · 매매", "title": "은구비로 근린생활 빌딩", "info": "대지 ○○○㎡ · 지상 ○층 · 승강기", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "62% 30%"}, {"id": 2, "cat": "shop", "kind": "상가 · 임대", "title": "대형 매장 임대 자리", "info": "전용 ○○○㎡ · 1~2층 · 층고 ○m", "price": "보증금 · 월세 협의", "img": "lobby.jpg", "pos": "50% 50%"}, {"id": 3, "cat": "apt", "kind": "아파트 · 매매", "title": "열매마을 ○단지", "info": "전용 84㎡ · ○층 · 남향", "price": "매매 ○억 ○,○○○", "img": "lobby.jpg", "pos": "80% 60%"}, {"id": 4, "cat": "apt", "kind": "아파트 · 전세", "title": "노은동 ○○아파트", "info": "전용 59㎡ · ○층 · 즉시 입주", "price": "전세 ○억 ○,○○○", "img": "lobby.jpg", "pos": "20% 60%"}, {"id": 5, "cat": "land", "kind": "토지 · 매매", "title": "유성구 근린생활 용지", "info": "○○○㎡ · ○○지역 · 도로 접함", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "85% 75%"}, {"id": 6, "cat": "shop", "kind": "빌딩 · 매매", "title": "예시 빌딩 매물 4", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 7, "cat": "shop", "kind": "상가 · 매매", "title": "예시 상가 매물 5", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 8, "cat": "shop", "kind": "상가 · 임대", "title": "예시 상가 매물 6", "info": "전용 ○○㎡ · ○층", "price": "보증금 ○,○○○ / 월 ○○○", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 9, "cat": "shop", "kind": "빌딩 · 매매", "title": "예시 빌딩 매물 7", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 10, "cat": "shop", "kind": "상가 · 매매", "title": "예시 상가 매물 8", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 11, "cat": "shop", "kind": "상가 · 임대", "title": "예시 상가 매물 9", "info": "전용 ○○㎡ · ○층", "price": "보증금 ○,○○○ / 월 ○○○", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 12, "cat": "shop", "kind": "빌딩 · 매매", "title": "예시 빌딩 매물 10", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 13, "cat": "shop", "kind": "상가 · 매매", "title": "예시 상가 매물 11", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 14, "cat": "shop", "kind": "상가 · 임대", "title": "예시 상가 매물 12", "info": "전용 ○○㎡ · ○층", "price": "보증금 ○,○○○ / 월 ○○○", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 15, "cat": "apt", "kind": "아파트 · 월세", "title": "예시 아파트 매물 3", "info": "전용 ○○㎡ · ○층", "price": "보증금 ○,○○○ / 월 ○○", "img": "lobby.jpg", "pos": "50% 50%"}, {"id": 16, "cat": "apt", "kind": "아파트 · 월세", "title": "예시 아파트 매물 4", "info": "전용 ○○㎡ · ○층", "price": "보증금 ○,○○○ / 월 ○○", "img": "lobby.jpg", "pos": "50% 50%"}, {"id": 17, "cat": "land", "kind": "토지 · 매매", "title": "예시 토지 매물 2", "info": "○○○㎡", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 80%"}], $ = s => document.querySelector(s);
+  const d = data[+new URLSearchParams(location.search).get('id')] || data[0];
+  const [cat, deal] = d.kind.split(' · ');
+  $('.kind').textContent = d.kind; $('h1').textContent = d.title; $('.price').textContent = d.price;
+  $('.who').textContent = d.cat === 'apt' ? '담당 · 아파트 전문 담당' : '담당 · 대표 조익현';
+  $('.back').href = 'draft-all.html?cat=' + d.cat;
+  $('.ask').href = 'draft-contact.html?id=' + d.id;
+  const rows = d.cat === 'land'
+    ? [['소재지','대전 유성구 ○○동'],['거래 형태',deal],['가격',d.price],['면적','○○○㎡'],['지목','○○'],['용도지역','○○지역']]
+    : [['소재지','대전 유성구 ○○동'],['거래 형태',deal],['가격',d.price],['종류',cat],['전용면적','○○㎡'],['해당층 / 총층','○층 / ○층'],['방 / 욕실','○ / ○'],['방향','○향'],['입주 가능일','협의'],['주차','○대'],['관리비','월 ○○만원'],['사용승인일','○○○○년 ○월']];
+  $('.spec').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const shots = [d.pos, '20% 40%', '50% 70%', '80% 50%'], big = $('.big');
+  const show = i => { big.style.backgroundImage = `url(assets/${d.img})`; big.style.backgroundPosition = shots[i]; [...$('.thumbs').children].forEach((b, n) => b.classList.toggle('on', n === i)); };
+  $('.thumbs').innerHTML = shots.map((p, i) => `<button type="button" aria-label="사진 ${i + 1}" style="background-image:url(assets/${d.img});background-position:${p}"></button>`).join('');
+  [...$('.thumbs').children].forEach((b, i) => b.onclick = () => show(i));
+  show(0);
+</script>
+</body></html>
