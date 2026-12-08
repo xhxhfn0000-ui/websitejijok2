@@ -22,9 +22,22 @@ $want  = clean($in['want'] ?? '', 20);
 $area  = clean($in['area'] ?? '', 60);
 $listingId = (int)($in['listing_id'] ?? 0) ?: null;
 
-if ($name === '') json_out(['error' => '이름을 적어 주세요.'], 422);
-if (!preg_match('/^0\d{8,10}$/', $digits)) json_out(['error' => '연락처를 다시 확인해 주세요. (예: 010-1234-5678)'], 422);
-if (empty($in['agree'])) json_out(['error' => '개인정보 수집·이용에 동의해 주세요.'], 422);
+// 매물의뢰 폼의 '원하는 일'은 네 가지만 받음. 그 밖의 값은 비움
+if (!in_array($want, ['팔고', '임대 놓고', '사고', '빌리고'], true)) $want = '';
+
+// field: 화면에서 어느 칸이 잘못됐는지 표시하는 데 씀
+if ($name === '') json_out(['error' => '이름을 적어 주세요.', 'field' => 'name'], 422);
+if (!preg_match('/^0\d{8,10}$/', $digits)) json_out(['error' => '연락처를 다시 확인해 주세요. (예: 010-1234-5678)', 'field' => 'phone'], 422);
+if (empty($in['agree'])) json_out(['error' => '개인정보 수집·이용에 동의해 주세요.', 'field' => 'agree'], 422);
+
+// 신청 종류 이름(문자 머리말). 관리자 목록(admin/inquiries.php)도 같은 기준으로 나눔
+function inquiry_label(?int $listingId, string $want): string
+{
+    if ($listingId) return '매물 문의';
+    if (in_array($want, ['팔고', '임대 놓고'], true)) return '매물의뢰·내놓음';
+    if (in_array($want, ['사고', '빌리고'], true)) return '매물의뢰·찾음';
+    return '상담신청';
+}
 
 try {
     migrate();
@@ -44,9 +57,9 @@ try {
         ->execute([$listingId, $title, $name, $phone, $kind, $want, $area, $memo, $ip, now()]);
     $id = (int)db()->lastInsertId();
 
-    // 문자 내용: 누가, 어떤 매물/어떤 일로, 연락처
+    // 문자 내용: 어떤 신청인지, 누가, 어떤 매물/어떤 일로, 연락처
     $about = $title !== '' ? "매물: $title" : trim(($area !== '' ? "$area " : '') . $kind . ($want !== '' ? " $want 싶음" : ''));
-    $text = "[지족 상담신청]\n$name " . $phone . ($about !== '' ? "\n$about" : '') . ($memo !== '' ? "\n" . mb_substr($memo, 0, 60) : '');
+    $text = '[지족 ' . inquiry_label($listingId, $want) . "]\n$name ". $phone . ($about !== '' ? "\n$about" : '') . ($memo !== '' ? "\n" . mb_substr($memo, 0, 60) : '');
     $site = rtrim((string)(config()['site_url'] ?? ''), '/');
     if ($site !== '') $text .= "\n$site/admin/inquiries.php";
     $sms = send_sms($text);
