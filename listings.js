@@ -35,7 +35,8 @@ const SAMPLE_LISTINGS = [
 window.LISTINGS = [];
 window.LISTINGS_SOURCE = '';
 window.KAKAO_KEY = '';
-const isLocalTest = location.protocol === 'file:' || ['localhost', '127.0.0.1', ''].includes(location.hostname);
+// 내 컴퓨터나 GitHub Pages 시안 주소에서는 예시 매물을 보여줌 (실제 도메인에서는 숨김)
+const isLocalTest = location.protocol === 'file:' || ['localhost', '127.0.0.1', ''].includes(location.hostname) || location.hostname.endsWith('.github.io');
 
 // 매물 불러오기. 각 페이지는 listingsReady.then(...) 안에서 그림
 window.listingsReady = (async () => {
