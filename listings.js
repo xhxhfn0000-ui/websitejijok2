@@ -34,6 +34,7 @@ const SAMPLE_LISTINGS = [
 
 window.LISTINGS = [];
 window.LISTINGS_SOURCE = '';
+window.KAKAO_KEY = '';
 const isLocalTest = location.protocol === 'file:' || ['localhost', '127.0.0.1', ''].includes(location.hostname);
 
 // 매물 불러오기. 각 페이지는 listingsReady.then(...) 안에서 그림
@@ -42,13 +43,58 @@ window.listingsReady = (async () => {
     const r = await fetch('api/listings.php', { cache: 'no-store' });
     const j = r.ok && (r.headers.get('content-type') || '').includes('json') ? await r.json() : null;
     if (j && Array.isArray(j.listings) && (j.listings.length || !isLocalTest)) {
-      LISTINGS = j.listings; LISTINGS_SOURCE = 'server';
+      LISTINGS = j.listings; LISTINGS_SOURCE = 'server'; KAKAO_KEY = j.kakao_key || '';
       return LISTINGS;
     }
   } catch (e) { /* 서버가 없으면 아래로 */ }
   if (isLocalTest) { LISTINGS = SAMPLE_LISTINGS; LISTINGS_SOURCE = 'sample'; }
   return LISTINGS;
 })();
+
+// 지도: 매물의 대략 위치. 서버 매물은 저장된 좌표, 예시 매물은 지족동 주변에 흩어 놓은 점
+window.listingSpot = d => d.lat != null && d.lng != null ? [d.lat, d.lng]
+  : LISTINGS_SOURCE === 'sample' ? [36.3800 + ((d.id * 37) % 11 - 5) * .0011, 127.3185 + ((d.id * 53) % 13 - 6) * .0012] : null;
+// 카카오 지도 SDK 불러오기(키가 없으면 실패). 한 번만 불러옴
+let kakaoLoading;
+window.loadKakaoMaps = () => kakaoLoading ||= new Promise((ok, fail) => {
+  if (!KAKAO_KEY) return fail(new Error('no key'));
+  const s = document.createElement('script');
+  s.src = 'https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=clusterer&appkey=' + encodeURIComponent(KAKAO_KEY);
+  s.onload = () => kakao.maps.load(() => ok(kakao.maps));
+  s.onerror = () => fail(new Error('load failed'));
+  document.head.appendChild(s);
+});
+
+// 지도 말풍선: 위 칸은 면적(없으면 종류), 아래 칸은 거래 · 가격
+window.listingPin = (d, href) => {
+  if (!document.getElementById('pin-style')) {
+    const css = document.createElement('style'); css.id = 'pin-style';
+    css.textContent = `
+      .pin { display:block; position:relative; margin-bottom:8px; min-width:62px; text-align:center; text-decoration:none; background:#fff; border:1.5px solid #0f2f66; border-radius:9px; box-shadow:0 3px 8px rgba(9,27,60,.22); font-family:inherit; line-height:1.3; white-space:nowrap; }
+      .pin small { display:block; padding:2px 8px; background:#0f2f66; color:#fff; font-size:11px; font-weight:600; border-radius:7px 7px 0 0; }
+      .pin b { display:block; padding:3px 9px 4px; color:#0f1b2d; font-size:13px; font-weight:700; }
+      .pin::after { content:""; position:absolute; left:50%; bottom:-7px; width:10px; height:10px; margin-left:-5px; background:#fff; border:solid #0f2f66; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+      .pin-side { padding-left:36px; }
+      .pin-side .pin { margin-bottom:0; cursor:pointer; }
+      .pin-side .pin::after { left:-1px; bottom:auto; top:50%; margin-top:-5px; border-width:0 0 1.5px 1.5px; }
+      .pin-side .pin:hover { border-color:#9a7a2e; }
+      .pin-side .pin:hover small { background:#9a7a2e; }
+      .pin-side .pin:hover::after { border-color:#9a7a2e; }
+      .pin.on, .pin:is(a):hover { border-color:#9a7a2e; }
+      .pin.on small, .pin:is(a):hover small { background:#9a7a2e; }
+      .pin.on::after, .pin:is(a):hover::after { border-color:#9a7a2e; }`;
+    document.head.appendChild(css);
+  }
+  const spec = (d.specs || []).find(([k]) => k.includes('면적'));
+  const area = ((spec ? spec[1] : '') + ' ' + (d.info || '')).match(/[\d,.○]+\s*㎡/);
+  const deal = listingKind(d).split(' · ')[1];
+  const price = String(d.price || '').replace(/매매|전세|월세|임대|보증금|월/g, '').replace(/\s*\/\s*/, '/').trim();
+  const el = document.createElement(href ? 'a' : 'div');
+  el.className = 'pin';
+  if (href) el.href = href;
+  el.innerHTML = `<small>${escHtml(area ? area[0] : d.type)}</small><b>${escHtml(deal[0])} ${escHtml(price || '문의')}</b>`;
+  return el;
+};
 
 // 공통 도우미: 탭 분류, 화면에 쓰는 종류 글, 대표 사진, 검색
 window.LISTING_TABS = { shop:['상가','빌딩'], apt:['아파트','단독주택'], land:['토지'] };

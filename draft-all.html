@@ -37,7 +37,7 @@
 </div>
 <main>
   <div class="list"><p class="count"></p><div class="items"></div><button class="next" type="button">더 보기</button></div>
-  <div class="map" id="map">카카오 지도 키를 넣으면 지도가 나타납니다<br>매물은 대략적인 위치(원)로 표시됩니다</div>
+  <div class="map" id="map">지도를 준비하고 있습니다<br>매물은 면적과 가격 말풍선으로 표시됩니다</div>
 </main>
 <script src="listings.js"></script>
 <script>
@@ -46,50 +46,74 @@
   let cat = qs.get('cat') || '', shown = 10;
   f.type.value = qs.get('type') || ''; f.deal.value = qs.get('deal') || ''; f.q.value = qs.get('q') || '';
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-  // 카카오 JavaScript 키 (사이트 도메인이 등록된 곳에서만 동작하는 공개용 키)
-  const KAKAO_KEY = '';
-  let map, circles = [];
-  // 예시 위치: 실제 매물 좌표가 아니라 지족동 주변에 흩어 놓은 점
-  const spot = d => new kakao.maps.LatLng(36.3800 + ((d.id * 37) % 11 - 5) * .0011, 127.3185 + ((d.id * 53) % 13 - 6) * .0012);
+  // 지도: 공개 중인 매물만 가격 말풍선으로 표시하고, 가까운 것끼리는 개수 동그라미로 묶음. 거래완료·숨김 매물은 서버가 아예 내보내지 않음
+  let map, cluster, marks = [], sides = [], fitted = false;
+  const clearSides = () => { sides.forEach(o => o.setMap(null)); sides = []; };
+  const LL = ([lat, lng]) => new kakao.maps.LatLng(lat, lng);
   function pins(list) {
     if (!map) return;
-    circles.forEach(c => c.setMap(null));
-    circles = list.map(d => {
-      const c = new kakao.maps.Circle({ map, center: spot(d), radius: 70, strokeWeight: 2, strokeColor: '#0f2f66', fillColor: '#0f2f66', fillOpacity: .25 });
-      kakao.maps.event.addListener(c, 'click', () => location.href = 'draft-detail.html?id=' + d.id);
-      return c;
+    cluster.clear();
+    clearSides();
+    const bounds = new kakao.maps.LatLngBounds();
+    marks = list.map(d => {
+      const at = listingSpot(d);
+      if (!at) return null;
+      const el = listingPin(d, 'draft-detail.html?id=' + d.id);
+      const o = new kakao.maps.CustomOverlay({ position: LL(at), content: el, yAnchor: 1, clickable: true });
+      bounds.extend(LL(at));
+      return { o, el, d };
     });
+    cluster.addMarkers(marks.filter(Boolean).map(m => m.o));
+    if (!fitted && marks.some(Boolean)) { fitted = true; map.setBounds(bounds, 80, 60, 40, 60); if (map.getLevel() < 3) map.setLevel(3); }
     document.querySelectorAll('.items .row').forEach((row, i) => row.onmouseenter = () => {
-      circles.forEach((c, n) => c.setOptions({ fillColor: n === i ? '#c9a14a' : '#0f2f66', strokeColor: n === i ? '#9a7a2e' : '#0f2f66', fillOpacity: n === i ? .55 : .25 }));
-      map.panTo(spot(list[i]));
+      marks.forEach((m, n) => { if (m) { m.el.classList.toggle('on', n === i); m.o.setZIndex(n === i ? 5 : 1); } });
+      if (marks[i]) map.panTo(marks[i].o.getPosition());
     });
   }
-  if (KAKAO_KEY) {
-    const tag = document.createElement('script');
-    tag.src = 'https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=' + KAKAO_KEY;
-    tag.onload = () => kakao.maps.load(() => {
-      const el = $('#map'); el.textContent = '';
-      map = new kakao.maps.Map(el, { center: new kakao.maps.LatLng(36.3800, 127.3185), level: 5 });
-      map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-      draw();
+  const startMap = () => loadKakaoMaps().then(() => {
+    const el = $('#map'); el.textContent = '';
+    map = new kakao.maps.Map(el, { center: new kakao.maps.LatLng(36.3800, 127.3185), level: 5 });
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    const dot = { width: '52px', height: '52px', lineHeight: '52px', borderRadius: '50%', textAlign: 'center', color: '#fff', fontWeight: '700', fontSize: '17px', background: 'rgba(15,47,102,.82)', boxShadow: '0 0 0 5px rgba(15,47,102,.18)' };
+    cluster = new kakao.maps.MarkerClusterer({ map, averageCenter: true, minLevel: 1, gridSize: 80, styles: [dot], disableClickZoom: true });
+    // 묶음: 숫자 동그라미 옆에 대표 매물 말풍선. 둘 중 아무거나 누르면 왼쪽 목록에 그 묶음 매물이 나옴
+    const groupOf = c => { const inside = c.getMarkers(); return marks.filter(m => m && inside.includes(m.o)).map(m => m.d); };
+    kakao.maps.event.addListener(cluster, 'clusterclick', c => showGroup(groupOf(c)));
+    kakao.maps.event.addListener(cluster, 'clustered', clusters => {
+      clearSides();
+      sides = clusters.filter(c => c.getMarkers().length > 1).map(c => {
+        const group = groupOf(c), box = document.createElement('div');
+        box.className = 'pin-side';
+        box.appendChild(listingPin(group[0]));
+        box.onclick = () => showGroup(group);
+        return new kakao.maps.CustomOverlay({ map, position: c.getCenter(), content: box, xAnchor: 0, yAnchor: .5, clickable: true, zIndex: 2 });
+      });
     });
-    tag.onerror = () => $('#map').textContent = '지도를 불러오지 못했습니다. 키와 도메인 등록을 확인해 주세요.';
-    document.head.appendChild(tag);
-  }
+    kakao.maps.event.addListener(map, 'zoom_start', clearSides);
+    draw();
+  }).catch(() => { $('#map').innerHTML = '지도를 잠시 불러오지 못했습니다<br>목록에서 매물을 확인해 주세요'; });
   if (!tabs.some(t => t.dataset.tab === cat)) cat = '';
+  const row = d => `<a class="row" href="draft-detail.html?id=${d.id}"><small>${esc(listingKind(d))} · ${esc(d.place)}</small><h3>${esc(d.title)}</h3><b>${esc(d.price)}</b><p>${esc(d.info)}</p></a>`;
+  const showGroup = list => {
+    $('.count').innerHTML = `이 자리 매물 ${list.length}건 · <button type="button" id="back" style="border:0;background:none;padding:0;font:inherit;color:#0f2f66;text-decoration:underline;cursor:pointer">전체 다시 보기</button>`;
+    $('#back').onclick = () => draw();
+    $('.items').innerHTML = list.map(row).join('');
+    $('.next').hidden = true;
+    $('.count').scrollIntoView({ block: 'nearest' });
+  };
   const draw = () => {
     const list = searchListings({ cat, type: f.type.value, deal: f.deal.value, q: f.q.value });
     tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.tab === cat));
     $('.count').textContent = list.length ? '매물 ' + list.length + '건' + (LISTINGS_SOURCE === 'server' ? '' : ' (예시)') : '조건에 맞는 매물이 없습니다. 042-822-8924로 말씀해 주세요.';
-    $('.items').innerHTML = list.slice(0, shown).map(d => `<a class="row" href="draft-detail.html?id=${d.id}"><small>${esc(listingKind(d))} · ${esc(d.place)}</small><h3>${esc(d.title)}</h3><b>${esc(d.price)}</b><p>${esc(d.info)}</p></a>`).join('');
+    $('.items').innerHTML = list.slice(0, shown).map(row).join('');
     $('.next').hidden = list.length <= shown;
-    pins(list.slice(0, shown));
+    pins(list);
   };
   tabs.forEach(t => t.onclick = () => { cat = t.dataset.tab; if (cat && f.type.value && listingCat({ type: f.type.value }) !== cat) f.type.value = ''; shown = 10; draw(); });
   f.type.onchange = () => { if (f.type.value) cat = listingCat({ type: f.type.value }); shown = 10; draw(); };
   f.deal.onchange = f.q.oninput = () => { shown = 10; draw(); };
   f.onsubmit = e => { e.preventDefault(); draw(); };
   $('.next').onclick = () => { shown += 10; draw(); };
-  listingsReady.then(() => { draw(); if (LISTINGS_SOURCE === 'server') $('.count').dataset.real = 1; });
+  listingsReady.then(() => { draw(); startMap(); if (LISTINGS_SOURCE === 'server') $('.count').dataset.real = 1; });
 </script>
 </body></html>

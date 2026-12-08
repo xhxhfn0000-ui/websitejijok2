@@ -33,7 +33,7 @@ admin_head('매물', $user, 'index.php');
     <div style="min-width:0;flex:1">
       <p class="muted"><?= h($l['type']) ?> · <?= h($l['deal']) ?> · <?= h($l['place']) ?></p>
       <p style="font-weight:700;font-size:17px"><?= h($l['title']) ?></p>
-      <p><?= h($l['price']) ?> <span class="muted">· 사진 <?= (int)$l['photo_count'] ?>장 · <?= h(substr($l['updated_at'], 0, 10)) ?> 수정</span></p>
+      <p><?= h($l['price']) ?> <span class="muted">· 사진 <?= (int)$l['photo_count'] ?>장<?= ($l['lat'] ?? null) === null ? ' · <b style="color:#b45309">지도 위치 없음</b>' : '' ?> · <?= h(substr($l['updated_at'], 0, 10)) ?> 수정</span></p>
     </div>
     <span class="tag <?= h($l['status']) ?>"><?= h(LISTING_STATUS[$l['status']] ?? $l['status']) ?></span>
   </a>

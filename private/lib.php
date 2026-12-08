@@ -65,6 +65,7 @@ function migrate(): void
             id $id, type VARCHAR(10) NOT NULL, deal VARCHAR(10) NOT NULL, place VARCHAR(100) NOT NULL DEFAULT '',
             title VARCHAR(150) NOT NULL, price VARCHAR(100) NOT NULL DEFAULT '', info VARCHAR(200) NOT NULL DEFAULT '',
             specs TEXT, description TEXT, status VARCHAR(10) NOT NULL DEFAULT 'open',
+            address VARCHAR(200) NOT NULL DEFAULT '', lat DOUBLE NULL, lng DOUBLE NULL,
             created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL)$tail",
         "CREATE TABLE IF NOT EXISTS photos (
             id $id, listing_id $ref NOT NULL, file VARCHAR(100) NOT NULL, sort INT NOT NULL DEFAULT 0,
@@ -80,6 +81,25 @@ function migrate(): void
     ];
     foreach ($sql as $s) db()->exec($s);
     try { db()->exec('CREATE INDEX hits_k ON hits (k)'); } catch (PDOException) { /* 이미 있음 */ }
+    upgrade_schema();
+}
+
+// 예전에 만든 표에 새로 생긴 칸(주소·지도 좌표)을 더함. 이미 있으면 아무것도 안 함
+function upgrade_schema(): void
+{
+    static $done = false;
+    if ($done) return;
+    $done = true;
+    try { db()->query('SELECT address, lat, lng FROM listings LIMIT 1'); return; } catch (PDOException) {}
+    foreach (["address VARCHAR(200) NOT NULL DEFAULT ''", 'lat DOUBLE NULL', 'lng DOUBLE NULL'] as $col) {
+        try { db()->exec('ALTER TABLE listings ADD COLUMN ' . $col); } catch (PDOException) { /* 이미 있음 */ }
+    }
+}
+
+// 카카오 지도 JavaScript 키(공개용 키. 카카오에 등록한 도메인에서만 동작)
+function kakao_key(): string
+{
+    return (string)(config()['kakao_js_key'] ?? '');
 }
 
 function tables_ready(): bool
@@ -160,6 +180,7 @@ function require_login(): array
     header('Referrer-Policy: same-origin');
     header('Cache-Control: no-store');
     if (!tables_ready()) { header('Location: setup.php'); exit; }
+    upgrade_schema();
     $u = current_user();
     if (!$u) { header('Location: login.php'); exit; }
     return $u;
@@ -288,5 +309,8 @@ function listing_public(array $l, array $photos): array
         'title' => $l['title'], 'price' => $l['price'], 'info' => $l['info'],
         'specs' => $specs, 'description' => (string)$l['description'],
         'photos' => array_map(fn($p) => 'uploads/' . $p['file'], $photos),
+        // 지도용 위치(소수 넷째 자리 ≈ 10m). 주소 글자는 내보내지 않음
+        'lat' => isset($l['lat']) ? round((float)$l['lat'], 4) : null,
+        'lng' => isset($l['lng']) ? round((float)$l['lng'], 4) : null,
     ];
 }
