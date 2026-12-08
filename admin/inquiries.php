@@ -14,6 +14,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($act === 'delete') {
         db()->prepare('DELETE FROM inquiries WHERE id = ?')->execute([$iid]);
         flash('상담 신청을 지웠습니다.');
+    } elseif ($act === 'testsms') {
+        // 시험 문자: 설정(private/config.php)의 키·발신번호·받는 번호가 맞는지 확인. 실수로 여러 번 눌러도 10분에 3번까지만
+        if (too_many('smstest', 3, 600)) {
+            flash('시험 문자는 10분에 3번까지만 보낼 수 있습니다. 잠시 후 다시 해 주세요.');
+        } else {
+            hit('smstest');
+            $r = send_sms("[지족 시험 문자]\n상담 신청 알림이 이 번호로 옵니다.\n" . now());
+            flash(match ($r) {
+                '보냄'      => '시험 문자를 보냈습니다. 휴대폰에 왔는지 확인해 주세요.',
+                '꺼짐'      => '문자 설정이 비어 있어 보내지 않았습니다. config.php의 sms 칸(키, 발신번호, 받는 번호)을 채워 주세요.',
+                '일부 실패' => '일부 번호로만 보냈습니다. 받는 번호를 확인해 주세요.',
+                default     => '보내지 못했습니다. 솔라피 키, 발신번호 인증, 충전 잔액을 확인해 주세요.',
+            });
+        }
     }
     $back = array_filter(['all' => $_GET['all'] ?? null, 'type' => $_GET['type'] ?? null]);
     header('Location: inquiries.php' . ($back ? '?' . http_build_query($back) : ''));
@@ -68,6 +82,12 @@ function inquiry_kind(array $r): array
     return ['일반 상담', 'background:#f1f1ef;color:#4b5563'];
 }
 
+// 문자 알림 설정 상태(비밀값은 보이지 않고, 받는 번호는 가운데를 가림)
+$sms = config()['sms'] ?? [];
+$smsTo = array_values(array_filter(array_map(fn($n) => preg_replace('/\D/', '', (string)$n), (array)($sms['to'] ?? []))));
+$smsOn = !empty($sms['api_key']) && !empty($sms['api_secret']) && $smsTo;
+$smsToText = implode(', ', array_map(fn($n) => substr($n, 0, 3) . '-****-' . substr($n, -4), $smsTo));
+
 admin_head('상담 신청', $user, 'inquiries.php');
 ?>
 <div class="bar">
@@ -101,4 +121,11 @@ admin_head('상담 신청', $user, 'inquiries.php');
     </div>
   </div>
 <?php endforeach ?>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px">
+  <p>문자 알림(솔라피):
+    <?php if ($smsOn): ?><span class="tag" style="background:#e8f6ee;color:#17603a">켜짐</span> <span class="muted">받는 번호 <?= h($smsToText) ?></span>
+    <?php else: ?><span class="tag hidden">꺼짐</span> <span class="muted">config.php의 sms 칸을 채우면 켜집니다.</span><?php endif ?>
+  </p>
+  <form method="post"><?= csrf_field() ?><input type="hidden" name="act" value="testsms"><button class="btn line small">시험 문자 보내기</button></form>
+</div>
 <?php admin_foot();
