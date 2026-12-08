@@ -300,72 +300,70 @@
   }
   @media (prefers-reduced-motion:reduce){ #z5 tbody tr { animation:none; } }
 
-  /* ===== 시안: 매물의뢰 (문장 빈칸 채우기) ===== */
-  #z2 { height:auto; min-height:0; background:#f6f5f2; color:#0f1b2d; padding:108px clamp(18px,4.5vw,76px) 68px; }
-  #z2 .wrap { max-width:860px; }
-  #z2 .inquiry-head { text-align:center; margin-bottom:24px; }
+  /* ===== 매물의뢰: 5단계 상담 카드 ===== */
+  #z2 { height:auto; background:#ece8df; color:#0f1b2d; padding:96px clamp(18px,4.5vw,76px) 32px; word-break:keep-all; }
+  #z2 .wrap { max-width:960px; }
+  #z2 .inquiry-head { text-align:center; margin-bottom:22px; }
   #z2 .sec-h { font-size:clamp(27px,3vw,39px); margin-top:6px; }
-  #z2 .inquiry-options { max-width:640px; margin-inline:auto; border-top:1px solid #deddd7; }
-  #z2 .inquiry-option { border-bottom:1px solid #deddd7; }
-  #z2 .inquiry-toggle { display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; padding:10px 4px; border:0; background:transparent; color:inherit; font:inherit; font-weight:600; text-align:left; cursor:pointer; }
-  #z2 .inquiry-toggle:hover, #z2 .inquiry-toggle[aria-expanded="true"] { color:#0f2f66; }
-  #z2 .inquiry-toggle:focus-visible { outline:2px solid #0f2f66; outline-offset:2px; }
-  #z2 .inquiry-icon { display:grid; place-items:center; width:26px; height:26px; flex:none; border:1px solid #0f2f66; border-radius:50%; background:#0f2f66; color:#fff; font-size:18px; font-weight:400; line-height:1; }
-  #z2 .inquiry-toggle[aria-expanded="true"] .inquiry-icon { background:transparent; color:#0f2f66; }
-  #z2 .req { margin:0 4px; padding:4px 0 16px; }
-  #z2 .req [hidden] { display:none; }
-  #z2 .inquiry-step:not([hidden]) { animation:inquiry-reveal .23s ease-out both; }
-  @keyframes inquiry-reveal { from { opacity:0; transform:translateY(7px); } }
-  @media (prefers-reduced-motion:reduce) { #z2 .inquiry-step:not([hidden]) { animation:none; } }
-  #z2 .inquiry-fields { display:grid; gap:10px; }
-  #z2 .inquiry-group { min-width:0; padding:10px 0 6px; border:0; border-top:1px solid #bdb7a8; background:none; }
-  #z2 .inquiry-group legend { padding:0 10px 0 0; color:#0f2f66; font-size:14px; font-weight:700; }
-  #z2 .inquiry-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-  #z2 .inquiry-region { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:10px; margin-top:10px; }
-  #z2 .inquiry-next { min-height:44px; padding:8px 14px; border:1px solid #0f2f66; border-radius:6px; background:transparent; color:#0f2f66; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
-  #z2 .inquiry-next:hover { background:#eeede8; }
-  #z2 .inquiry-next:focus-visible { outline:2px solid #9a7a2e; outline-offset:2px; }
-  #z2 .inquiry-field { display:grid; gap:4px; font-size:13px; font-weight:600; color:#4a5568; }
-  #z2 .inquiry-field :is(input,select) { width:100%; min-width:0; min-height:46px; padding:8px 12px; border:1px solid #c9c4b6; border-radius:4px; background:#fff; color:#0f1b2d; font:inherit; font-size:16px; font-weight:500; }
-  #z2 .inquiry-field input::placeholder { color:#677386; }
-  #z2 .inquiry-field :is(input,select):focus-visible { outline:2px solid #9a7a2e; outline-offset:2px; }
-  #z2 .inquiry-field [aria-invalid="true"] { border-color:#b3261e; background:#fdf1ef; }
-  #z2 .deal-options { display:flex; gap:10px; margin-bottom:10px; }
-  #z2 .deal-choice { position:relative; flex:1; min-width:0; cursor:pointer; }
-  #z2 .deal-choice input { position:absolute; width:1px; height:1px; opacity:0; }
-  #z2 .deal-choice span { display:grid; place-items:center; min-height:48px; padding:4px; border:1px solid #c9c4b6; border-radius:4px; background:#fff; color:#0f2f66; font-size:15px; font-weight:600; transition:border-color .2s, background-color .2s, color .2s; }
-  #z2 .deal-choice:hover span { border-color:#0f2f66; }
-  #z2 .deal-choice input:checked + span { border-color:#0f2f66; background:#0f2f66; color:#fff; }
-  #z2 .deal-choice input:focus-visible + span { outline:2px solid #9a7a2e; outline-offset:2px; }
-  /* 더 알려주기 */
-  #z2 .more { margin-top:22px; max-width:720px; }
-  #z2 .more summary { display:inline-flex; align-items:center; gap:10px; list-style:none; cursor:pointer; font-size:14px; font-weight:500; color:#4a5568; padding:4px 0; }
-  #z2 .more summary::-webkit-details-marker { display:none; }
-  #z2 .more summary::before { content:"+"; display:grid; place-items:center; width:22px; height:22px; border:1px solid #9a7a2e; border-radius:50%; color:#9a7a2e; font-size:15px; line-height:1; transition:rotate .3s, background-color .2s, color .2s; }
-  #z2 .more summary:hover { color:#0f1b2d; }
-  #z2 .more[open] summary::before { rotate:45deg; background:#9a7a2e; color:#fff; }
-  #z2 .more summary:focus-visible { outline:2px solid #9a7a2e; outline-offset:4px; }
-  #z2 .memo { margin-top:12px; background:#fff; border-top:2px solid #0f2f66; box-shadow:0 10px 28px rgba(15,27,45,.07); transition:border-color .2s, box-shadow .2s; }
-  #z2 .memo:focus-within { border-top-color:#9a7a2e; box-shadow:0 12px 32px rgba(15,27,45,.12); }
-  #z2 .memo-h { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 16px; padding:14px 20px 10px; border-bottom:1px solid #ecece8; }
-  #z2 .memo-h b { font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:600; font-size:16px; color:#0f1b2d; }
-  #z2 .memo-h span { font-size:12px; color:#8a8f98; }
-  #z2 .more textarea { display:block; width:100%; height:108px; font:inherit; font-size:15px; line-height:1.8; color:#0f1b2d; padding:12px 20px; border:0; border-radius:0; background:transparent; resize:none; outline:0; }
-  #z2 .more textarea::placeholder { color:#a3abb8; }
-  #z2 .more textarea[aria-invalid="true"] { background:rgba(179,38,30,.06); }
-  /* 동의 + 보내기 */
-  #z2 .send { margin-top:34px; border-top:1px solid #d9dad6; padding-top:24px; display:flex; flex-wrap:wrap; gap:18px 24px; justify-content:space-between; align-items:center; }
-  #z2 .send label { display:inline-flex; align-items:center; gap:10px; font-size:14px; color:#4a5568; cursor:pointer; line-height:1.5; }
-  #z2 .send input[type=checkbox] { appearance:none; -webkit-appearance:none; flex:none; width:20px; height:20px; margin:0; border:1.5px solid #0f2f66; border-radius:2px; background:#fff center / 12px no-repeat; cursor:pointer; transition:background-color .2s, border-color .2s; }
-  #z2 .send input[type=checkbox]:checked { background-color:#0f2f66; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E"); }
-  #z2 .send input[type=checkbox]:focus-visible { outline:2px solid #9a7a2e; outline-offset:2px; }
-  #z2 .send input[type=checkbox][aria-invalid="true"] { border-color:#b3261e; background-color:rgba(179,38,30,.06); }
-  #z2 .send label:has([aria-invalid="true"]) { color:#b3261e; }
-  #z2 button[type=submit] { font:inherit; font-weight:600; letter-spacing:.01em; background:#0f2f66; color:#fff; border:0; border-radius:0; padding:19px 26px; min-width:260px; display:flex; justify-content:space-between; align-items:center; gap:40px; cursor:pointer; transition:background-color .25s; }
+  #z2 .req { display:grid; grid-template-columns:230px minmax(0,1fr); background:#fff; border-top:3px solid #9a7a2e; box-shadow:0 18px 50px rgba(15,27,45,.1); }
+  #z2 .req [hidden] { display:none !important; }
+  /* 왼쪽: 진행 순서 + 전화 */
+  #z2 .rail { display:flex; flex-direction:column; justify-content:space-between; gap:24px; padding:30px 24px 24px; background:#f6f5f2; border-right:1px solid #e2ded3; }
+  #z2 .rail ol { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+  #z2 .rail ol button { display:flex; align-items:center; gap:12px; width:100%; padding:8px 0; border:0; background:none; font:inherit; font-size:15px; color:#8a8f98; text-align:left; cursor:pointer; }
+  #z2 .rail ol button:disabled { cursor:default; }
+  #z2 .rail ol i { display:grid; place-items:center; width:26px; height:26px; flex:none; border:1px solid #c9c4b6; border-radius:50%; background:#fff; font-style:normal; font-size:12px; }
+  #z2 .rail ol .done { color:#4a5568; }
+  #z2 .rail ol .done i { border-color:#9a7a2e; color:#9a7a2e; }
+  #z2 .rail ol [aria-current] { color:#0f1b2d; font-weight:700; }
+  #z2 .rail ol [aria-current] i { border-color:#0f2f66; background:#0f2f66; color:#fff; }
+  #z2 .callnow { margin:0; padding-top:18px; border-top:1px solid #e2ded3; font-size:13px; color:#6b7280; }
+  #z2 .callnow a { display:block; margin-top:4px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-size:21px; color:#0f1b2d; }
+  /* 오른쪽: 질문 */
+  #z2 .panel { display:flex; flex-direction:column; min-width:0; min-height:470px; padding:30px 36px 24px; }
+  #z2 .step:not([hidden]) { animation:inquiry-reveal .25s ease-out both; }
+  @keyframes inquiry-reveal { from { opacity:0; transform:translateX(12px); } }
+  #z2 .step h3 { font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:600; font-size:22px; line-height:1.4; outline:0; }
+  #z2 .step .hint { margin-top:4px; font-size:13px; color:#8a8f98; }
+  #z2 fieldset { min-width:0; margin:0; padding:0; border:0; }
+  #z2 .q { margin-top:18px; }
+  #z2 .q-t { display:block; margin-bottom:8px; padding:0; font-size:14px; font-weight:600; color:#4a5568; }
+  #z2 .q-t small { margin-left:6px; font-weight:400; color:#8a8f98; }
+  #z2 .qs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
+  #z2 .qs > .wide { grid-column:1 / -1; }
+  #z2 .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  #z2 .chip { position:relative; cursor:pointer; }
+  #z2 .chip input { position:absolute; width:1px; height:1px; opacity:0; }
+  #z2 .chip span, #z2 button.chip { display:grid; place-items:center; min-height:42px; padding:6px 18px; border:1px solid #c9c4b6; border-radius:4px; background:#fff; color:#0f2f66; font:inherit; font-size:15px; font-weight:600; transition:border-color .2s, background-color .2s, color .2s; }
+  #z2 button.chip { min-height:36px; padding:4px 14px; font-size:14px; font-weight:500; }
+  #z2 .chip:hover span, #z2 button.chip:hover { border-color:#0f2f66; }
+  #z2 .chip input:checked + span { border-color:#0f2f66; background:#0f2f66; color:#fff; }
+  #z2 .chip input:focus-visible + span, #z2 button:focus-visible { outline:2px solid #9a7a2e; outline-offset:2px; }
+  #z2 .big { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  #z2 .big .chip span { min-height:64px; padding:8px 6px; text-align:center; line-height:1.35; }
+  #z2 .big small { display:block; margin-top:2px; font-size:12px; font-weight:400; opacity:.7; }
+  #z2 .in-t { width:100%; min-width:0; min-height:46px; padding:8px 12px; border:1px solid #c9c4b6; border-radius:4px; background:#fff; color:#0f1b2d; font:inherit; font-size:16px; }
+  #z2 textarea.in-t { display:block; height:76px; line-height:1.6; resize:none; }
+  #z2 .in-t::placeholder { color:#a3abb8; }
+  #z2 .in-t:focus-visible { outline:2px solid #9a7a2e; outline-offset:1px; }
+  #z2 .in-t[aria-invalid="true"] { border-color:#b3261e; background:#fdf1ef; }
+  #z2 .near { margin-top:8px; }
+  /* 아래: 이전 · 다음 · 보내기 */
+  #z2 .nav-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:auto; padding-top:20px; }
+  #z2 .prev { padding:10px 4px; border:0; background:none; font:inherit; font-size:14px; color:#6b7280; cursor:pointer; }
+  #z2 .next, #z2 button[type=submit] { margin-left:auto; }
+  #z2 .next { display:flex; justify-content:space-between; align-items:center; gap:36px; min-width:180px; padding:14px 22px; border:0; background:#0f2f66; color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  #z2 .next:hover { background:#16407f; }
+  #z2 .agree { display:inline-flex; align-items:center; gap:10px; margin-top:16px; font-size:14px; color:#4a5568; cursor:pointer; line-height:1.5; }
+  #z2 .agree input { appearance:none; -webkit-appearance:none; flex:none; width:20px; height:20px; margin:0; border:1.5px solid #0f2f66; border-radius:2px; background:#fff center / 12px no-repeat; cursor:pointer; }
+  #z2 .agree input:checked { background-color:#0f2f66; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E"); }
+  #z2 .agree input:focus-visible { outline:2px solid #9a7a2e; outline-offset:2px; }
+  #z2 .agree input[aria-invalid="true"] { border-color:#b3261e; background-color:rgba(179,38,30,.06); }
+  #z2 .agree:has([aria-invalid="true"]) { color:#b3261e; }
+  #z2 button[type=submit] { font:inherit; font-weight:600; letter-spacing:.01em; background:#0f2f66; color:#fff; border:0; border-radius:0; padding:14px 22px; min-width:220px; display:flex; justify-content:space-between; align-items:center; gap:36px; cursor:pointer; transition:background-color .25s; }
   #z2 button[type=submit] span { transition:translate .25s; }
   #z2 button[type=submit]:hover { background:#16407f; }
   #z2 button[type=submit]:hover span { translate:4px 0; }
-  #z2 button[type=submit]:focus-visible { outline:2px solid #9a7a2e; outline-offset:3px; }
   /* 보내는 중 */
   #z2 button[type=submit]:disabled, #z2 button[type=submit]:disabled:hover { background:#8d98ab; cursor:progress; }
   #z2 button[type=submit]:disabled span { translate:0 0; animation:z2wait 1s ease-in-out infinite; }
@@ -381,11 +379,20 @@
   #z2 .callnow { margin-top:14px; text-align:center; font-size:14px; color:#4a5568; }
   #z2 .callnow a { font-weight:600; color:#0f1b2d; border-bottom:1px solid #9a7a2e; }
   @media (max-width:860px){
-    #z2 { padding-top:96px; padding-bottom:48px; }
-    #z2 .send { flex-direction:column; align-items:stretch; }
-    #z2 button[type=submit] { width:100%; min-width:0; }
+    #z2 { padding-top:88px; padding-bottom:40px; }
+    #z2 .req { grid-template-columns:minmax(0,1fr); }
+    #z2 .rail { padding:14px 18px; gap:10px; border-right:0; border-bottom:1px solid #e2ded3; }
+    #z2 .rail ol { grid-template-columns:repeat(5,1fr); }
+    #z2 .rail ol button { flex-direction:column; gap:4px; padding:0; font-size:12px; text-align:center; }
+    #z2 .callnow { padding-top:10px; text-align:center; }
+    #z2 .callnow a { display:inline; margin-left:6px; font-size:16px; }
+    #z2 .panel { min-height:0; padding:22px 18px 18px; }
+    #z2 .qs { grid-template-columns:minmax(0,1fr); }
+    #z2 .big { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #z2 .chip span { padding-inline:14px; }
+    #z2 .next, #z2 button[type=submit] { min-width:0; flex:1; }
   }
-  @media (prefers-reduced-motion:reduce){ #z2 button[type=submit]:disabled span { animation:none; } }
+  @media (prefers-reduced-motion:reduce){ #z2 .step:not([hidden]), #z2 button[type=submit]:disabled span { animation:none; } }
   #z2 .head .lead, #z3 .head .lead, #z5 .head .lead { flex-basis:100%; max-width:none; margin-top:-10px; line-height:1.8; font-size:clamp(15px,1.4vw,18px); word-break:keep-all; }
   @media (min-width:861px){
     #z1 { padding-top:104px; padding-bottom:28px; }
@@ -401,12 +408,6 @@
   @media (min-width:861px){
     #z3, #z5, #z6 { padding-top:104px; padding-bottom:28px; }
     #z2 .head .lead, #z3 .head .lead, #z5 .head .lead { margin-top:-18px; }
-    /* 매물의뢰 */
-    #z2 .more { margin-top:1.4vh; }
-    #z2 .send { margin-top:2.2vh; padding-top:1.8vh; }
-    #z2 .send button { padding:14px 22px; }
-    #z2 .msg { margin-top:6px; }
-    #z2 .callnow { margin-top:4px; }
     /* 계약실적 */
     #z5 .note { margin-top:8px; }
     /* 회사소개 · 인사이트 */
@@ -572,40 +573,45 @@
   <section class="zone" id="z2">
     <div class="wrap">
       <div class="inquiry-head"><p class="eyebrow">매물의뢰</p><h2 class="sec-h">어떤 상담이 필요하세요?</h2></div>
-      <div class="inquiry-options">
-        <div class="inquiry-option"><button type="button" class="inquiry-toggle" data-inquiry="offer" aria-expanded="false" aria-controls="inquiry-form">매물을 내놓고 싶어요<span class="inquiry-icon" aria-hidden="true">+</span></button></div>
-        <div class="inquiry-option"><button type="button" class="inquiry-toggle" data-inquiry="seek" aria-expanded="false" aria-controls="inquiry-form">매물을 찾고 있어요<span class="inquiry-icon" aria-hidden="true">+</span></button></div>
-      </div>
-      <form class="req" id="inquiry-form" hidden>
-        <div class="inquiry-fields">
-          <fieldset class="inquiry-group">
-            <legend>매물 조건</legend>
-            <div class="deal-options" role="group" aria-label="거래 방식"></div>
-            <div class="inquiry-step" id="inquiry-property" hidden>
-              <label class="inquiry-field">매물 종류<select name="kind"><option value="">선택해 주세요</option><option>상가</option><option>빌딩</option><option>아파트</option><option>토지</option><option>단독주택</option></select></label>
-            </div>
-            <div class="inquiry-region inquiry-step" id="inquiry-region" hidden>
-              <label class="inquiry-field">지역 (선택)<input name="area" placeholder="예: 지족동"></label>
-              <button class="inquiry-next" type="button">다음 <span aria-hidden="true">→</span></button>
-            </div>
-          </fieldset>
-          <fieldset class="inquiry-group inquiry-step" id="inquiry-contact" hidden>
-            <legend>연락받을 곳</legend>
-            <div class="inquiry-grid">
-              <label class="inquiry-field">이름<input name="name" placeholder="이름" autocomplete="name" required></label>
-              <label class="inquiry-field">연락처<input name="tel" type="tel" placeholder="010-0000-0000" autocomplete="tel" required></label>
-            </div>
-          </fieldset>
+      <form class="req" id="inquiry-form">
+        <div class="rail">
+          <ol><li><button type="button"><i>1</i>종류</button></li><li><button type="button"><i>2</i>위치</button></li><li><button type="button"><i>3</i>조건</button></li><li><button type="button"><i>4</i>상황</button></li><li><button type="button"><i>5</i>연락처</button></li></ol>
+          <p class="callnow">바로 통화<a href="tel:0428228924">042-822-8924</a></p>
         </div>
-        <details class="more" hidden><summary>더 알려주기 (면적, 희망 가격 등)</summary><div class="memo"><div class="memo-h"><b>추가로 알려주실 내용</b><span>선택 · 아는 만큼만 적어 주세요</span></div><textarea name="memo" aria-label="추가 내용" rows="3" placeholder="면적   예) 1층 30평&#10;희망 가격   예) 보증금 3,000 / 월 200&#10;시기   예) 내년 3월 입주"></textarea></div></details>
-        <div class="send inquiry-step" hidden>
-          <label><input type="checkbox" name="agree" required> 개인정보 수집·이용에 동의합니다</label>
-          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-          <button type="submit">상담 신청하기<span>→</span></button>
+        <div class="panel">
+          <section class="step">
+            <h3 tabindex="-1">무엇을 도와드릴까요?</h3>
+            <fieldset class="q"><legend class="q-t">하고 싶은 일</legend><div class="chips big"><label class="chip"><input type="radio" name="deal" value="팔고"><span>매도<small>팔고 싶어요</small></span></label><label class="chip"><input type="radio" name="deal" value="임대 놓고"><span>임대<small>세 놓고 싶어요</small></span></label><label class="chip"><input type="radio" name="deal" value="사고"><span>매수<small>사고 싶어요</small></span></label><label class="chip"><input type="radio" name="deal" value="빌리고"><span>임차<small>빌리고 싶어요</small></span></label></div></fieldset>
+            <fieldset class="q"><legend class="q-t">매물 종류</legend><div class="chips"><label class="chip"><input type="radio" name="kind" value="상가"><span>상가</span></label><label class="chip"><input type="radio" name="kind" value="빌딩"><span>빌딩</span></label><label class="chip"><input type="radio" name="kind" value="아파트"><span>아파트</span></label><label class="chip"><input type="radio" name="kind" value="토지"><span>토지</span></label><label class="chip"><input type="radio" name="kind" value="단독주택"><span>단독주택</span></label></div></fieldset>
+          </section>
+          <section class="step" hidden>
+            <h3 tabindex="-1" class="where-h">어디를 찾으세요?</h3>
+            <p class="hint">모르거나 정하지 않았으면 비워두고 넘어가도 됩니다.</p>
+            <div class="q"><label class="q-t where-t" for="inq-area">희망 지역 1순위</label><input class="in-t" id="inq-area" name="area" maxlength="60" placeholder="예: 지족동">
+              <div class="chips near"><button type="button" class="chip">지족동</button><button type="button" class="chip">반석동</button><button type="button" class="chip">노은동</button><button type="button" class="chip">죽동</button></div></div>
+            <div class="extra"></div>
+          </section>
+          <section class="step" hidden><h3 tabindex="-1">조건을 알려주세요</h3><p class="hint">아는 만큼만 적어 주세요.</p><div class="extra qs"></div></section>
+          <section class="step" hidden><h3 tabindex="-1">상황을 알려주세요</h3><p class="hint">해당하는 것을 눌러 주세요. 넘어가도 됩니다.</p><div class="extra"></div></section>
+          <section class="step" hidden>
+            <h3 tabindex="-1">어디로 연락드릴까요?</h3>
+            <div class="qs">
+              <label class="q"><span class="q-t">이름</span><input class="in-t" name="name" maxlength="30" placeholder="이름" autocomplete="name" required></label>
+              <label class="q"><span class="q-t">연락처</span><input class="in-t" name="tel" type="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel" required></label>
+            </div>
+            <div class="extra"></div>
+            <label class="q" style="display:block"><span class="q-t">남기실 말<small>선택</small></span><textarea class="in-t" name="memo" maxlength="500" placeholder="더 알려주실 내용이 있으면 적어 주세요."></textarea></label>
+            <label class="agree"><input type="checkbox" name="agree" required> 개인정보 수집·이용에 동의합니다</label>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          </section>
+          <p class="msg" role="status"></p>
+          <div class="nav-row">
+            <button type="button" class="prev">← 이전</button>
+            <button type="button" class="next">다음<span aria-hidden="true">→</span></button>
+            <button type="submit">상담 신청하기<span>→</span></button>
+          </div>
         </div>
-        <p class="msg" role="status"></p>
       </form>
-      <p class="callnow">바로 통화: <a href="tel:0428228924">042-822-8924</a></p>
     </div>
   </section>
   <section class="zone" id="z5">
@@ -848,7 +854,7 @@
   document.querySelectorAll('#z2, #z3, #z5, #z6').forEach(z => new IntersectionObserver(([e]) => z.classList.toggle('in', e.isIntersecting), { rootMargin:'0px 0px -30% 0px' }).observe(z));
 </script>
 <script>
-  // 매물의뢰: 상담 유형 선택, 보내기 전 입력 확인, api/inquiry.php로 접수(저장 + 문자 알림)
+  // 매물의뢰: 5단계 질문, 보내기 전 입력 확인, api/inquiry.php로 접수(저장 + 문자 알림)
   (() => {
     const f = document.querySelector('#z2 form');
     const btn = f.querySelector('button[type=submit]'), msg = f.querySelector('.msg');
@@ -861,77 +867,118 @@
     };
     const mark = (k, bad) => bad ? fields[k].setAttribute('aria-invalid', 'true') : fields[k].removeAttribute('aria-invalid');
     const show = (text, type) => { msg.textContent = text; msg.classList.toggle('ok', type === 'ok'); msg.classList.toggle('err', type === 'err'); };
-    let busy = false;
-    const toggles = [...document.querySelectorAll('#z2 .inquiry-toggle')];
-    const deals = {
-      offer: [['팔고', '매도'], ['임대 놓고', '임대']],
-      seek: [['사고', '매수'], ['빌리고', '임차']]
-    };
-    const dealOptions = f.querySelector('.deal-options');
-    const property = f.querySelector('#inquiry-property');
-    const region = f.querySelector('#inquiry-region');
-    const contact = f.querySelector('#inquiry-contact');
-    const more = f.querySelector('.more');
-    const send = f.querySelector('.send');
-    const selectedDeals = {};
-    let mode;
-    let regionDone = false;
-    const reveal = () => {
-      property.hidden = !f.deal.value;
-      region.hidden = property.hidden || !f.kind.value;
-      contact.hidden = more.hidden = send.hidden = region.hidden || !regionDone;
-      if (send.hidden) show('', '');
-      update();
-    };
-    const restartRegion = () => { regionDone = false; reveal(); };
-    dealOptions.addEventListener('change', restartRegion);
-    f.kind.addEventListener('change', restartRegion);
-    const openContact = () => {
-      if (region.hidden || regionDone) return;
-      regionDone = true;
-      reveal();
-      fields.name.focus({ preventScroll: true });
-    };
-    region.querySelector('button').addEventListener('click', openContact);
-    f.area.addEventListener('keydown', e => {
-      if (e.key !== 'Enter' || e.isComposing) return;
-      e.preventDefault();
-      openContact();
-    });
+    let busy = false, step = 0, reached = 0;
+    const steps = [...f.querySelectorAll('.step')], rail = [...f.querySelectorAll('.rail ol button')];
+    const prev = f.querySelector('.prev'), next = f.querySelector('.next');
+    const answers = {}; // 추가 질문의 답. 이전으로 돌아가도 남아 있음
+    const offer = () => ['팔고', '임대 놓고'].includes(f.deal.value);
 
-    for (const toggle of toggles) {
-      toggle.addEventListener('click', () => {
-        if (busy) return;
-        const open = toggle.getAttribute('aria-expanded') === 'false';
-        if (open && mode !== toggle.dataset.inquiry) {
-          if (mode) selectedDeals[mode] = f.deal.value;
-          mode = toggle.dataset.inquiry;
-          regionDone = false;
-          dealOptions.replaceChildren(...deals[mode].map(([value, title]) => {
-            const label = document.createElement('label');
-            label.className = 'deal-choice';
-            const input = document.createElement('input');
-            input.type = 'radio';
-            input.name = 'deal';
-            input.value = value;
-            input.checked = selectedDeals[mode] === value;
-            const caption = document.createElement('span');
-            caption.textContent = title;
-            label.append(input, caption);
-            return label;
-          }));
-          show('', '');
+    // 추가 질문: 하고 싶은 일(deal)과 매물 종류(kind)에 맞는 것만 보여줌. [단계, 이름, 방식, 보기 또는 예시]
+    function questions() {
+      const d = f.deal.value, k = f.kind.value, o = offer(), list = [];
+      const add = (at, label, type, extra, wide) => list.push({ at, label, type, extra, wide });
+      if (!o) add(1, '희망 지역 2순위', 'text', '예: 반석동');
+      if (k === '아파트') add(1, '단지 이름', 'text', '예: 열매마을 5단지');
+
+      const price = { '팔고': ['희망 매매가', '예: 5억 원'], '임대 놓고': ['희망 보증금 / 월세', '예: 3,000 / 200'],
+                      '사고': ['예산', '예: 5억 원 안팎'], '빌리고': ['보증금 / 월세', '예: 3,000 / 150 이하'] }[d];
+      add(2, price[0], 'text', price[1]);
+      if (d === '사고') add(2, '자기자본', 'text', '예: 2억 원');
+      add(2, k === '토지' ? '땅 면적' : '면적', 'text', k === '토지' ? '예: 100평' : '예: 30평');
+      if (k === '상가') add(2, o ? '지금 업종' : '하려는 업종', 'text', '예: 카페, 학원');
+      if (o && (k === '상가' || k === '아파트')) add(2, '층', 'text', '예: 1층');
+
+      if (o) add(3, '지금 상태', 'one', ['비어 있음', '직접 사용 중', '임대 중']);
+      else add(3, '이용 목적', 'many', { '상가': ['직접 영업', '임대 수익'], '빌딩': ['사옥 사용', '임대 수익', '개발·시세차익'],
+        '아파트': ['실거주', '투자'], '토지': ['건물 신축', '투자'], '단독주택': ['실거주', '투자'] }[k]);
+      add(3, o ? '거래 희망 시기' : d === '빌리고' ? '입주 시기' : '매입 시기', 'one', ['1개월 안', '3개월 안', '6개월 안', '천천히']);
+      if (!o) add(3, '중요하게 보는 점', 'many', { '상가': ['1층', '주차', '유동인구', '대로변'], '빌딩': ['신축급', '대로변·코너', '주차', '역세권'],
+        '아파트': ['학군', '역세권', '남향', '조용한 곳'], '토지': ['도로 접함', '평지', '대로변'], '단독주택': ['마당', '주차', '조용한 곳'] }[k]);
+
+      add(4, '연락받기 좋은 시간', 'one', ['아무 때나', '오전', '오후', '저녁']);
+      return list;
+    }
+
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    function render() {
+      if (!f.deal.value || !f.kind.value) return;
+      const o = offer();
+      f.querySelector('.where-h').textContent = o ? '매물이 어디에 있나요?' : '어디를 찾으세요?';
+      f.querySelector('.where-t').textContent = o ? '주소' : '희망 지역 1순위';
+      f.area.placeholder = o ? '예: 지족동 ○○아파트' : '예: 지족동';
+      f.querySelector('.near').hidden = o;
+      const boxes = steps.map(s => s.querySelector('.extra'));
+      boxes.forEach(b => b && b.replaceChildren());
+      questions().forEach(q => {
+        const box = boxes[q.at];
+        if (q.type === 'text') {
+          const label = el('label', 'q'), input = el('input', 'in-t');
+          label.style.display = 'block';
+          input.maxLength = 40; input.placeholder = q.extra; input.value = answers[q.label] || '';
+          input.oninput = () => answers[q.label] = input.value;
+          label.append(el('span', 'q-t', q.label), input);
+          box.append(label);
+          return;
         }
-        for (const button of toggles) {
-          const expanded = open && button === toggle;
-          button.setAttribute('aria-expanded', expanded);
-          button.querySelector('.inquiry-icon').textContent = expanded ? '−' : '+';
-        }
-        if (open) toggle.parentElement.append(f);
-        f.hidden = !open;
-        reveal();
+        const set = el('fieldset', 'q'), chips = el('div', 'chips'), title = el('legend', 'q-t', q.label);
+        if (q.type === 'many') title.append(el('small', '', '여러 개 선택 가능'));
+        q.extra.forEach(value => {
+          const label = el('label', 'chip'), input = el('input');
+          input.type = q.type === 'many' ? 'checkbox' : 'radio';
+          input.name = 'x-' + q.label; input.value = value;
+          input.checked = (answers[q.label] || '').split(', ').includes(value);
+          input.onchange = () => answers[q.label] = [...chips.querySelectorAll('input:checked')].map(i => i.value).join(', ');
+          label.append(input, el('span', '', value));
+          chips.append(label);
+        });
+        set.append(title, chips);
+        box.append(set);
       });
     }
+    // 서버를 바꾸지 않도록 추가 답은 '남길 말' 칸(1000자)에 줄 단위로 합쳐 보냄. 문자에는 앞부분만 보이므로 가격·면적이 먼저
+    function fullMemo() {
+      const order = questions().sort((a, b) => (a.at !== 2) - (b.at !== 2));
+      const lines = order.map(q => (answers[q.label] || '').trim() && `${q.label}: ${answers[q.label].trim()}`).filter(Boolean);
+      if (f.memo.value.trim()) lines.push('남긴 말: ' + f.memo.value.trim());
+      return lines.join('\n');
+    }
+
+    function go(n, focus = true) {
+      step = n; reached = Math.max(reached, n);
+      steps.forEach((s, i) => s.hidden = i !== n);
+      rail.forEach((b, i) => {
+        b.disabled = i > reached;
+        b.classList.toggle('done', i !== n && i < reached);
+        i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+      });
+      prev.hidden = n === 0;
+      next.hidden = n === steps.length - 1;
+      btn.hidden = !next.hidden;
+      show('', '');
+      if (focus) {
+        steps[n].querySelector('h3').focus({ preventScroll: true });
+        // 좁은 화면에서는 카드 위쪽이 보이게 맞춤
+        if (innerWidth <= 860 && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: 'start' });
+      }
+    }
+    const ready = () => {
+      if (f.deal.value && f.kind.value) return true;
+      go(0, false);
+      show(f.deal.value ? '매물 종류를 골라 주세요.' : '하고 싶은 일을 골라 주세요.', 'err');
+      return false;
+    };
+    next.onclick = () => { if (ready()) go(step + 1); };
+    prev.onclick = () => go(step - 1);
+    rail.forEach((b, i) => b.onclick = () => { if (i === 0 || ready()) go(i); });
+    steps[0].addEventListener('change', () => { render(); if (f.deal.value && f.kind.value) show('', ''); });
+    f.querySelector('.near').onclick = e => { const b = e.target.closest('button'); if (b) f.area.value = b.textContent; };
+    // 입력 칸에서 Enter는 다음 단계로 (마지막 단계에서만 보내기)
+    f.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || !e.target.matches('input') || step === steps.length - 1) return;
+      e.preventDefault();
+      if (!e.isComposing) next.click();
+    });
+    go(0, false);
 
     // 접수 완료 팝업. 마크업·CSS를 여기서 만들어 붙임(#inq-done 안에서만 적용)
     const done = (() => {
@@ -990,7 +1037,8 @@
 
     f.onsubmit = async e => {
       e.preventDefault();
-      if (busy || send.hidden) return;
+      if (busy || !ready()) return;
+      if (step !== steps.length - 1) return;
       const bad = Object.keys(checks).filter(k => checks[k]());
       for (const k in fields) mark(k, bad.includes(k));
       if (bad.length) { show(checks[bad[0]](), 'err'); fields[bad[0]].focus(); return; }
@@ -998,13 +1046,13 @@
       const what = [f.area.value.trim(), f.kind.value].filter(Boolean).join(' ') + ' · ' + f.deal.value + ' 싶음'; // 팝업에 보여줄 요약(reset 전에 만듦)
       busy = true; btn.disabled = true; f.setAttribute('aria-busy', 'true'); show('보내는 중입니다…', '');
       const res = await sendInquiry({ area: f.area.value.trim(), kind: f.kind.value, want: f.deal.value, name: f.elements['name'].value.trim(), phone: f.tel.value.trim(),
-                                      memo: f.memo.value, agree: f.agree.checked, website: f.website.value });
+                                      memo: fullMemo(), agree: f.agree.checked, website: f.website.value });
       busy = false; btn.disabled = false; f.removeAttribute('aria-busy');
       if (res.ok) {
         f.reset();
-        delete selectedDeals[mode];
-        more.open = false;
-        restartRegion();
+        for (const k in answers) delete answers[k];
+        reached = 0;
+        go(0, false);
         for (const k in fields) mark(k, false);
         show('접수되었습니다. 확인 후 바로 전화드리겠습니다.', 'ok');
         done(what);
