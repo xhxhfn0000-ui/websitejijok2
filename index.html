@@ -281,15 +281,43 @@
   #z5 .wrap { max-width:1240px; }
   #z5 .eyebrow { color:#f1dcae; }
   #z5 .lead { color:rgba(255,255,255,.72); }
-  .deals { margin-top:44px; border-top:1px solid rgba(255,255,255,.7); }
-  .deal { display:grid; grid-template-columns:110px 1fr 1fr auto; gap:20px; align-items:baseline; padding:24px 4px; border-bottom:1px solid rgba(255,255,255,.2); }
-  .deal:hover { padding-left:16px; }
-  .deal small { font-size:13px; color:#f1dcae; }
-  .deal h3 { font-size:clamp(17px,1.6vw,22px); font-weight:600; }
-  .deal p { font-size:14px; color:rgba(255,255,255,.72); }
-  .deal em { font-style:normal; font-size:13px; border:1px solid rgba(255,255,255,.45); padding:4px 12px; }
+  /* 연도 타임라인: 마우스를 따라 세로선이 움직이고, 그 해의 거래가 나타남 */
+  #z5 .tl { margin-top:36px; }
+  #z5 .tl-track { position:relative; height:clamp(170px,27vh,250px); border-top:1px solid rgba(255,255,255,.7); border-bottom:1px solid rgba(255,255,255,.2); cursor:crosshair; touch-action:pan-y; }
+  #z5 .tl-cols { display:grid; grid-template-columns:repeat(var(--n),1fr); height:100%; }
+  #z5 .tl-col { position:relative; border:0; border-left:1px solid rgba(255,255,255,.09); background:none; color:rgba(255,255,255,.38); font:inherit; cursor:inherit; transition:color .3s, background-color .4s; }
+  #z5 .tl-col b { position:absolute; left:0; right:0; top:16px; font-family:"Playfair Display","Noto Serif KR",serif; font-weight:500; font-size:clamp(13px,1.4vw,19px); transition:translate .35s cubic-bezier(.2,.7,.2,1); }
+  #z5 .tl-col i { position:absolute; left:12%; right:12%; top:var(--top); padding:7px 4px; border-radius:6px; font-style:normal; font-size:12px; white-space:nowrap; overflow:hidden; background:rgba(255,255,255,.07); transition:background-color .35s, color .35s, translate .45s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+  #z5 .tl-col.on { color:#fff; background:linear-gradient(180deg,rgba(241,220,174,.13),rgba(241,220,174,0)); }
+  #z5 .tl-col.on b { translate:0 -3px; color:#f1dcae; }
+  #z5 .tl-col.on i { background:#f1dcae; color:#0b1f45; font-weight:600; translate:0 -8px; box-shadow:0 12px 24px rgba(0,0,0,.3); }
+  #z5 .tl-col:focus-visible { outline:2px solid #f1dcae; outline-offset:-3px; }
+  #z5 .tl-line { position:absolute; top:-1px; bottom:0; left:0; width:1px; background:#f1dcae; pointer-events:none; translate:var(--x,0) 0; transition:translate .18s ease-out; }
+  #z5 .tl-line::before { content:""; position:absolute; left:-5px; top:-5px; width:11px; height:11px; border-radius:50%; background:#f1dcae; box-shadow:0 0 0 6px rgba(241,220,174,.18); }
+  #z5 .tl-card { display:grid; grid-template-columns:minmax(200px,.8fr) 2fr; gap:clamp(16px,4vw,56px); margin-top:24px; }
+  #z5 .tl-year { font-family:"Playfair Display","Noto Serif KR",serif; font-weight:500; font-size:clamp(48px,min(6.4vw,10vh),88px); line-height:1; color:#f1dcae; }
+  #z5 .tl-sum { margin-top:10px; font-size:14px; color:rgba(255,255,255,.72); word-break:keep-all; }
+  #z5 .tl-list { list-style:none; border-top:1px solid rgba(255,255,255,.35); }
+  #z5 .tl-list li { display:grid; grid-template-columns:70px 1fr 1fr auto; gap:14px; align-items:baseline; padding:12px 4px; border-bottom:1px solid rgba(255,255,255,.18); }
+  #z5 .tl-list small { font-size:13px; color:#f1dcae; }
+  #z5 .tl-list h3 { font-size:17px; font-weight:600; word-break:keep-all; }
+  #z5 .tl-list p { font-size:14px; color:rgba(255,255,255,.72); }
+  #z5 .tl-list em { font-style:normal; font-size:12px; border:1px solid rgba(255,255,255,.45); padding:3px 10px; }
+  #z5 .tl-card.swap .tl-year, #z5 .tl-card.swap .tl-sum, #z5 .tl-card.swap li { animation:tlIn .5s cubic-bezier(.2,.7,.2,1) both; }
+  #z5 .tl-card.swap li:nth-child(2) { animation-delay:.07s; }
+  #z5 .tl-card.swap li:nth-child(3) { animation-delay:.14s; }
+  @keyframes tlIn { from { opacity:0; translate:0 18px; } }
+  @media (max-width:860px){
+    #z5 .tl-track { height:84px; }
+    #z5 .tl-col i { display:none; }
+    #z5 .tl-col b { top:32px; font-size:12px; }
+    #z5 .tl-card { grid-template-columns:1fr; }
+    #z5 .tl-list li { grid-template-columns:1fr auto; gap:4px 12px; }
+    #z5 .tl-list small, #z5 .tl-list p { grid-column:1/-1; }
+    #z5 .tl-list em { grid-column:2; grid-row:2; }
+  }
+  @media (prefers-reduced-motion:reduce){ #z5 .tl-card.swap * { animation:none !important; } #z5 .tl-line, #z5 .tl-col b, #z5 .tl-col i { transition:none; } }
   #z5 .note { margin-top:14px; font-size:12px; color:rgba(255,255,255,.55); }
-  @media (max-width:860px){ .deal { grid-template-columns:1fr auto; gap:6px 14px; } .deal small, .deal p { grid-column:1/-1; } }
 
   /* ===== 시안: 매물의뢰 (문장 빈칸 채우기) ===== */
   #z2 { height:auto; min-height:0; background:#f6f5f2; color:#0f1b2d; padding:108px clamp(18px,4.5vw,76px) 68px; }
@@ -398,8 +426,6 @@
     #z2 .msg { margin-top:6px; }
     #z2 .callnow { margin-top:4px; }
     /* 계약실적 */
-    #z5 .deals { margin-top:clamp(12px,2.2vh,36px); }
-    #z5 .deal { padding-top:clamp(8px,1.5vh,20px); padding-bottom:clamp(8px,1.5vh,20px); }
     #z5 .note { margin-top:8px; }
     /* 회사소개 · 인사이트 */
     #z3 .about, #z6 .posts { margin-top:clamp(20px,4vh,48px); }
@@ -564,12 +590,9 @@
   <section class="zone" id="z5">
     <div class="wrap">
       <div class="head"><div><p class="eyebrow">계약실적</p><h2 class="sec-h"><span><i>믿고 맡겨 주신</i></span><span><i>거래들</i></span></h2></div><p class="lead">빌딩 매각부터 대형 임대, 아파트까지. 거래 당사자의 정보는 공개하지 않습니다.</p></div>
-      <div class="deals">
-        <article class="deal rv" style="--d:0.35s"><small>빌딩</small><h3>근린생활 빌딩 매각</h3><p>유성구 ○○동 · 지상 ○층</p><em>매매</em></article>
-        <article class="deal rv" style="--d:0.45s"><small>상가</small><h3>대형 매장 임대</h3><p>대전 ○○구 · 전용 ○○○㎡</p><em>임대</em></article>
-        <article class="deal rv" style="--d:0.55s"><small>상가</small><h3>대로변 1층 상가 임대</h3><p>지족동 · 전용 ○○㎡</p><em>임대</em></article>
-        <article class="deal rv" style="--d:0.65s"><small>토지</small><h3>근린생활 용지 매매</h3><p>유성구 ○○동 · ○○○㎡</p><em>매매</em></article>
-        <article class="deal rv" style="--d:0.75s"><small>아파트</small><h3>열매마을 아파트 매매</h3><p>지족동 · 전용 84㎡</p><em>매매</em></article>
+      <div class="tl rv" style="--d:.35s">
+        <div class="tl-track" role="group" aria-label="연도 선택"><div class="tl-cols"></div><span class="tl-line" aria-hidden="true"></span></div>
+        <div class="tl-card" aria-live="polite"><div><p class="tl-year"></p><p class="tl-sum"></p></div><ul class="tl-list"></ul></div>
       </div>
       <p class="note">예시 화면입니다. 실제 실적과 숫자는 확인 후 입력합니다.</p>
     </div>
@@ -943,6 +966,53 @@
         if (fields[res.field]) { mark(res.field, true); fields[res.field].focus(); }
       }
     };
+  })();
+</script>
+<script>
+  // 계약실적 연도 타임라인. 아래 내용은 모두 예시이니 실제 실적으로 바꾸세요: [연도, 한 줄 설명, [[종류, 제목, 위치·면적, 거래], …]]
+  (() => {
+    const b = (t) => ['빌딩', t, '유성구 ○○동 · 지상 ○층', '매매'], r = (t) => ['상가', t, '지족동 · 전용 ○○㎡', '임대'],
+          l = (t) => ['토지', t, '유성구 ○○동 · ○○○㎡', '매매'], a = (t) => ['아파트', t, '지족동 · 전용 84㎡', '매매'];
+    const years = [
+      [2017, '', [r('대로변 1층 상가 임대'), a('열매마을 아파트 매매'), l('주택 용지 매매')]],
+      [2018, '', [b('근린생활 빌딩 매각'), a('반석마을 아파트 매매'), r('학원 자리 임대')]],
+      [2019, '', [r('대형 매장 임대'), l('근린생활 용지 매매'), a('열매마을 아파트 매매')]],
+      [2020, '', [a('노은동 아파트 매매'), r('병원 자리 임대'), b('상가 건물 매각')]],
+      [2021, '', [b('중대형 빌딩 매각'), r('카페 자리 임대'), a('반석마을 아파트 매매')]],
+      [2022, '', [l('상업 용지 매매'), r('사무실 임대'), a('열매마을 아파트 매매')]],
+      [2023, '', [r('프랜차이즈 매장 임대'), b('근린생활 빌딩 매각'), a('노은동 아파트 매매')]],
+      [2024, '', [a('열매마을 아파트 매매'), r('대형 매장 임대'), l('근린생활 용지 매매')]],
+      [2025, '', [b('통건물 매각'), r('대로변 1층 상가 임대'), a('반석마을 아파트 매매')]],
+      [2026, '', [b('근린생활 빌딩 매각'), r('대형 매장 임대'), a('열매마을 아파트 매매')]]
+    ];
+    const track = document.querySelector('#z5 .tl-track'), cols = track.querySelector('.tl-cols'), card = document.querySelector('#z5 .tl-card'), n = years.length;
+    track.style.setProperty('--n', n);
+    cols.innerHTML = years.map(([y, , d], i) => `<button type="button" class="tl-col" aria-label="${y}년"><b>${y}</b><i style="--top:${[40, 58, 74][i % 3]}%">${d[0][0]}</i></button>`).join('');
+    const btns = [...cols.children];
+    let now = -1;
+    const pick = i => {
+      if (i === now) return;
+      now = i;
+      const [y, sum, d] = years[i];
+      btns.forEach((x, k) => { x.classList.toggle('on', k === i); x.setAttribute('aria-pressed', k === i); });
+      card.querySelector('.tl-year').textContent = y;
+      card.querySelector('.tl-sum').textContent = sum || '이 해의 계약 ○○건 · 대표 거래';
+      card.querySelector('.tl-list').innerHTML = d.map(([k, t, p, e]) => `<li><small>${k}</small><h3>${t}</h3><p>${p}</p><em>${e}</em></li>`).join('');
+      card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+    };
+    const line = x => track.style.setProperty('--x', x + 'px');
+    const rest = () => line((now + .5) / n * track.clientWidth);
+    const move = e => {
+      const box = track.getBoundingClientRect(), x = Math.min(Math.max(e.clientX - box.left, 0), box.width - 1);
+      line(x); pick(Math.floor(x / box.width * n));
+    };
+    track.addEventListener('pointermove', move);
+    track.addEventListener('pointerdown', move);
+    track.addEventListener('pointerleave', rest);
+    btns.forEach((x, i) => { x.onfocus = x.onclick = () => { pick(i); if (!track.matches(':hover')) rest(); }; });
+    cols.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k && btns[now + k]) { e.preventDefault(); btns[now + k].focus(); } };
+    addEventListener('resize', rest);
+    pick(n - 1); rest();
   })();
 </script>
 </body>
