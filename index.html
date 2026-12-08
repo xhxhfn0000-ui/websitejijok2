@@ -302,29 +302,23 @@
 
   /* ===== 매물의뢰: 5단계 상담 카드 ===== */
   #z2 { height:auto; background:#ece8df; color:#0f1b2d; padding:96px clamp(18px,4.5vw,76px) 32px; word-break:keep-all; }
-  #z2 .wrap { max-width:960px; }
+  #z2 .wrap { max-width:600px; }
   #z2 .inquiry-head { text-align:center; margin-bottom:22px; }
   #z2 .sec-h { font-size:clamp(27px,3vw,39px); margin-top:6px; }
-  #z2 .req { display:grid; grid-template-columns:230px minmax(0,1fr); background:#fff; border-top:3px solid #9a7a2e; box-shadow:0 18px 50px rgba(15,27,45,.1); }
+  #z2 .req { background:#fff; border-top:3px solid #9a7a2e; box-shadow:0 18px 50px rgba(15,27,45,.1); }
   #z2 .req [hidden] { display:none !important; }
-  /* 왼쪽: 진행 순서 + 전화 */
-  #z2 .rail { display:flex; flex-direction:column; justify-content:space-between; gap:24px; padding:30px 24px 24px; background:#f6f5f2; border-right:1px solid #e2ded3; }
-  #z2 .rail ol { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
-  #z2 .rail ol button { display:flex; align-items:center; gap:12px; width:100%; padding:8px 0; border:0; background:none; font:inherit; font-size:15px; color:#8a8f98; text-align:left; cursor:pointer; }
-  #z2 .rail ol button:disabled { cursor:default; }
-  #z2 .rail ol i { display:grid; place-items:center; width:26px; height:26px; flex:none; border:1px solid #c9c4b6; border-radius:50%; background:#fff; font-style:normal; font-size:12px; }
-  #z2 .rail ol .done { color:#4a5568; }
-  #z2 .rail ol .done i { border-color:#9a7a2e; color:#9a7a2e; }
-  #z2 .rail ol [aria-current] { color:#0f1b2d; font-weight:700; }
-  #z2 .rail ol [aria-current] i { border-color:#0f2f66; background:#0f2f66; color:#fff; }
-  #z2 .callnow { margin:0; padding-top:18px; border-top:1px solid #e2ded3; font-size:13px; color:#6b7280; }
-  #z2 .callnow a { display:block; margin-top:4px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-size:21px; color:#0f1b2d; }
-  /* 오른쪽: 질문 */
-  #z2 .panel { display:flex; flex-direction:column; min-width:0; min-height:470px; padding:30px 36px 24px; }
+  /* 진행 표시 + 전화 */
+  #z2 .progress { display:flex; align-items:center; gap:14px; padding:18px 36px 0; font-size:12px; color:#8a8f98; }
+  #z2 .progress i { flex:1; height:2px; background:#e6e3da; }
+  #z2 .progress i b { display:block; height:100%; width:20%; background:#0f2f66; transition:width .3s; }
+  #z2 .callnow { margin:16px 0 0; text-align:center; font-size:14px; color:#6b7280; }
+  #z2 .callnow a { margin-left:6px; font-weight:600; color:#0f1b2d; border-bottom:1px solid #9a7a2e; }
+  /* 질문 */
+  #z2 .panel { display:flex; flex-direction:column; min-width:0; min-height:420px; padding:22px 36px 24px; }
   #z2 .step:not([hidden]) { animation:inquiry-reveal .25s ease-out both; }
   @keyframes inquiry-reveal { from { opacity:0; transform:translateX(12px); } }
   #z2 .step h3 { font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:600; font-size:22px; line-height:1.4; outline:0; }
-  #z2 .step .hint { margin-top:4px; font-size:13px; color:#8a8f98; }
+  #z2 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   #z2 fieldset { min-width:0; margin:0; padding:0; border:0; }
   #z2 .q { margin-top:18px; }
   #z2 .q-t { display:block; margin-bottom:8px; padding:0; font-size:14px; font-weight:600; color:#4a5568; }
@@ -340,8 +334,7 @@
   #z2 .chip input:checked + span { border-color:#0f2f66; background:#0f2f66; color:#fff; }
   #z2 .chip input:focus-visible + span, #z2 button:focus-visible { outline:2px solid #9a7a2e; outline-offset:2px; }
   #z2 .big { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
-  #z2 .big .chip span { min-height:64px; padding:8px 6px; text-align:center; line-height:1.35; }
-  #z2 .big small { display:block; margin-top:2px; font-size:12px; font-weight:400; opacity:.7; }
+  #z2 .big .chip span { min-height:52px; padding:6px; }
   #z2 .in-t { width:100%; min-width:0; min-height:46px; padding:8px 12px; border:1px solid #c9c4b6; border-radius:4px; background:#fff; color:#0f1b2d; font:inherit; font-size:16px; }
   #z2 textarea.in-t { display:block; height:76px; line-height:1.6; resize:none; }
   #z2 .in-t::placeholder { color:#a3abb8; }
@@ -380,13 +373,8 @@
   #z2 .callnow a { font-weight:600; color:#0f1b2d; border-bottom:1px solid #9a7a2e; }
   @media (max-width:860px){
     #z2 { padding-top:88px; padding-bottom:40px; }
-    #z2 .req { grid-template-columns:minmax(0,1fr); }
-    #z2 .rail { padding:14px 18px; gap:10px; border-right:0; border-bottom:1px solid #e2ded3; }
-    #z2 .rail ol { grid-template-columns:repeat(5,1fr); }
-    #z2 .rail ol button { flex-direction:column; gap:4px; padding:0; font-size:12px; text-align:center; }
-    #z2 .callnow { padding-top:10px; text-align:center; }
-    #z2 .callnow a { display:inline; margin-left:6px; font-size:16px; }
-    #z2 .panel { min-height:0; padding:22px 18px 18px; }
+    #z2 .progress { padding:16px 18px 0; }
+    #z2 .panel { min-height:0; padding:18px; }
     #z2 .qs { grid-template-columns:minmax(0,1fr); }
     #z2 .big { grid-template-columns:repeat(2,minmax(0,1fr)); }
     #z2 .chip span { padding-inline:14px; }
@@ -574,25 +562,21 @@
     <div class="wrap">
       <div class="inquiry-head"><p class="eyebrow">매물의뢰</p><h2 class="sec-h">어떤 상담이 필요하세요?</h2></div>
       <form class="req" id="inquiry-form">
-        <div class="rail">
-          <ol><li><button type="button"><i>1</i>종류</button></li><li><button type="button"><i>2</i>위치</button></li><li><button type="button"><i>3</i>조건</button></li><li><button type="button"><i>4</i>상황</button></li><li><button type="button"><i>5</i>연락처</button></li></ol>
-          <p class="callnow">바로 통화<a href="tel:0428228924">042-822-8924</a></p>
-        </div>
+        <div class="progress" aria-hidden="true"><i><b></b></i><span></span></div>
         <div class="panel">
           <section class="step">
-            <h3 tabindex="-1">무엇을 도와드릴까요?</h3>
-            <fieldset class="q"><legend class="q-t">하고 싶은 일</legend><div class="chips big"><label class="chip"><input type="radio" name="deal" value="팔고"><span>매도<small>팔고 싶어요</small></span></label><label class="chip"><input type="radio" name="deal" value="임대 놓고"><span>임대<small>세 놓고 싶어요</small></span></label><label class="chip"><input type="radio" name="deal" value="사고"><span>매수<small>사고 싶어요</small></span></label><label class="chip"><input type="radio" name="deal" value="빌리고"><span>임차<small>빌리고 싶어요</small></span></label></div></fieldset>
-            <fieldset class="q"><legend class="q-t">매물 종류</legend><div class="chips"><label class="chip"><input type="radio" name="kind" value="상가"><span>상가</span></label><label class="chip"><input type="radio" name="kind" value="빌딩"><span>빌딩</span></label><label class="chip"><input type="radio" name="kind" value="아파트"><span>아파트</span></label><label class="chip"><input type="radio" name="kind" value="토지"><span>토지</span></label><label class="chip"><input type="radio" name="kind" value="단독주택"><span>단독주택</span></label></div></fieldset>
+            <h3 tabindex="-1" class="sr">무엇을 도와드릴까요?</h3>
+            <fieldset class="q"><legend class="q-t">하고 싶은 일</legend><div class="chips big"><label class="chip"><input type="radio" name="deal" value="팔고"><span>매도</span></label><label class="chip"><input type="radio" name="deal" value="임대 놓고"><span>임대</span></label><label class="chip"><input type="radio" name="deal" value="사고"><span>매수</span></label><label class="chip"><input type="radio" name="deal" value="빌리고"><span>임차</span></label></div></fieldset>
+            <fieldset class="q kinds" hidden><legend class="q-t">매물 종류</legend><div class="chips"><label class="chip"><input type="radio" name="kind" value="상가"><span>상가</span></label><label class="chip"><input type="radio" name="kind" value="빌딩"><span>빌딩</span></label><label class="chip"><input type="radio" name="kind" value="아파트"><span>아파트</span></label><label class="chip"><input type="radio" name="kind" value="토지"><span>토지</span></label><label class="chip"><input type="radio" name="kind" value="단독주택"><span>단독주택</span></label></div></fieldset>
           </section>
           <section class="step" hidden>
             <h3 tabindex="-1" class="where-h">어디를 찾으세요?</h3>
-            <p class="hint">모르거나 정하지 않았으면 비워두고 넘어가도 됩니다.</p>
             <div class="q"><label class="q-t where-t" for="inq-area">희망 지역 1순위</label><input class="in-t" id="inq-area" name="area" maxlength="60" placeholder="예: 지족동">
               <div class="chips near"><button type="button" class="chip">지족동</button><button type="button" class="chip">반석동</button><button type="button" class="chip">노은동</button><button type="button" class="chip">죽동</button></div></div>
             <div class="extra"></div>
           </section>
-          <section class="step" hidden><h3 tabindex="-1">조건을 알려주세요</h3><p class="hint">아는 만큼만 적어 주세요.</p><div class="extra qs"></div></section>
-          <section class="step" hidden><h3 tabindex="-1">상황을 알려주세요</h3><p class="hint">해당하는 것을 눌러 주세요. 넘어가도 됩니다.</p><div class="extra"></div></section>
+          <section class="step" hidden><h3 tabindex="-1">조건을 알려주세요</h3><div class="extra qs"></div></section>
+          <section class="step" hidden><h3 tabindex="-1">상황을 알려주세요</h3><div class="extra"></div></section>
           <section class="step" hidden>
             <h3 tabindex="-1">어디로 연락드릴까요?</h3>
             <div class="qs">
@@ -612,6 +596,7 @@
           </div>
         </div>
       </form>
+      <p class="callnow">바로 통화<a href="tel:0428228924">042-822-8924</a></p>
     </div>
   </section>
   <section class="zone" id="z5">
@@ -867,8 +852,8 @@
     };
     const mark = (k, bad) => bad ? fields[k].setAttribute('aria-invalid', 'true') : fields[k].removeAttribute('aria-invalid');
     const show = (text, type) => { msg.textContent = text; msg.classList.toggle('ok', type === 'ok'); msg.classList.toggle('err', type === 'err'); };
-    let busy = false, step = 0, reached = 0;
-    const steps = [...f.querySelectorAll('.step')], rail = [...f.querySelectorAll('.rail ol button')];
+    let busy = false, step = 0;
+    const steps = [...f.querySelectorAll('.step')], bar = f.querySelector('.progress b'), count = f.querySelector('.progress span');
     const prev = f.querySelector('.prev'), next = f.querySelector('.next');
     const answers = {}; // 추가 질문의 답. 이전으로 돌아가도 남아 있음
     const offer = () => ['팔고', '임대 놓고'].includes(f.deal.value);
@@ -943,14 +928,17 @@
       return lines.join('\n');
     }
 
+    // 2~4단계는 선택 질문: 아무것도 안 채웠으면 '건너뛰기'로 보여 줌
+    const label = () => {
+      const filled = [...steps[step].querySelectorAll('input')].some(i => /radio|checkbox/.test(i.type) ? i.checked : i.value.trim());
+      next.firstChild.textContent = step === 0 || filled ? '다음' : '건너뛰기';
+    };
     function go(n, focus = true) {
-      step = n; reached = Math.max(reached, n);
+      step = n;
       steps.forEach((s, i) => s.hidden = i !== n);
-      rail.forEach((b, i) => {
-        b.disabled = i > reached;
-        b.classList.toggle('done', i !== n && i < reached);
-        i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
-      });
+      bar.style.width = (n + 1) / steps.length * 100 + '%';
+      count.textContent = `${n + 1} / ${steps.length}`;
+      label();
       prev.hidden = n === 0;
       next.hidden = n === steps.length - 1;
       btn.hidden = !next.hidden;
@@ -969,9 +957,10 @@
     };
     next.onclick = () => { if (ready()) go(step + 1); };
     prev.onclick = () => go(step - 1);
-    rail.forEach((b, i) => b.onclick = () => { if (i === 0 || ready()) go(i); });
-    steps[0].addEventListener('change', () => { render(); if (f.deal.value && f.kind.value) show('', ''); });
-    f.querySelector('.near').onclick = e => { const b = e.target.closest('button'); if (b) f.area.value = b.textContent; };
+    f.addEventListener('input', label);
+    f.addEventListener('change', label);
+    steps[0].addEventListener('change', () => { f.querySelector('.kinds').hidden = false; render(); if (f.deal.value && f.kind.value) show('', ''); });
+    f.querySelector('.near').onclick = e => { const b = e.target.closest('button'); if (b) { f.area.value = b.textContent; label(); } };
     // 입력 칸에서 Enter는 다음 단계로 (마지막 단계에서만 보내기)
     f.addEventListener('keydown', e => {
       if (e.key !== 'Enter' || !e.target.matches('input') || step === steps.length - 1) return;
@@ -1051,7 +1040,7 @@
       if (res.ok) {
         f.reset();
         for (const k in answers) delete answers[k];
-        reached = 0;
+        f.querySelector('.kinds').hidden = true;
         go(0, false);
         for (const k in fields) mark(k, false);
         show('접수되었습니다. 확인 후 바로 전화드리겠습니다.', 'ok');
