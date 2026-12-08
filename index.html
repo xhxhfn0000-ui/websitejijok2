@@ -279,7 +279,6 @@
   /* ===== 시안: 계약실적 ===== 숫자 → 대표 거래 → 연도별 목록 */
   #z5 { height:auto; min-height:100vh; min-height:100dvh; background:#fff; color:#0f1b2d; padding:132px clamp(18px,4.5vw,76px) 96px; }
   #z5 .wrap { max-width:1240px; }
-  #z5 h3.part { margin:72px 0 18px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:500; font-size:clamp(20px,2vw,26px); }
   #z5 .figs { display:grid; grid-template-columns:repeat(3,1fr); margin-top:40px; border-top:1px solid #0f1b2d; border-bottom:1px solid #d9dad6; }
   #z5 .fig { padding:26px 24px; }
   #z5 .fig + .fig { border-left:1px solid #d9dad6; }
@@ -287,17 +286,6 @@
   #z5 .fig dd { margin-top:8px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-size:clamp(36px,4.6vw,62px); font-weight:500; line-height:1.15; color:#0f2f66; font-variant-numeric:lining-nums tabular-nums; }
   #z5 .fig dd small { margin-left:6px; font-family:var(--sans); font-size:15px; font-weight:500; color:#6b7280; }
   #z5 .asof { margin-top:10px; font-size:12px; color:#9ca3af; text-align:right; }
-  #z5 .picks { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(20px,3vw,44px); }
-  #z5 .pick { display:flex; flex-direction:column; padding-top:20px; border-top:1px solid #0f1b2d; }
-  #z5 .pick small { font-size:12px; font-weight:600; letter-spacing:.08em; color:#9a7a2e; }
-  #z5 .pick h4 { margin-top:12px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:500; font-size:clamp(21px,2.1vw,28px); line-height:1.4; color:#0f2f66; word-break:keep-all; }
-  #z5 .pick .spec { margin-top:8px; font-size:14px; color:#6b7280; }
-  #z5 .pick details { margin-top:16px; }
-  #z5 .pick summary { list-style:none; cursor:pointer; font-size:13px; font-weight:600; color:#9a7a2e; }
-  #z5 .pick summary::-webkit-details-marker { display:none; }
-  #z5 .pick summary::after { content:" +"; }
-  #z5 .pick details[open] summary::after { content:" −"; }
-  #z5 .pick .how { margin-top:10px; font-size:14px; line-height:1.85; color:#4a5568; word-break:keep-all; }
   #z5 .years { display:flex; gap:28px; overflow-x:auto; border-bottom:1px solid #d9dad6; scrollbar-width:none; }
   #z5 .years button { flex:none; padding:0 0 12px; border:0; border-bottom:2px solid transparent; background:none; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-size:18px; color:#8a8f98; cursor:pointer; transition:color .2s, border-color .2s; }
   #z5 .years button:hover { color:#0f1b2d; }
@@ -310,14 +298,11 @@
   #z5 tbody tr:nth-child(2) { animation-delay:.05s; }
   #z5 tbody tr:nth-child(3) { animation-delay:.1s; }
   @keyframes tlIn { from { opacity:0; translate:0 10px; } }
-  #z5 .sign { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 24px; margin-top:40px; padding:20px 24px; background:#f6f5f2; border-left:3px solid #9a7a2e; font-size:14px; color:#4a5568; }
-  #z5 .note { margin-top:12px; font-size:12px; color:#b45309; }
   @media (max-width:860px){
-    #z5 .figs, #z5 .picks { grid-template-columns:1fr; }
+    #z5 .figs { grid-template-columns:1fr; }
     #z5 .fig { display:flex; justify-content:space-between; align-items:center; padding:16px 4px; }
     #z5 .fig dd { margin:0; font-size:32px; }
     #z5 .fig + .fig { border-left:0; border-top:1px solid #d9dad6; }
-    #z5 h3.part { margin-top:48px; }
     #z5 tr { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:14px 4px; border-bottom:1px solid #d9dad6; }
     #z5 td { padding:0; border:0; }
     #z5 td:nth-child(1) { grid-column:1/-1; font-size:12px; color:#0f2f66; font-weight:600; }
@@ -460,12 +445,34 @@
   #z2 { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; justify-content:center; background:#ece8df; }
   #z2 .wrap { width:100%; margin-left:auto; margin-right:auto; }
   #z3 { background:#ece8df; }
+  #z5 .cases { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.4vw,32px); margin-top:24px; }
+  #z5 .case-open { display:flex; flex-direction:column; align-items:flex-start; width:100%; height:100%; padding:0; border:0; background:none; font:inherit; color:inherit; text-align:left; cursor:pointer; }
+  #z5 .shot { display:grid; place-items:center; background:#ece8df; font-size:13px; color:#8a8577; }
+  #z5 .case .shot { width:100%; height:clamp(110px,14vh,190px); transition:filter .3s; }
+  #z5 .case-open:hover .shot { filter:brightness(.95); }
+  #z5 .tag { margin-top:14px; font-size:12px; font-weight:600; letter-spacing:.08em; color:#9a7a2e; }
+  #z5 .case b { margin-top:6px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:600; font-size:clamp(18px,1.6vw,22px); word-break:keep-all; }
+  #z5 .case ul { list-style:none; margin-top:8px; font-size:14px; line-height:1.8; color:#4a5568; }
+  #z5 .case em { margin-top:8px; font-style:normal; font-size:13px; font-weight:600; color:#0f2f66; }
+  #z5 .case-open:focus-visible { outline:2px solid #9a7a2e; outline-offset:6px; }
+  #z5 .foot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-top:22px; padding-top:14px; border-top:1px solid #d9dad6; font-size:12px; line-height:1.7; color:#6b7280; }
+  #z5 .note { color:#b45309; }
+  #z5 .all { padding:13px 24px; border:0; background:#0f2f66; font:inherit; font-size:14px; font-weight:600; color:#fff; cursor:pointer; }
+  #z5 .pop { margin:auto; width:min(720px,calc(100% - 28px)); max-height:86vh; overflow:auto; border:0; padding:32px clamp(18px,4vw,40px); background:#fff; color:#0f1b2d; box-shadow:0 30px 80px rgba(6,20,48,.35); }
+  #z5 .pop[open] { animation:tlIn .3s cubic-bezier(.2,.7,.2,1); }
+  #z5 .pop::backdrop { background:rgba(9,20,40,.6); }
+  #z5 .pop .x { float:right; border:0; background:none; font-size:28px; line-height:1; color:#6b7280; cursor:pointer; }
+  #z5 .pop h3 { margin:6px 0 20px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:600; font-size:24px; word-break:keep-all; }
+  #z5 .pop .tag { margin-top:0; }
+  #z5 .shots { display:grid; grid-template-columns:2fr 1fr; gap:6px; }
+  #z5 .shots .shot { min-height:110px; }
+  #z5 .shots .shot:first-child { grid-row:span 2; min-height:230px; }
+  #z5 .pop dl { margin-top:22px; border-top:1px solid #0f1b2d; }
+  #z5 .pop dt { padding-top:14px; font-size:12px; font-weight:600; letter-spacing:.08em; color:#9a7a2e; }
+  #z5 .pop dd { margin-top:4px; padding-bottom:14px; border-bottom:1px solid #d9dad6; font-size:15px; line-height:1.8; color:#374151; word-break:keep-all; }
+  #z5 .ask { display:flex; justify-content:space-between; margin-top:22px; padding:16px 22px; background:#0f2f66; color:#fff; font-weight:600; }
   #z5 [hidden] { display:none; }
-  #z5 .tabs { display:flex; gap:8px; margin:28px 0 20px; }
-  #z5 .tabs button { padding:10px 22px; border:1px solid #0f1b2d; background:none; font:inherit; font-size:14px; font-weight:600; color:#0f1b2d; cursor:pointer; }
-  #z5 .tabs button[aria-pressed="true"] { background:#0f1b2d; color:#fff; }
-  #z5 .sign { margin-top:24px; padding:12px 18px; font-size:13px; }
-  #z5 .note { margin-top:8px; }
+  @media (max-width:860px){ #z5 .cases { grid-template-columns:1fr; gap:34px; } #z5 .case .shot { height:200px; } }
   @media (min-width:861px){
     #z5 { padding-top:104px; padding-bottom:24px; display:flex; flex-direction:column; justify-content:center; }
     #z5 .wrap { width:100%; margin:0 auto; }
@@ -474,7 +481,6 @@
     #z5 .fig { padding:clamp(10px,2vh,22px) 24px; }
     #z5 .fig dd { margin-top:2px; font-size:clamp(32px,min(4vw,6vh),54px); }
     #z5 .asof { margin-top:6px; }
-    #z5 .tabs { margin:clamp(8px,2.5vh,28px) 0 clamp(12px,2vh,20px); }
     #z5 td { padding-top:clamp(9px,1.6vh,17px); padding-bottom:clamp(9px,1.6vh,17px); }
     #z5 .years button { padding-bottom:8px; }
   }
@@ -625,21 +631,38 @@
         <dl class="fig"><dt>빌딩 · 상가 매각</dt><dd><span data-to="320">320</span><small>건</small></dd></dl>
       </div>
       <p class="asof">2026년 12월 기준</p>
-      <div class="tabs" role="group" aria-label="거래 보기"><button type="button" data-panel="picks" aria-pressed="true">대표 거래</button><button type="button" data-panel="log" aria-pressed="false">연도별 거래</button></div>
-      <div class="picks" data-p="picks">
-        <article class="pick rv" style="--d:.2s"><small>빌딩 매각 · 2025</small><h4>의뢰부터 계약까지 47일</h4><p class="spec">지상 5층 근린생활 빌딩</p><details><summary>과정 보기</summary><p class="how">공실이 두 개 층이라 매수자가 망설였습니다. 임차인을 먼저 맞춘 뒤 수익률 자료를 만들어 다시 소개했습니다.</p></details></article>
-        <article class="pick rv" style="--d:.3s"><small>대형 매장 임대 · 2024</small><h4>장기 임대차 5년 계약</h4><p class="spec">대로변 1·2층 통임대</p><details><summary>과정 보기</summary><p class="how">업종 제한과 주차가 걸림돌이었습니다. 가능한 업종을 미리 확인하고 맞는 업체를 직접 찾아 제안했습니다.</p></details></article>
-        <article class="pick rv" style="--d:.4s"><small>아파트 매매 · 2025</small><h4>매도·매수 같은 날 잔금</h4><p class="spec">갈아타기 매도·매수</p><details><summary>과정 보기</summary><p class="how">파는 날과 사는 날이 어긋나면 안 되는 상황이었습니다. 양쪽 잔금일을 같은 날로 조율했습니다.</p></details></article>
+      <div class="cases">
+        <article class="case rv" style="--d:.2s">
+          <button type="button" class="case-open" aria-label="지상 5층 근린생활 빌딩 자세히 보기">
+            <span class="shot">사진 자리</span><span class="tag">빌딩 매각</span><b>지상 5층 근린생활 빌딩</b>
+            <ul><li>유성구 ○○동 · 대지 ○○○㎡</li><li>공실 두 개 층을 먼저 해결</li><li>의뢰부터 계약까지 47일</li></ul><em>자세히 보기 →</em>
+          </button>
+          <template><p class="tag">빌딩 매각</p><h3>지상 5층 근린생활 빌딩</h3><div class="shots"><span class="shot">사진 1</span><span class="shot">사진 2</span><span class="shot">사진 3</span></div><dl><dt>고객 상황</dt><dd>공실이 두 개 층이라 매수자가 망설이던 건물이었습니다.</dd><dt>한 일</dt><dd>임차인을 먼저 맞춘 뒤 수익률 자료를 만들어 다시 소개했습니다.</dd><dt>결과</dt><dd>의뢰부터 계약까지 47일 걸렸습니다.</dd></dl></template>
+        </article>
+        <article class="case rv" style="--d:.3s">
+          <button type="button" class="case-open" aria-label="대로변 1·2층 통임대 자세히 보기">
+            <span class="shot">사진 자리</span><span class="tag">상가 임대</span><b>대로변 1·2층 통임대</b>
+            <ul><li>지족동 · 전용 ○○○㎡</li><li>업종 제한과 주차를 미리 확인</li><li>장기 임대차 5년 계약</li></ul><em>자세히 보기 →</em>
+          </button>
+          <template><p class="tag">상가 임대</p><h3>대로변 1·2층 통임대</h3><div class="shots"><span class="shot">사진 1</span><span class="shot">사진 2</span><span class="shot">사진 3</span></div><dl><dt>고객 상황</dt><dd>업종 제한과 주차가 걸림돌이었습니다.</dd><dt>한 일</dt><dd>가능한 업종을 미리 확인하고 맞는 업체를 직접 찾아 제안했습니다.</dd><dt>결과</dt><dd>5년 장기 임대차 계약을 맺었습니다.</dd></dl></template>
+        </article>
+        <article class="case rv" style="--d:.4s">
+          <button type="button" class="case-open" aria-label="열매마을 갈아타기 자세히 보기">
+            <span class="shot">사진 자리</span><span class="tag">아파트 매매</span><b>열매마을 갈아타기</b>
+            <ul><li>열매마을 · 전용 84㎡</li><li>파는 날과 사는 날을 함께 조율</li><li>매도·매수 같은 날 잔금</li></ul><em>자세히 보기 →</em>
+          </button>
+          <template><p class="tag">아파트 매매</p><h3>열매마을 갈아타기</h3><div class="shots"><span class="shot">사진 1</span><span class="shot">사진 2</span><span class="shot">사진 3</span></div><dl><dt>고객 상황</dt><dd>파는 날과 사는 날이 어긋나면 안 되는 상황이었습니다.</dd><dt>한 일</dt><dd>양쪽 잔금일을 같은 날로 조율했습니다.</dd><dt>결과</dt><dd>매도와 매수 잔금을 같은 날 마쳤습니다.</dd></dl></template>
+        </article>
       </div>
-      <div data-p="log" hidden>
+      <div class="foot"><p>담당 대표 조익현 · 중개사무소 등록번호 (확인 후 입력)<br><span class="note">사진, 숫자, 거래 내용은 모두 예시입니다.</span></p><button type="button" class="all">전체 실적 보기 →</button></div>
+    </div>
+    <dialog class="pop one"><button type="button" class="x" aria-label="닫기">×</button><div class="body"></div><a class="ask" href="#z2">우리도 상담받기<span>→</span></a></dialog>
+    <dialog class="pop log"><button type="button" class="x" aria-label="닫기">×</button><h3>연도별 거래</h3>
       <div class="years" role="group" aria-label="연도 선택"></div>
       <table>
         <tbody aria-live="polite"></tbody>
       </table>
-      </div>
-      <div class="sign"><span><b>담당</b> 대표 조익현</span><span><b>중개사무소 등록번호</b> (확인 후 입력)</span></div>
-      <p class="note">숫자와 거래 내용은 모두 예시입니다.</p>
-    </div>
+    </dialog>
   </section>
   <section class="zone" id="z3">
     <div class="wrap">
@@ -1035,8 +1058,14 @@
       bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.y == y));
       body.innerHTML = years.find(x => x[0] == y)[1].map(row => '<tr>' + row.map(c => `<td>${c}</td>`).join('') + '</tr>').join('');
     };
-    const tabs = [...z.querySelectorAll('[data-panel]')];
-    tabs.forEach(t => t.onclick = () => tabs.forEach(x => { x.setAttribute('aria-pressed', x === t); z.querySelector(`[data-p="${x.dataset.panel}"]`).hidden = x !== t; }));
+    const one = z.querySelector('.pop.one'), log = z.querySelector('.pop.log');
+    z.querySelectorAll('.case').forEach(c => c.querySelector('.case-open').onclick = () => {
+      one.querySelector('.body').replaceChildren(c.querySelector('template').content.cloneNode(true));
+      one.showModal(); one.scrollTop = 0;
+    });
+    z.querySelector('.all').onclick = () => log.showModal();
+    // 닫기: × 버튼, 바깥 클릭, 상담 버튼
+    [one, log].forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x, .ask')) d.close(); }));
     bar.onclick = e => { const b = e.target.closest('button'); if (b) pick(b.dataset.y); };
     pick(years[years.length - 1][0]);
     // 숫자 올라가기: 처음 보일 때 한 번
