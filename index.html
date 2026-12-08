@@ -698,19 +698,49 @@
   document.querySelectorAll('#z2, #z3, #z5, #z6').forEach(z => new IntersectionObserver(([e]) => z.classList.toggle('in', e.isIntersecting), { rootMargin:'0px 0px -30% 0px' }).observe(z));
 </script>
 <script>
-  // 매물의뢰 시안: 담당 안내 문구 바꾸기, 접수는 아직 연결 전
+  // 매물의뢰: 조사(을/를) 바꾸기, 보내기 전 입력 확인, api/inquiry.php로 접수(저장 + 문자 알림)
   (() => {
     const f = document.querySelector('#z2 form');
+    const btn = f.querySelector('button[type=submit]'), msg = f.querySelector('.msg');
+    const fields = { name: f.elements['name'], phone: f.tel, agree: f.agree };
+    // 칸마다 확인 규칙. 서버(api/inquiry.php)와 같은 기준. 문제가 없으면 '' 돌려줌
+    const checks = {
+      name:  () => f.elements['name'].value.trim() ? '' : '이름을 적어 주세요.',
+      phone: () => /^0\d{8,10}$/.test(f.tel.value.replace(/\D/g, '')) ? '' : '연락처를 다시 확인해 주세요. (예: 010-1234-5678)',
+      agree: () => f.agree.checked ? '' : '개인정보 수집·이용에 동의해 주세요.'
+    };
+    const mark = (k, bad) => bad ? fields[k].setAttribute('aria-invalid', 'true') : fields[k].removeAttribute('aria-invalid');
+    const show = (text, type) => { msg.textContent = text; msg.classList.toggle('ok', type === 'ok'); msg.classList.toggle('err', type === 'err'); };
+    let busy = false;
+
+    f.noValidate = true; // 브라우저 기본 말풍선 대신 아래 안내(.msg)로 알려 줌
     f.kind.onchange = () => { f.querySelector('.josa').textContent = ['빌딩','단독주택'].includes(f.kind.value) ? '을' : '를'; };
+    // 잘못 표시된 칸은 고치는 즉시 표시를 뗌. 안내는 남은 문제로 바꾸고, 없으면 지움
+    for (const k in fields) fields[k].addEventListener(k === 'agree' ? 'change' : 'input', () => {
+      if (fields[k].getAttribute('aria-invalid') !== 'true' || checks[k]()) return;
+      mark(k, false);
+      const left = Object.keys(fields).find(j => fields[j].getAttribute('aria-invalid') === 'true');
+      if (msg.classList.contains('err')) left ? show(checks[left]() || msg.textContent, 'err') : show('', '');
+    });
+
     f.onsubmit = async e => {
       e.preventDefault();
-      const btn = f.querySelector('button[type=submit]'), msg = f.querySelector('.msg');
-      btn.disabled = true; msg.textContent = '보내는 중입니다…';
-      const res = await sendInquiry({ area: f.area.value, kind: f.kind.value, want: f.deal.value, name: f.elements['name'].value, phone: f.tel.value,
+      if (busy) return; // 중복 전송 막기
+      const bad = Object.keys(checks).filter(k => checks[k]());
+      for (const k in fields) mark(k, bad.includes(k));
+      if (bad.length) { show(checks[bad[0]](), 'err'); fields[bad[0]].focus(); return; }
+
+      busy = true; btn.disabled = true; f.setAttribute('aria-busy', 'true'); show('보내는 중입니다…', '');
+      const res = await sendInquiry({ area: f.area.value.trim(), kind: f.kind.value, want: f.deal.value, name: f.elements['name'].value.trim(), phone: f.tel.value.trim(),
                                       memo: f.memo.value, agree: f.agree.checked, website: f.website.value });
-      btn.disabled = false;
-      if (res.ok) { msg.textContent = '접수되었습니다. 확인 후 바로 전화드리겠습니다.'; f.reset(); f.kind.onchange(); }
-      else msg.textContent = res.error;
+      busy = false; btn.disabled = false; f.removeAttribute('aria-busy');
+      if (res.ok) {
+        f.reset(); f.kind.onchange(); for (const k in fields) mark(k, false);
+        show('접수되었습니다. 확인 후 바로 전화드리겠습니다.', 'ok');
+      } else {
+        show(res.error, 'err');
+        if (fields[res.field]) { mark(res.field, true); fields[res.field].focus(); }
+      }
     };
   })();
 </script>

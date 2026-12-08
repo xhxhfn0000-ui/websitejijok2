@@ -66,12 +66,13 @@ window.searchListings = (f = {}) => {
     words.every(w => (d.place + ' ' + d.title + ' ' + d.info).toLowerCase().replace(/\s+/g, '').includes(w)));
 };
 
-// 상담 신청 보내기(매물의뢰 칸 · 상담 남기기 페이지 공용). 결과: { ok:true } 또는 { error:'안내 글' }
+// 상담 신청 보내기(매물의뢰 칸 · 상담 남기기 페이지 공용).
+// 결과: { ok:true } 또는 { error:'안내 글', field:'name'|'phone'|'agree'(서버가 알려준 잘못된 칸, 없을 수 있음) }
 window.sendInquiry = async data => {
   try {
     const r = await fetch('api/inquiry.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     const j = (r.headers.get('content-type') || '').includes('json') ? await r.json() : null;
-    if (j) return j.ok ? { ok: true } : { error: j.error || '접수하지 못했습니다. 042-822-8924로 전화 주세요.' };
+    if (j) return j.ok ? { ok: true } : { error: j.error || '접수하지 못했습니다. 042-822-8924로 전화 주세요.', field: j.field };
   } catch (e) { /* 아래 안내 */ }
   return { error: '지금은 접수할 수 없습니다. 042-822-8924로 전화 주세요.' };
 };
