@@ -277,48 +277,46 @@
   @media (prefers-reduced-motion:reduce){ .sec-h i, #z3 figure, .rv { transition:none; opacity:1; translate:0 0; clip-path:none; } }
 
   /* ===== 시안: 계약실적 ===== 숫자 → 대표 거래 → 연도별 목록 */
-  #z5 { height:auto; min-height:100vh; min-height:100dvh; background:#fff; color:#111827; padding:132px clamp(18px,4.5vw,76px) 96px; }
-  #z5 .wrap { max-width:1120px; }
-  #z5 h2 { margin-top:12px; font-size:clamp(28px,3.4vw,44px); font-weight:700; letter-spacing:-.035em; line-height:1.25; word-break:keep-all; }
-  #z5 .lead { margin-top:12px; font-size:15px; }
-  #z5 h3.part { margin:72px 0 18px; font-size:19px; font-weight:700; letter-spacing:-.02em; }
-  #z5 .figs { display:grid; grid-template-columns:repeat(3,1fr); margin-top:40px; border-top:2px solid #111827; border-bottom:1px solid #e5e7eb; }
+  #z5 { height:auto; min-height:100vh; min-height:100dvh; background:#fff; color:#0f1b2d; padding:132px clamp(18px,4.5vw,76px) 96px; }
+  #z5 .wrap { max-width:1240px; }
+  #z5 h3.part { margin:72px 0 18px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:500; font-size:clamp(20px,2vw,26px); }
+  #z5 .figs { display:grid; grid-template-columns:repeat(3,1fr); margin-top:40px; border-top:1px solid #0f1b2d; border-bottom:1px solid #d9dad6; }
   #z5 .fig { padding:26px 24px; }
-  #z5 .fig + .fig { border-left:1px solid #e5e7eb; }
-  #z5 .fig dt { font-size:14px; color:#6b7280; }
-  #z5 .fig dd { margin-top:6px; font-size:clamp(34px,4.6vw,60px); font-weight:700; letter-spacing:-.04em; line-height:1.15; font-variant-numeric:tabular-nums; }
-  #z5 .fig dd small { margin-left:4px; font-size:.38em; font-weight:600; letter-spacing:0; color:#0f2f66; }
+  #z5 .fig + .fig { border-left:1px solid #d9dad6; }
+  #z5 .fig dt { font-size:13px; font-weight:600; letter-spacing:.08em; color:#9a7a2e; }
+  #z5 .fig dd { margin-top:8px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-size:clamp(36px,4.6vw,62px); font-weight:500; line-height:1.15; color:#0f2f66; font-variant-numeric:lining-nums tabular-nums; }
+  #z5 .fig dd small { margin-left:6px; font-family:var(--sans); font-size:15px; font-weight:500; color:#6b7280; }
   #z5 .asof { margin-top:10px; font-size:12px; color:#9ca3af; text-align:right; }
-  #z5 .picks { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  #z5 .pick { display:flex; flex-direction:column; padding:24px; background:#f6f7f9; border-radius:16px; }
-  #z5 .pick small { font-size:12px; font-weight:600; color:#0f2f66; }
-  #z5 .pick h4 { margin-top:10px; font-size:19px; font-weight:700; letter-spacing:-.02em; word-break:keep-all; }
+  #z5 .picks { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(20px,3vw,44px); }
+  #z5 .pick { display:flex; flex-direction:column; padding-top:20px; border-top:1px solid #0f1b2d; }
+  #z5 .pick small { font-size:12px; font-weight:600; letter-spacing:.08em; color:#9a7a2e; }
+  #z5 .pick h4 { margin-top:10px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:600; font-size:clamp(19px,1.7vw,23px); word-break:keep-all; }
   #z5 .pick .spec { margin-top:6px; font-size:13px; color:#6b7280; }
-  #z5 .pick .how { margin-top:16px; padding-top:16px; border-top:1px solid #e0e3e8; font-size:14px; line-height:1.75; color:#374151; word-break:keep-all; }
+  #z5 .pick .how { margin-top:16px; padding-top:16px; border-top:1px solid #d9dad6; font-size:14px; line-height:1.85; color:#4a5568; word-break:keep-all; }
   #z5 .pick strong { margin-top:auto; padding-top:18px; font-size:14px; color:#0f2f66; }
-  #z5 .years { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; }
-  #z5 .years button { flex:none; padding:9px 18px; border:1px solid #e5e7eb; border-radius:999px; background:#fff; font:inherit; font-size:14px; font-weight:600; color:#6b7280; cursor:pointer; transition:background-color .2s, color .2s, border-color .2s; }
-  #z5 .years button:hover { border-color:#111827; color:#111827; }
-  #z5 .years button[aria-pressed="true"] { background:#111827; border-color:#111827; color:#fff; }
-  #z5 table { width:100%; margin-top:16px; border-collapse:collapse; border-top:2px solid #111827; text-align:left; font-size:15px; }
-  #z5 th { padding:12px 8px; font-size:12px; font-weight:600; color:#6b7280; border-bottom:1px solid #e5e7eb; }
-  #z5 td { padding:15px 8px; border-bottom:1px solid #e5e7eb; word-break:keep-all; }
+  #z5 .years { display:flex; gap:28px; overflow-x:auto; border-bottom:1px solid #d9dad6; scrollbar-width:none; }
+  #z5 .years button { flex:none; padding:0 0 12px; border:0; border-bottom:2px solid transparent; background:none; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-size:18px; color:#8a8f98; cursor:pointer; transition:color .2s, border-color .2s; }
+  #z5 .years button:hover { color:#0f1b2d; }
+  #z5 .years button[aria-pressed="true"] { color:#0f1b2d; border-bottom-color:#9a7a2e; }
+  #z5 table { width:100%; border-collapse:collapse; text-align:left; font-size:15px; }
+  #z5 th { padding:14px 8px; font-size:12px; font-weight:600; letter-spacing:.08em; color:#9a7a2e; border-bottom:1px solid #d9dad6; }
+  #z5 td { padding:17px 8px; border-bottom:1px solid #d9dad6; word-break:keep-all; }
   #z5 td:nth-child(2) { font-weight:600; }
   #z5 td:nth-child(3) { color:#6b7280; }
   #z5 tbody tr { animation:tlIn .4s cubic-bezier(.2,.7,.2,1) both; }
   #z5 tbody tr:nth-child(2) { animation-delay:.05s; }
   #z5 tbody tr:nth-child(3) { animation-delay:.1s; }
   @keyframes tlIn { from { opacity:0; translate:0 10px; } }
-  #z5 .sign { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 24px; margin-top:40px; padding:18px 22px; background:#f6f7f9; border-radius:12px; font-size:14px; color:#374151; }
+  #z5 .sign { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 24px; margin-top:40px; padding:20px 24px; background:#f6f5f2; border-left:3px solid #9a7a2e; font-size:14px; color:#4a5568; }
   #z5 .note { margin-top:14px; font-size:13px; font-weight:600; color:#b45309; }
   @media (max-width:860px){
     #z5 .figs, #z5 .picks { grid-template-columns:1fr; }
     #z5 .fig { display:flex; justify-content:space-between; align-items:center; padding:16px 4px; }
     #z5 .fig dd { margin:0; font-size:32px; }
-    #z5 .fig + .fig { border-left:0; border-top:1px solid #e5e7eb; }
+    #z5 .fig + .fig { border-left:0; border-top:1px solid #d9dad6; }
     #z5 h3.part { margin-top:48px; }
     #z5 thead { display:none; }
-    #z5 tr { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:14px 4px; border-bottom:1px solid #e5e7eb; }
+    #z5 tr { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:14px 4px; border-bottom:1px solid #d9dad6; }
     #z5 td { padding:0; border:0; }
     #z5 td:nth-child(1) { grid-column:1/-1; font-size:12px; color:#0f2f66; font-weight:600; }
     #z5 td:nth-child(3) { grid-column:1; grid-row:3; font-size:13px; }
@@ -596,9 +594,7 @@
   </section>
   <section class="zone" id="z5">
     <div class="wrap">
-      <p class="eyebrow">계약실적</p>
-      <h2>말보다 거래로 보여드립니다</h2>
-      <p class="lead">빌딩 매각부터 상가 임대, 아파트까지. 거래 당사자의 정보는 공개하지 않습니다.</p>
+      <div class="head"><div><p class="eyebrow">계약실적</p><h2 class="sec-h"><span><i>말보다 거래로</i></span><span><i>보여드립니다</i></span></h2></div><p class="lead">빌딩 매각부터 상가 임대, 아파트까지. 거래 당사자의 정보는 공개하지 않습니다.</p></div>
       <div class="figs">
         <dl class="fig"><dt>중개 경력</dt><dd><span data-to="25">25</span><small>년</small></dd></dl>
         <dl class="fig"><dt>누적 계약</dt><dd><span data-to="3670">3,670</span><small>건</small></dd></dl>
