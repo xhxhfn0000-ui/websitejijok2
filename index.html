@@ -276,48 +276,55 @@
   @media (max-width:860px){ #z3 .about { grid-template-columns:1fr; } #z6 .post { grid-template-columns:1fr; gap:8px; } }
   @media (prefers-reduced-motion:reduce){ .sec-h i, #z3 figure, .rv { transition:none; opacity:1; translate:0 0; clip-path:none; } }
 
-  /* ===== 시안: 계약실적 ===== 밝은 바탕, 검정 세로선, 둥근 카드 */
-  #z5 { height:auto; min-height:100vh; min-height:100dvh; background:#f1f1ef; color:#111; padding:132px clamp(18px,4.5vw,76px) 96px; }
-  #z5 .wrap { max-width:1240px; }
-  #z5 .tl-head { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:8px 24px; }
-  #z5 h2 { font-size:clamp(36px,4.6vw,64px); font-weight:700; letter-spacing:-.045em; line-height:1.1; }
-  #z5 .tl-head p { font-size:14px; color:#77776f; word-break:keep-all; }
-  #z5 .tl { position:relative; margin-top:20px; height:clamp(490px,calc(100vh - 250px),620px); touch-action:pan-y; }
-  #z5 .tl-cols { position:absolute; inset:0; display:grid; grid-template-columns:repeat(var(--n),1fr); }
-  #z5 .tl-col { display:flex; flex-direction:column; align-items:flex-start; gap:14px; padding:6px 0 0 12px; border:0; border-left:1px solid rgba(0,0,0,.055); background:none; font:inherit; text-align:left; cursor:pointer; color:#c3c3bd; transition:color .3s; }
-  #z5 .tl-col b { font-size:clamp(15px,1.7vw,22px); font-weight:500; letter-spacing:-.02em; }
-  #z5 .tl-col small { display:flex; justify-content:space-between; width:100%; padding-right:12px; font-size:11px; }
-  #z5 .tl-col.on { color:#111; }
-  #z5 .tl-col:focus-visible { outline:2px solid #111; outline-offset:-2px; border-radius:8px; }
-  #z5 .tl-line { position:absolute; top:0; bottom:0; left:0; width:1.5px; background:#111; pointer-events:none; translate:var(--x,0) 0; transition:translate .25s cubic-bezier(.2,.7,.2,1); z-index:1; }
-  #z5 .tl-line span { position:absolute; left:50%; top:58px; translate:-50% 0; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#111; color:#fff; font-size:13px; font-weight:600; }
-  #z5 .tl-block { position:absolute; z-index:2; left:var(--l); top:var(--t); padding:13px 18px; border-radius:12px; background:var(--c); font-size:13px; font-weight:600; white-space:nowrap; pointer-events:none; opacity:.42; transition:opacity .35s, translate .45s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
-  #z5 .tl-block.on { opacity:1; translate:0 -6px; box-shadow:0 16px 28px rgba(0,0,0,.12); }
-  #z5 .tl-card { position:absolute; z-index:3; left:0; bottom:0; width:min(440px,100%); padding:24px 26px 14px; background:#fff; border-radius:24px; box-shadow:0 30px 60px rgba(0,0,0,.13); translate:var(--c,0) 0; transition:translate .5s cubic-bezier(.2,.7,.2,1); cursor:default; }
-  #z5 .tl-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-  #z5 .tl-year { font-size:40px; font-weight:700; letter-spacing:-.04em; line-height:1; }
-  #z5 .tl-sum { padding:8px 14px; border-radius:10px; background:#ffd93d; font-size:13px; font-weight:600; }
-  #z5 .tl-list { list-style:none; margin-top:14px; }
-  #z5 .tl-list li { display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:center; margin-bottom:8px; padding:10px 14px; border-radius:12px; background:#f3f3f1; }
-  #z5 .tl-list h3 { font-size:14px; font-weight:600; word-break:keep-all; }
-  #z5 .tl-list p { grid-column:1; font-size:12px; color:#77776f; }
-  #z5 .tl-list em { grid-column:2; grid-row:1/3; font-style:normal; font-size:12px; font-weight:600; padding:5px 11px; border-radius:8px; background:#111; color:#fff; }
-  #z5 .tl-card.swap .tl-year, #z5 .tl-card.swap li { animation:tlIn .45s cubic-bezier(.2,.7,.2,1) both; }
-  #z5 .tl-card.swap li:nth-child(2) { animation-delay:.06s; }
-  #z5 .tl-card.swap li:nth-child(3) { animation-delay:.12s; }
-  @keyframes tlIn { from { opacity:0; translate:0 12px; } }
-  #z5 .note { margin-top:12px; font-size:12px; color:#8a8a83; }
+  /* ===== 시안: 계약실적 ===== 숫자 → 대표 거래 → 연도별 목록 */
+  #z5 { height:auto; min-height:100vh; min-height:100dvh; background:#fff; color:#111827; padding:132px clamp(18px,4.5vw,76px) 96px; }
+  #z5 .wrap { max-width:1120px; }
+  #z5 h2 { margin-top:12px; font-size:clamp(28px,3.4vw,44px); font-weight:700; letter-spacing:-.035em; line-height:1.25; word-break:keep-all; }
+  #z5 .lead { margin-top:12px; font-size:15px; }
+  #z5 h3.part { margin:72px 0 18px; font-size:19px; font-weight:700; letter-spacing:-.02em; }
+  #z5 .figs { display:grid; grid-template-columns:repeat(3,1fr); margin-top:40px; border-top:2px solid #111827; border-bottom:1px solid #e5e7eb; }
+  #z5 .fig { padding:26px 24px; }
+  #z5 .fig + .fig { border-left:1px solid #e5e7eb; }
+  #z5 .fig dt { font-size:14px; color:#6b7280; }
+  #z5 .fig dd { margin-top:6px; font-size:clamp(34px,4.6vw,60px); font-weight:700; letter-spacing:-.04em; line-height:1.15; font-variant-numeric:tabular-nums; }
+  #z5 .fig dd small { margin-left:4px; font-size:.38em; font-weight:600; letter-spacing:0; color:#0f2f66; }
+  #z5 .asof { margin-top:10px; font-size:12px; color:#9ca3af; text-align:right; }
+  #z5 .picks { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  #z5 .pick { display:flex; flex-direction:column; padding:24px; background:#f6f7f9; border-radius:16px; }
+  #z5 .pick small { font-size:12px; font-weight:600; color:#0f2f66; }
+  #z5 .pick h4 { margin-top:10px; font-size:19px; font-weight:700; letter-spacing:-.02em; word-break:keep-all; }
+  #z5 .pick .spec { margin-top:6px; font-size:13px; color:#6b7280; }
+  #z5 .pick .how { margin-top:16px; padding-top:16px; border-top:1px solid #e0e3e8; font-size:14px; line-height:1.75; color:#374151; word-break:keep-all; }
+  #z5 .pick strong { margin-top:auto; padding-top:18px; font-size:14px; color:#0f2f66; }
+  #z5 .years { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; }
+  #z5 .years button { flex:none; padding:9px 18px; border:1px solid #e5e7eb; border-radius:999px; background:#fff; font:inherit; font-size:14px; font-weight:600; color:#6b7280; cursor:pointer; transition:background-color .2s, color .2s, border-color .2s; }
+  #z5 .years button:hover { border-color:#111827; color:#111827; }
+  #z5 .years button[aria-pressed="true"] { background:#111827; border-color:#111827; color:#fff; }
+  #z5 table { width:100%; margin-top:16px; border-collapse:collapse; border-top:2px solid #111827; text-align:left; font-size:15px; }
+  #z5 th { padding:12px 8px; font-size:12px; font-weight:600; color:#6b7280; border-bottom:1px solid #e5e7eb; }
+  #z5 td { padding:15px 8px; border-bottom:1px solid #e5e7eb; word-break:keep-all; }
+  #z5 td:nth-child(2) { font-weight:600; }
+  #z5 td:nth-child(3) { color:#6b7280; }
+  #z5 tbody tr { animation:tlIn .4s cubic-bezier(.2,.7,.2,1) both; }
+  #z5 tbody tr:nth-child(2) { animation-delay:.05s; }
+  #z5 tbody tr:nth-child(3) { animation-delay:.1s; }
+  @keyframes tlIn { from { opacity:0; translate:0 10px; } }
+  #z5 .sign { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 24px; margin-top:40px; padding:18px 22px; background:#f6f7f9; border-radius:12px; font-size:14px; color:#374151; }
+  #z5 .note { margin-top:14px; font-size:13px; font-weight:600; color:#b45309; }
   @media (max-width:860px){
-    #z5 .tl { height:auto; }
-    #z5 .tl-cols { position:relative; height:92px; }
-    #z5 .tl-col { align-items:center; padding:8px 0 0; }
-    #z5 .tl-col b { font-size:12px; }
-    #z5 .tl-col small, #z5 .tl-block { display:none; }
-    #z5 .tl-line { bottom:auto; height:92px; }
-    #z5 .tl-line span { top:44px; }
-    #z5 .tl-card { position:relative; width:100%; margin-top:18px; padding:22px 18px 12px; translate:none; }
+    #z5 .figs, #z5 .picks { grid-template-columns:1fr; }
+    #z5 .fig { display:flex; justify-content:space-between; align-items:center; padding:16px 4px; }
+    #z5 .fig dd { margin:0; font-size:32px; }
+    #z5 .fig + .fig { border-left:0; border-top:1px solid #e5e7eb; }
+    #z5 h3.part { margin-top:48px; }
+    #z5 thead { display:none; }
+    #z5 tr { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:14px 4px; border-bottom:1px solid #e5e7eb; }
+    #z5 td { padding:0; border:0; }
+    #z5 td:nth-child(1) { grid-column:1/-1; font-size:12px; color:#0f2f66; font-weight:600; }
+    #z5 td:nth-child(3) { grid-column:1; grid-row:3; font-size:13px; }
+    #z5 td:nth-child(4) { grid-column:2; grid-row:2; font-size:13px; }
   }
-  @media (prefers-reduced-motion:reduce){ #z5 .tl-card.swap * { animation:none !important; } #z5 .tl-line, #z5 .tl-card, #z5 .tl-block { transition:none; } }
+  @media (prefers-reduced-motion:reduce){ #z5 tbody tr { animation:none; } }
 
   /* ===== 시안: 매물의뢰 (문장 빈칸 채우기) ===== */
   #z2 { height:auto; min-height:0; background:#f6f5f2; color:#0f1b2d; padding:108px clamp(18px,4.5vw,76px) 68px; }
@@ -589,13 +596,29 @@
   </section>
   <section class="zone" id="z5">
     <div class="wrap">
-      <div class="tl-head"><h2>계약실적</h2><p>연도를 골라 보세요. 거래 당사자의 정보는 공개하지 않습니다.</p></div>
-      <div class="tl rv" style="--d:.2s">
-        <div class="tl-cols" role="group" aria-label="연도 선택"></div>
-        <span class="tl-line" aria-hidden="true"><span></span></span>
-        <div class="tl-card" aria-live="polite"><div class="tl-top"><p class="tl-year"></p><p class="tl-sum"></p></div><ul class="tl-list"></ul></div>
+      <p class="eyebrow">계약실적</p>
+      <h2>말보다 거래로 보여드립니다</h2>
+      <p class="lead">빌딩 매각부터 상가 임대, 아파트까지. 거래 당사자의 정보는 공개하지 않습니다.</p>
+      <div class="figs">
+        <dl class="fig"><dt>중개 경력</dt><dd><span data-to="25">25</span><small>년</small></dd></dl>
+        <dl class="fig"><dt>누적 계약</dt><dd><span data-to="3670">3,670</span><small>건</small></dd></dl>
+        <dl class="fig"><dt>빌딩 · 상가 매각</dt><dd><span data-to="320">320</span><small>건</small></dd></dl>
       </div>
-      <p class="note">예시 화면입니다. 실제 실적과 숫자는 확인 후 입력합니다.</p>
+      <p class="asof">2026년 12월 기준 · 예시 숫자</p>
+      <h3 class="part">대표 거래</h3>
+      <div class="picks">
+        <article class="pick rv" style="--d:.2s"><small>빌딩 매각</small><h4>지상 5층 근린생활 빌딩</h4><p class="spec">유성구 ○○동 · 대지 ○○○㎡ · 2025년 ○월</p><p class="how">공실이 두 개 층이라 매수자가 망설였습니다. 임차인을 먼저 맞춘 뒤 수익률 자료를 만들어 다시 소개했습니다.</p><strong>의뢰부터 계약까지 47일</strong></article>
+        <article class="pick rv" style="--d:.3s"><small>대형 매장 임대</small><h4>대로변 1·2층 통임대</h4><p class="spec">지족동 · 전용 ○○○㎡ · 2024년 ○월</p><p class="how">업종 제한과 주차가 걸림돌이었습니다. 가능한 업종을 미리 확인하고 맞는 업체를 직접 찾아 제안했습니다.</p><strong>장기 임대차 5년 계약</strong></article>
+        <article class="pick rv" style="--d:.4s"><small>아파트 매매</small><h4>갈아타기 매도·매수</h4><p class="spec">열매마을 · 전용 84㎡ · 2025년 ○월</p><p class="how">파는 날과 사는 날이 어긋나면 안 되는 상황이었습니다. 양쪽 잔금일을 같은 날로 조율했습니다.</p><strong>매도·매수 같은 날 잔금</strong></article>
+      </div>
+      <h3 class="part">연도별 거래</h3>
+      <div class="years" role="group" aria-label="연도 선택"></div>
+      <table>
+        <thead><tr><th>구분</th><th>거래 내용</th><th>위치 · 면적</th><th>형태</th></tr></thead>
+        <tbody aria-live="polite"></tbody>
+      </table>
+      <div class="sign"><span><b>담당</b> 대표 조익현 (빌딩 · 상가) · 아파트 전문 담당</span><span><b>중개사무소 등록번호</b> (확인 후 입력)</span></div>
+      <p class="note">예시 화면입니다. 숫자와 거래 내용, 해결 과정은 모두 지어낸 예시이며 실제 자료로 바꾼 뒤 공개해야 합니다.</p>
     </div>
   </section>
   <section class="zone" id="z3">
@@ -970,64 +993,45 @@
   })();
 </script>
 <script>
-  // 계약실적 연도 타임라인. 아래 내용은 모두 예시이니 실제 실적으로 바꾸세요: [연도, 한 줄 설명, [[종류, 제목, 위치·면적, 거래], …]]
+  // 계약실적: 숫자 올라가기 + 연도별 거래 목록. 아래 내용은 모두 예시이니 실제 실적으로 바꾸세요: [연도, [[종류, 제목, 위치·면적, 거래], …]]
   (() => {
     const b = (t) => ['빌딩', t, '유성구 ○○동 · 지상 ○층', '매매'], r = (t) => ['상가', t, '지족동 · 전용 ○○㎡', '임대'],
           l = (t) => ['토지', t, '유성구 ○○동 · ○○○㎡', '매매'], a = (t) => ['아파트', t, '지족동 · 전용 84㎡', '매매'];
     const years = [
-      [2017, '', [r('대로변 1층 상가 임대'), a('열매마을 아파트 매매'), l('주택 용지 매매')]],
-      [2018, '', [b('근린생활 빌딩 매각'), a('반석마을 아파트 매매'), r('학원 자리 임대')]],
-      [2019, '', [r('대형 매장 임대'), l('근린생활 용지 매매'), a('열매마을 아파트 매매')]],
-      [2020, '', [a('노은동 아파트 매매'), r('병원 자리 임대'), b('상가 건물 매각')]],
-      [2021, '', [b('중대형 빌딩 매각'), r('카페 자리 임대'), a('반석마을 아파트 매매')]],
-      [2022, '', [l('상업 용지 매매'), r('사무실 임대'), a('열매마을 아파트 매매')]],
-      [2023, '', [r('프랜차이즈 매장 임대'), b('근린생활 빌딩 매각'), a('노은동 아파트 매매')]],
-      [2024, '', [a('열매마을 아파트 매매'), r('대형 매장 임대'), l('근린생활 용지 매매')]],
-      [2025, '', [b('통건물 매각'), r('대로변 1층 상가 임대'), a('반석마을 아파트 매매')]],
-      [2026, '', [b('근린생활 빌딩 매각'), r('대형 매장 임대'), a('열매마을 아파트 매매')]]
+      [2017, [r('대로변 1층 상가 임대'), a('열매마을 아파트 매매'), l('주택 용지 매매')]],
+      [2018, [b('근린생활 빌딩 매각'), a('반석마을 아파트 매매'), r('학원 자리 임대')]],
+      [2019, [r('대형 매장 임대'), l('근린생활 용지 매매'), a('열매마을 아파트 매매')]],
+      [2020, [a('노은동 아파트 매매'), r('병원 자리 임대'), b('상가 건물 매각')]],
+      [2021, [b('중대형 빌딩 매각'), r('카페 자리 임대'), a('반석마을 아파트 매매')]],
+      [2022, [l('상업 용지 매매'), r('사무실 임대'), a('열매마을 아파트 매매')]],
+      [2023, [r('프랜차이즈 매장 임대'), b('근린생활 빌딩 매각'), a('노은동 아파트 매매')]],
+      [2024, [a('열매마을 아파트 매매'), r('대형 매장 임대'), l('근린생활 용지 매매')]],
+      [2025, [b('통건물 매각'), r('대로변 1층 상가 임대'), a('반석마을 아파트 매매')]],
+      [2026, [b('근린생활 빌딩 매각'), r('대형 매장 임대'), a('열매마을 아파트 매매')]]
     ];
-    const track = document.querySelector('#z5 .tl'), cols = track.querySelector('.tl-cols'), card = document.querySelector('#z5 .tl-card'), n = years.length;
-    track.style.setProperty('--n', n);
-    cols.innerHTML = years.map(([y]) => `<button type="button" class="tl-col" aria-label="${y}년"><b>${y}</b><small><span>1월</span><span>7월</span></small></button>`).join('');
-    // 타임라인 위에 떠 있는 거래 블록: 해마다 하나, 세 줄에 번갈아 놓음
-    const color = { 빌딩:'#ffd2c2', 상가:'#e3f0d8', 토지:'#f6e7b8', 아파트:'#dbe5f7' };
-    const blocks = years.map(([, , d], i) => {
-      const el = document.createElement('span'), [kind, title] = d[0];
-      el.className = 'tl-block'; el.textContent = title; el.setAttribute('aria-hidden', 'true');
-      el.style.cssText = `--l:${Math.min(i / n * 100, 86)}%;--t:${[114, 166, 218][i % 3]}px;--c:${color[kind]}`;
-      track.insertBefore(el, card);
-      return el;
-    });
-    const btns = [...cols.children];
-    let now = -1;
-    const pick = i => {
-      if (i === now) return;
-      now = i;
-      const [y, sum, d] = years[i];
-      btns.forEach((x, k) => { x.classList.toggle('on', k === i); x.setAttribute('aria-pressed', k === i); });
-      card.querySelector('.tl-year').textContent = y;
-      track.querySelector('.tl-line span').textContent = '’' + String(y).slice(2);
-      card.querySelector('.tl-sum').textContent = sum || '계약 ○○건';
-      card.querySelector('.tl-list').innerHTML = d.map(([k, t, p, e]) => `<li><h3>${t}</h3><p>${k} · ${p}</p><em>${e}</em></li>`).join('');
-      blocks.forEach((x, k) => x.classList.toggle('on', k === i));
-      // 카드는 선을 따라 움직이되 화면 밖으로 나가지 않음
-      const w = track.clientWidth, cw = card.offsetWidth;
-      card.style.setProperty('--c', Math.min(Math.max((i + .5) / n * w - cw / 2, 0), w - cw) + 'px');
-      card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
+    const z = document.getElementById('z5'), bar = z.querySelector('.years'), body = z.querySelector('tbody');
+    bar.innerHTML = [...years].reverse().map(([y]) => `<button type="button" data-y="${y}">${y}</button>`).join('');
+    const pick = y => {
+      bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.y == y));
+      body.innerHTML = years.find(x => x[0] == y)[1].map(row => '<tr>' + row.map(c => `<td>${c}</td>`).join('') + '</tr>').join('');
     };
-    const line = x => track.style.setProperty('--x', x + 'px');
-    const rest = () => { line((now + .5) / n * track.clientWidth); const i = now; now = -1; pick(i); };
-    const move = e => {
-      if (e.target.closest('.tl-card')) return;
-      const box = track.getBoundingClientRect(), x = Math.min(Math.max(e.clientX - box.left, 0), box.width - 1);
-      line(x); pick(Math.floor(x / box.width * n));
-    };
-    track.addEventListener('pointermove', move);
-    track.addEventListener('pointerdown', move);
-    btns.forEach((x, i) => { x.onfocus = x.onclick = () => { pick(i); if (!track.matches(':hover')) line((i + .5) / n * track.clientWidth); }; });
-    cols.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k && btns[now + k]) { e.preventDefault(); btns[now + k].focus(); } };
-    addEventListener('resize', rest);
-    pick(n - 1); rest();
+    bar.onclick = e => { const b = e.target.closest('button'); if (b) pick(b.dataset.y); };
+    pick(years[years.length - 1][0]);
+    // 숫자 올라가기: 처음 보일 때 한 번
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const nums = [...z.querySelectorAll('[data-to]')];
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const step = t => {
+        const p = Math.min((t - t0) / 1400, 1), k = 1 - Math.pow(1 - p, 3);
+        nums.forEach(n => n.textContent = Math.round(n.dataset.to * k).toLocaleString('ko-KR'));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold:.6 });
+    io.observe(z.querySelector('.figs'));
   })();
 </script>
 </body>
