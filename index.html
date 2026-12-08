@@ -212,6 +212,157 @@
   @media (max-width:860px){ .about, .posts { grid-template-columns:1fr; } }
   /* 긴 구역에서 글이 메뉴와 겹치지 않게 */
   body.on-light .nav { background:rgba(255,255,255,.94); }
+
+  /* ===== 시안: 매물 검색 (구역1) ===== */
+  #z1 { height:auto; min-height:100vh; min-height:100dvh; color:#0f1b2d; padding:132px clamp(18px,4.5vw,76px) 96px; }
+  .ls { max-width:1240px; margin:0 auto; }
+  .ls-top { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
+  .ls-eye { font-size:13px; font-weight:600; letter-spacing:.16em; color:#9a7a2e; }
+  .ls-h { margin-top:12px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:500; font-size:clamp(26px,3vw,42px); line-height:1.3; }
+  .ls-h span { display:block; overflow:hidden; }
+  .ls-h i { display:block; font-style:normal; translate:0 105%; transition:translate .9s cubic-bezier(.2,.7,.2,1); }
+  .ls-h span+span i { transition-delay:.12s; }
+  .in .ls-h i { translate:0 0; }
+  .ls-sub { flex-basis:100%; margin-top:-10px; line-height:1.8; font-size:clamp(15px,1.4vw,18px); color:#4a5568; word-break:keep-all; }
+  .ls-tabs { margin-top:44px; display:flex; gap:30px; border-bottom:1px solid #d9dad6; }
+  .ls-tabs button { font:inherit; font-size:15px; font-weight:500; color:#8a8f98; background:none; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; padding:0 0 14px; cursor:pointer; }
+  .ls-tabs button[aria-pressed="true"] { color:#0f1b2d; border-bottom-color:#0f1b2d; }
+  .ls-body { margin-top:36px; display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,64px); align-items:start; }
+  .ls-photo { position:sticky; top:112px; aspect-ratio:4/5; max-height:calc(100vh - 150px); width:100%; overflow:hidden; background:#e9e8e4; clip-path:inset(100% 0 0 0); transition:clip-path 1.1s cubic-bezier(.7,0,.2,1); }
+  .in .ls-photo { clip-path:inset(0); }
+  .ls-photo div { position:absolute; inset:0; background-size:cover; opacity:0; scale:1.08; transition:opacity .6s, scale 1.2s; }
+  .ls-photo div.on { opacity:1; scale:1; }
+  .ls-photo em { position:absolute; left:14px; bottom:12px; font-style:normal; font-size:12px; color:#fff; background:rgba(9,27,60,.7); padding:5px 10px; }
+  .row { display:grid; grid-template-columns:1fr auto; gap:6px 18px; padding:24px 4px; border-bottom:1px solid #d9dad6; opacity:0; translate:0 36px; transition:opacity .7s, translate .7s cubic-bezier(.2,.7,.2,1), padding .3s; cursor:pointer; }
+  .row:first-child { border-top:1px solid #0f1b2d; }
+  .row.in { opacity:1; translate:0 0; }
+  .row[hidden] { display:none; }
+  .row:hover, .row.sel { padding-left:16px; }
+  .row small { grid-column:1/-1; font-size:12px; font-weight:600; letter-spacing:.08em; color:#9a7a2e; }
+  .row h3 { font-size:clamp(17px,1.6vw,22px); font-weight:600; word-break:keep-all; }
+  .row b { font-size:clamp(14px,1.2vw,17px); font-weight:600; text-align:right; }
+  .row p { grid-column:1/-1; font-size:14px; color:#6b7280; }
+  .ls-more { margin-top:32px; display:flex; justify-content:space-between; align-items:center; width:100%; padding:20px 24px; background:#0f2f66; color:#fff; font-weight:500; }
+  .ls-note { margin-top:12px; font-size:12px; color:#8a8f98; }
+  body.on-light .nav { background:rgba(255,255,255,.94); }
+  @media (max-width:860px){ .ls-body { grid-template-columns:1fr; } .ls-photo { position:relative; top:0; aspect-ratio:4/3; } }
+  @media (prefers-reduced-motion:reduce){ .ls-h i, .ls-photo, .row { transition:none; opacity:1; translate:0 0; clip-path:none; } }
+
+  /* ===== 시안: 회사소개 · 인사이트 (매물 검색과 같은 결) ===== */
+  #z3, #z6 { display:block; background:#fff; padding:132px clamp(18px,4.5vw,76px) 96px; }
+  #z3 .wrap, #z6 .wrap { max-width:1240px; }
+  #z2 .sec-h, #z3 .sec-h, #z5 .sec-h, #z6 .sec-h { font-size:clamp(26px,3vw,42px); line-height:1.3; margin-top:12px; }
+  .sec-h span { display:block; overflow:hidden; }
+  .sec-h i { display:block; font-style:normal; translate:0 105%; transition:translate .9s cubic-bezier(.2,.7,.2,1); }
+  .sec-h span+span i { transition-delay:.12s; }
+  .in .sec-h i { translate:0 0; }
+  .head { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; }
+  .head .lead { max-width:360px; margin:0; font-size:15px; }
+  #z3 .about { display:grid; grid-template-columns:1fr 1fr; align-items:start; margin:48px auto 0; }
+  #z3 figure { clip-path:inset(100% 0 0 0); transition:clip-path 1.1s cubic-bezier(.7,0,.2,1); }
+  #z3.in figure { clip-path:inset(0); }
+  #z3 .duty { margin-top:0; }
+  #z3 .duty div { padding:24px 4px; }
+  #z3 .duty { border-top:1px solid #0f1b2d; }
+  #z3 .info { margin-top:0; gap:0; border-top:1px solid #0f1b2d; }
+  #z3 .info dt, #z3 .info dd { padding:12px 4px; border-bottom:1px solid #d9dad6; }
+  .rv { opacity:0; translate:0 36px; transition:opacity .7s var(--d,0s), translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0s), padding .3s; }
+  .in .rv { opacity:1; translate:0 0; }
+  #z6 .posts { display:block; margin-top:48px; border-top:1px solid #0f1b2d; }
+  #z6 .post { display:grid; grid-template-columns:110px 1fr 1fr auto; gap:20px; align-items:baseline; background:none; border:0; border-bottom:1px solid #d9dad6; padding:34px 4px; }
+  #z6 .post:hover { padding-left:16px; }
+  #z6 .post h3, #z6 .post p, #z6 .post em { margin:0; }
+  #z6 .post h3 { font-size:clamp(18px,1.8vw,24px); }
+  @media (max-width:860px){ #z3 .about { grid-template-columns:1fr; } #z6 .post { grid-template-columns:1fr; gap:8px; } }
+  @media (prefers-reduced-motion:reduce){ .sec-h i, #z3 figure, .rv { transition:none; opacity:1; translate:0 0; clip-path:none; } }
+
+  /* ===== 시안: 계약실적 ===== */
+  #z5 { height:auto; min-height:100vh; min-height:100dvh; background:#0b1f45; color:#fff; padding:132px clamp(18px,4.5vw,76px) 96px; }
+  #z5 .wrap { max-width:1240px; }
+  #z5 .eyebrow { color:#f1dcae; }
+  #z5 .lead { color:rgba(255,255,255,.72); }
+  .deals { margin-top:44px; border-top:1px solid rgba(255,255,255,.7); }
+  .deal { display:grid; grid-template-columns:110px 1fr 1fr auto; gap:20px; align-items:baseline; padding:24px 4px; border-bottom:1px solid rgba(255,255,255,.2); }
+  .deal:hover { padding-left:16px; }
+  .deal small { font-size:13px; color:#f1dcae; }
+  .deal h3 { font-size:clamp(17px,1.6vw,22px); font-weight:600; }
+  .deal p { font-size:14px; color:rgba(255,255,255,.72); }
+  .deal em { font-style:normal; font-size:13px; border:1px solid rgba(255,255,255,.45); padding:4px 12px; }
+  #z5 .note { margin-top:14px; font-size:12px; color:rgba(255,255,255,.55); }
+  @media (max-width:860px){ .deal { grid-template-columns:1fr auto; gap:6px 14px; } .deal small, .deal p { grid-column:1/-1; } }
+
+  /* ===== 시안: 매물의뢰 (문장 빈칸 채우기) ===== */
+  #z2 { height:auto; min-height:100vh; min-height:100dvh; background:#f6f5f2; color:#0f1b2d; padding:132px clamp(18px,4.5vw,76px) 96px; }
+  #z2 .wrap { max-width:1240px; }
+  #z2 .req { margin-top:48px; border-top:1px solid #0f1b2d; padding-top:40px; }
+  .say { font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-size:clamp(21px,2.6vw,36px); line-height:2.2; word-break:keep-all; }
+  .say p > span { white-space:nowrap; }
+  .say input, .say select { font:inherit; font-family:var(--sans); font-size:.82em; font-weight:600; color:#0f2f66; background:transparent; border:0; border-bottom:1.5px solid #0f2f66; border-radius:0; text-align:center; text-align-last:center; padding:0 6px .18em; margin:0 4px; max-width:100%; line-height:1.2; height:1.4em; }
+  .say select { appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:26px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230f2f66' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 6px center; }
+  .say input::placeholder { color:#9aa3b2; font-weight:400; }
+  .say input:focus, .say select:focus { outline:0; border-bottom-color:#9a7a2e; background-color:transparent; }
+  .say input:focus::placeholder { color:transparent; }
+  .say input:-webkit-autofill { -webkit-box-shadow:0 0 0 60px #f6f5f2 inset; -webkit-text-fill-color:#0f2f66; }
+  .say input[type=tel] { width:11em; }
+  .more { margin-top:22px; }
+  .more summary { cursor:pointer; font-size:14px; color:#4a5568; }
+  .more textarea { margin-top:12px; width:100%; max-width:720px; min-height:96px; font:inherit; font-size:15px; padding:14px; border:1px solid #d9dad6; background:#fff; resize:vertical; }
+  .send { margin-top:34px; border-top:1px solid #d9dad6; padding-top:24px; display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; align-items:center; }
+  .send label { font-size:14px; color:#4a5568; }
+  .send button { font:inherit; font-weight:600; background:#0f2f66; color:#fff; border:0; padding:19px 26px; min-width:260px; display:flex; justify-content:space-between; gap:40px; cursor:pointer; }
+  .callnow { margin-top:20px; font-size:14px; color:#4a5568; }
+  .callnow a { font-weight:600; color:#0f1b2d; }
+  .msg { margin-top:12px; font-size:14px; color:#9a7a2e; min-height:1.4em; }
+  #z2 .head .lead, #z3 .head .lead, #z5 .head .lead { flex-basis:100%; max-width:none; margin-top:-10px; line-height:1.8; font-size:clamp(15px,1.4vw,18px); word-break:keep-all; }
+  @media (min-width:861px){
+    #z1 { padding-top:104px; padding-bottom:28px; }
+    #z1 .ls-sub { margin-top:-18px; }
+    #z1 .ls-tabs { margin-top:20px; }
+    #z1 .ls-tabs button { padding-bottom:10px; }
+    #z1 .ls-body { margin-top:20px; align-items:stretch; }
+    #z1 .ls-photo { position:relative; top:0; aspect-ratio:auto; max-height:none; height:calc(100vh - 340px); height:calc(100dvh - 340px); min-height:340px; }
+    #z1 .row { padding-top:clamp(10px,1.8vh,22px); padding-bottom:clamp(10px,1.8vh,22px); gap:3px 18px; }
+    #z1 .ls-more { margin-top:18px; padding:14px 20px; }
+    #z1 .ls-note { margin-top:8px; }
+  }
+  @media (min-width:861px){
+    #z2, #z3, #z5, #z6 { padding-top:104px; padding-bottom:28px; }
+    #z2 .head .lead, #z3 .head .lead, #z5 .head .lead { margin-top:-18px; }
+    /* 매물의뢰 */
+    #z2 .req { margin-top:clamp(14px,2.5vh,36px); padding-top:clamp(10px,2vh,32px); }
+    #z2 .say { font-size:clamp(19px,min(2.6vw,3.6vh),34px); line-height:2; }
+    #z2 .more { margin-top:1.4vh; }
+    #z2 .more textarea { min-height:56px; height:8vh; }
+    #z2 .send { margin-top:2.2vh; padding-top:1.8vh; }
+    #z2 .send button { padding:14px 22px; }
+    #z2 .msg { margin-top:6px; }
+    #z2 .callnow { margin-top:4px; }
+    /* 계약실적 */
+    #z5 .deals { margin-top:clamp(12px,2.2vh,36px); }
+    #z5 .deal { padding-top:clamp(8px,1.5vh,20px); padding-bottom:clamp(8px,1.5vh,20px); }
+    #z5 .note { margin-top:8px; }
+    /* 회사소개 · 인사이트 */
+    #z3 .about, #z6 .posts { margin-top:clamp(20px,4vh,48px); }
+    #z6 .post { padding-top:clamp(16px,3.5vh,34px); padding-bottom:clamp(16px,3.5vh,34px); }
+  }
+  /* ===== 시안: 로비 실적 게이지 ===== */
+  /* ===== 매물 검색: 탭 + 검색창 한 줄, 결과 수, 결과 없음 안내 ===== */
+  .ls-bar { margin-top:44px; display:flex; justify-content:space-between; align-items:flex-end; gap:12px 24px; flex-wrap:wrap; border-bottom:1px solid #d9dad6; }
+  #z1 .ls-bar .ls-tabs { margin:0; border:0; }
+  .ls-find { display:flex; gap:8px; padding-bottom:10px; flex-wrap:wrap; }
+  .ls-find select, .ls-find input { height:38px; font:inherit; font-size:14px; color:#0f1b2d; background:#fff; border:1px solid #d9dad6; border-radius:999px; padding:0 14px; outline:none; }
+  .ls-find input { width:clamp(170px,17vw,240px); }
+  .ls-find select:focus, .ls-find input:focus { border-color:#0f2f66; }
+  .ls-find button { height:38px; padding:0 20px; border:0; border-radius:999px; background:#0f2f66; color:#fff; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  .ls-find button:hover { background:#16407f; }
+  .ls-count { font-size:13px; color:#6b7280; margin-bottom:10px; min-height:1em; }
+  .ls-rows .row:first-child { border-top:1px solid #0f1b2d; }
+  .ls-empty { border-top:1px solid #0f1b2d; padding:28px 4px; }
+  .ls-empty b { font-size:17px; font-weight:600; }
+  .ls-empty p { margin-top:8px; font-size:14px; color:#6b7280; }
+  .ls-empty a { display:inline-block; margin-top:16px; font-size:14px; font-weight:600; color:#0f2f66; }
+  @media (min-width:861px){ #z1 .ls-bar { margin-top:20px; } #z1 .ls-photo { height:calc(100vh - 380px); height:calc(100dvh - 380px); } }
+  @media (max-width:860px){ .ls-find { width:100%; } .ls-find input { flex:1; min-width:140px; } }
 </style>
 </head>
 <body>
@@ -285,36 +436,86 @@
     </div>
     </div>
   </section>
-  <section class="zone" id="z1"></section>
-  <section class="zone" id="z2"></section>
-  <section class="zone" id="z5"></section>
-  <section class="zone" id="z3">
-    <div class="wrap about">
-      <div>
-        <p class="eyebrow">회사소개</p>
-        <h2 class="sec-h">지족동에서<br>부동산 거래의 모든 것</h2>
-        <p class="lead">지족 공인중개사사무소는 상가와 빌딩의 매각·임대부터 토지, 아파트까지 상담합니다. 거래하시는 부동산 종류에 맞춰 담당자가 직접 안내해 드립니다.</p>
-        <div class="duty">
-          <div><b>대표 조익현</b><span>빌딩 · 상가 매각, 대형 임대</span></div>
-          <div><b>아파트 전문</b><span>아파트 매매 · 전세 · 월세</span></div>
+  <section class="zone" id="z1">
+    <div class="ls">
+      <div class="ls-top">
+        <div><p class="ls-eye">매물 검색</p><h2 class="ls-h"><span><i>지금 나와 있는 매물</i></span></h2></div>
+        <p class="ls-sub">상가와 빌딩, 토지, 아파트까지. 원하는 조건이 없으면 말씀해 주세요. 직접 찾아 드립니다.</p>
+      </div>
+      <div class="ls-bar">
+        <div class="ls-tabs"><button type="button" data-tab="" aria-pressed="true">전체</button><button type="button" data-tab="shop" aria-pressed="false">상가 · 빌딩</button><button type="button" data-tab="apt" aria-pressed="false">아파트 · 주택</button><button type="button" data-tab="land" aria-pressed="false">토지</button></div>
+        <form class="ls-find" role="search">
+          <select name="type" aria-label="매물 종류"><option value="">종류 전체</option><option>상가</option><option>빌딩</option><option>아파트</option><option>단독주택</option><option>토지</option></select>
+          <select name="deal" aria-label="거래 유형"><option value="">거래 전체</option><option>매매</option><option>전세</option><option>월세</option></select>
+          <input name="q" type="search" placeholder="지역 · 단지명 (예: 열매마을)" aria-label="지역 · 단지명">
+          <button type="submit">검색</button>
+        </form>
+      </div>
+      <div class="ls-body">
+        <div class="ls-photo"><em>예시 이미지</em></div>
+        <div>
+          <p class="ls-count"></p>
+          <div class="ls-rows"></div>
+          <a class="ls-more" href="draft-all.html">전체 매물 보기<span>→</span></a>
+          <p class="ls-note">예시 매물입니다. 실제 정보가 아닙니다.</p>
         </div>
-        <dl class="info">
+      </div>
+    </div>
+  </section>
+  <section class="zone" id="z2">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">매물의뢰</p><h2 class="sec-h"><span><i>내놓으실 매물, 찾으시는 매물을</i></span><span><i>알려 주세요</i></span></h2></div><p class="lead">빈칸만 채워 주시면 확인 후 전화드립니다.</p></div>
+      <form class="req rv" style="--d:.3s">
+        <div class="say">
+          <p><span>저는 <input name="area" aria-label="지역" placeholder="지족동" size="9">에 있는</span> <span><select name="kind" aria-label="매물 종류"><option>상가</option><option>빌딩</option><option>아파트</option><option>토지</option><option>단독주택</option></select><span class="josa">를</span></span></p>
+          <p><span><select name="deal" aria-label="원하는 일"><option>팔고</option><option>임대 놓고</option><option>사고</option><option>빌리고</option></select> 싶습니다.</span></p>
+          <p><span>제 이름은 <input name="name" aria-label="이름" placeholder="이름" size="8" required>이고,</span> <span><input name="tel" type="tel" aria-label="연락처" placeholder="010-0000-0000" size="14" required>로 연락 주세요.</span></p>
+        </div>
+        <details class="more"><summary>더 알려주기 (면적, 희망 가격 등)</summary><textarea name="memo" aria-label="추가 내용" placeholder="예) 1층 30평, 보증금 3,000 / 월 200 희망"></textarea></details>
+        <div class="send">
+          <label><input type="checkbox" name="agree" required> 개인정보 수집·이용에 동의합니다</label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button type="submit">상담 신청하기<span>→</span></button>
+        </div>
+        <p class="msg" role="status"></p>
+        <p class="callnow">바로 통화: <a href="tel:0428228924">042-822-8924</a></p>
+      </form>
+    </div>
+  </section>
+  <section class="zone" id="z5">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">계약실적</p><h2 class="sec-h"><span><i>믿고 맡겨 주신</i></span><span><i>거래들</i></span></h2></div><p class="lead">빌딩 매각부터 대형 임대, 아파트까지. 거래 당사자의 정보는 공개하지 않습니다.</p></div>
+      <div class="deals">
+        <article class="deal rv" style="--d:0.35s"><small>빌딩</small><h3>근린생활 빌딩 매각</h3><p>유성구 ○○동 · 지상 ○층</p><em>매매</em></article>
+        <article class="deal rv" style="--d:0.45s"><small>상가</small><h3>대형 매장 임대</h3><p>대전 ○○구 · 전용 ○○○㎡</p><em>임대</em></article>
+        <article class="deal rv" style="--d:0.55s"><small>상가</small><h3>대로변 1층 상가 임대</h3><p>지족동 · 전용 ○○㎡</p><em>임대</em></article>
+        <article class="deal rv" style="--d:0.65s"><small>토지</small><h3>근린생활 용지 매매</h3><p>유성구 ○○동 · ○○○㎡</p><em>매매</em></article>
+        <article class="deal rv" style="--d:0.75s"><small>아파트</small><h3>열매마을 아파트 매매</h3><p>지족동 · 전용 84㎡</p><em>매매</em></article>
+      </div>
+      <p class="note">예시 화면입니다. 실제 실적과 숫자는 확인 후 입력합니다.</p>
+    </div>
+  </section>
+  <section class="zone" id="z3">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">회사소개</p><h2 class="sec-h"><span><i>지족동에서</i></span><span><i>부동산 거래의 모든 것</i></span></h2></div><p class="lead">지족 공인중개사사무소는 상가와 빌딩의 매각·임대부터 토지, 아파트까지 상담합니다. 거래하시는 부동산 종류에 맞춰 담당자가 직접 안내해 드립니다.</p></div>
+      <div class="about"><div class="duty">
+          <div class="rv" style="--d:0.3s"><b>대표 조익현</b><span>빌딩 · 상가 매각, 대형 임대</span></div>
+          <div class="rv" style="--d:0.4s"><b>아파트 전문</b><span>아파트 매매 · 전세 · 월세</span></div>
+        </div><dl class="info rv" style="--d:.5s">
           <dt>주소</dt><dd>대전 유성구 은구비로 31 상가동 103호 (열매5단지)</dd>
           <dt>전화</dt><dd>042-822-8924 · 010-9860-6256</dd>
           <dt>등록번호</dt><dd>(확인 후 입력)</dd>
-        </dl>
-      </div>
-      <figure><img src="assets/office.jpg" alt="지족 공인중개사사무소 입구"><figcaption>열매5단지 상가동 103호</figcaption></figure>
+        </dl></div>
     </div>
   </section>
   <section class="zone" id="z6">
     <div class="wrap">
       <p class="eyebrow">인사이트</p>
-      <h2 class="sec-h">계약 전에 알아두면 좋은 것</h2>
+      <h2 class="sec-h"><span><i>계약 전에</i></span><span><i>알아두면 좋은 것</i></span></h2>
       <div class="posts">
-        <article class="post"><small>상가</small><h3>상가 계약 전에 확인할 다섯 가지</h3><p>권리금, 관리비, 업종 제한, 원상복구 범위처럼 계약서에 쓰기 전에 짚어야 할 항목을 정리합니다.</p><em>예시 글</em></article>
-        <article class="post"><small>빌딩</small><h3>건물을 팔기 전에 준비할 서류</h3><p>등기부등본과 건축물대장, 임대차 현황표 등 매각 상담에 필요한 자료를 안내합니다.</p><em>예시 글</em></article>
-        <article class="post"><small>아파트</small><h3>전세 계약, 이것만은 꼭</h3><p>등기부 확인부터 확정일자와 전입신고까지 보증금을 지키는 순서를 설명합니다.</p><em>예시 글</em></article>
+        <article class="post rv" style="--d:0.32s"><small>상가</small><h3>상가 계약 전에 확인할 다섯 가지</h3><p>권리금, 관리비, 업종 제한, 원상복구 범위처럼 계약서에 쓰기 전에 짚어야 할 항목을 정리합니다.</p><em>예시 글</em></article>
+        <article class="post rv" style="--d:0.44s"><small>빌딩</small><h3>건물을 팔기 전에 준비할 서류</h3><p>등기부등본과 건축물대장, 임대차 현황표 등 매각 상담에 필요한 자료를 안내합니다.</p><em>예시 글</em></article>
+        <article class="post rv" style="--d:0.56s"><small>아파트</small><h3>전세 계약, 이것만은 꼭</h3><p>등기부 확인부터 확정일자와 전입신고까지 보증금을 지키는 순서를 설명합니다.</p><em>예시 글</em></article>
       </div>
     </div>
   </section>
@@ -337,7 +538,7 @@
   let current = null;
   function update() {
     // 메뉴 색: 메뉴 바로 뒤에 있는 구역이 사진이면 흰 글씨, 흰 구역이면 진한 글씨
-    document.body.classList.toggle('on-light', zoneAt(44).id !== 'z4');
+    document.body.classList.toggle('on-light', !['z4','z5'].includes(zoneAt(44).id)); document.querySelector('.nav').style.background = zoneAt(44).id === 'z5' ? 'rgba(11,31,69,.94)' : '';
     // 밑줄: 화면 가운데에 있는 구역의 메뉴 아래로 이동
     const id = zoneAt(innerHeight / 2).id;
     if (id !== current) { current = id; place(); }
@@ -436,6 +637,81 @@
     addEventListener('scroll', () => { if (scrollY !== lastY) dir = scrollY > lastY ? 1 : -1; lastY = scrollY; wait(); }, { passive: true });
     addEventListener('touchstart', () => touching = true, { passive: true });
     addEventListener('touchend', () => { touching = false; wait(); }, { passive: true });
+  })();
+</script>
+<script src="listings.js"></script>
+<script>
+  // 매물 검색: listings.js의 목록에서 탭 · 종류 · 거래 유형 · 지역(단지명)으로 찾아 위에서 3건을 보여줌
+  listingsReady.then(() => {
+    const z1 = document.getElementById('z1'), f = z1.querySelector('.ls-find'), box = z1.querySelector('.ls-rows'),
+          photo = z1.querySelector('.ls-photo'), more = z1.querySelector('.ls-more'), count = z1.querySelector('.ls-count'),
+          tabs = [...z1.querySelectorAll('[data-tab]')];
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    let cat = '', seen = false;
+    photo.insertAdjacentHTML('afterbegin', LISTINGS.map(d => `<div data-id="${d.id}" style="background-image:url('${esc(listingPhoto(d))}');background-position:${esc(d.pos || '50% 50%')}"></div>`).join(''));
+    // 실제 매물이면 '예시' 표시를 숨김
+    if (LISTINGS_SOURCE === 'server') { z1.querySelector('.ls-note').hidden = true; const tag = photo.querySelector('em'); if (tag) tag.hidden = true; }
+    const pics = [...photo.querySelectorAll('div')];
+    const pick = id => { box.querySelectorAll('.row').forEach(r => r.classList.toggle('sel', r.dataset.id === String(id))); pics.forEach(p => p.classList.toggle('on', p.dataset.id === String(id))); };
+    const filters = () => ({ cat, type: f.type.value, deal: f.deal.value, q: f.q.value.trim() });
+    function run() {
+      const fl = filters(), list = searchListings(fl), narrowed = fl.type || fl.deal || fl.q;
+      tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.tab === cat));
+      count.textContent = list.length ? (narrowed ? '조건에 맞는 매물 ' : '매물 ') + list.length + '건' : '';
+      box.innerHTML = list.length
+        ? list.slice(0, 3).map((d, n) => `<article class="row" data-id="${d.id}" tabindex="0" style="transition-delay:${n * .08}s"><small>${esc(listingKind(d))} · ${esc(d.place)}</small><h3>${esc(d.title)}</h3><b>${esc(d.price)}</b><p>${esc(d.info)}</p></article>`).join('')
+        : '<div class="ls-empty"><b>조건에 맞는 매물이 아직 없습니다.</b><p>찾으시는 조건을 남겨 주시면 맞는 매물을 찾아 연락드립니다.</p><a href="#z2">매물 찾아 달라고 하기 →</a></div>';
+      const qs = new URLSearchParams(Object.entries(fl).filter(([, v]) => v)).toString();
+      more.href = 'draft-all.html' + (qs ? '?' + qs : '');
+      more.hidden = !list.length;
+      more.firstChild.textContent = list.length > 3 ? list.length + '건 전체 보기' : '전체 매물 보기';
+      box.querySelectorAll('.row').forEach(r => {
+        const go = () => location.href = 'draft-detail.html?id=' + r.dataset.id;
+        r.onmouseenter = r.onfocus = () => pick(r.dataset.id);
+        r.onclick = go; r.onkeydown = e => { if (e.key === 'Enter') go(); };
+      });
+      if (seen) requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll('.row').forEach(r => r.classList.add('in'))));
+      pick(list[0] ? list[0].id : -1);
+    }
+    tabs.forEach(t => t.onclick = () => { cat = t.dataset.tab; if (f.type.value && listingCat({ type: f.type.value }) !== cat && cat) f.type.value = ''; run(); });
+    f.type.onchange = () => { cat = f.type.value ? listingCat({ type: f.type.value }) : cat; run(); };
+    f.deal.onchange = run;
+    f.q.oninput = run;
+    f.onsubmit = e => { e.preventDefault(); run(); };
+    // 첫 화면 · 로비 검색창에서 '매물 검색'을 누르면 같은 조건으로 이 구역에서 찾아 보여줌
+    const fromHero = form => {
+      const [type, deal] = [...form.querySelectorAll('select')].map(x => x.value === '전체' ? '' : x.value);
+      f.type.value = type; f.deal.value = deal; f.q.value = (form.querySelector('input') || {}).value || '';
+      cat = type ? listingCat({ type }) : '';
+      run();
+      const link = document.querySelector('.nav a[data-zone="z1"]');
+      link ? link.click() : z1.scrollIntoView({ behavior:'smooth' });
+    };
+    document.addEventListener('click', e => { const b = e.target.closest('.search button'); if (b) { e.preventDefault(); fromHero(b.closest('.search')); } });
+    document.addEventListener('submit', e => { if (e.target.matches('.search')) { e.preventDefault(); fromHero(e.target); } });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; z1.classList.toggle('in', seen); box.querySelectorAll('.row').forEach(r => r.classList.toggle('in', seen)); }, { rootMargin:'0px 0px -30% 0px' }).observe(z1);
+    run();
+  });
+</script>
+<script>
+  // 회사소개 · 인사이트: 보이면 나타나고, 벗어나면 되돌려서 다시 재생
+  document.querySelectorAll('#z2, #z3, #z5, #z6').forEach(z => new IntersectionObserver(([e]) => z.classList.toggle('in', e.isIntersecting), { rootMargin:'0px 0px -30% 0px' }).observe(z));
+</script>
+<script>
+  // 매물의뢰 시안: 담당 안내 문구 바꾸기, 접수는 아직 연결 전
+  (() => {
+    const f = document.querySelector('#z2 form');
+    f.kind.onchange = () => { f.querySelector('.josa').textContent = ['빌딩','단독주택'].includes(f.kind.value) ? '을' : '를'; };
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const btn = f.querySelector('button[type=submit]'), msg = f.querySelector('.msg');
+      btn.disabled = true; msg.textContent = '보내는 중입니다…';
+      const res = await sendInquiry({ area: f.area.value, kind: f.kind.value, want: f.deal.value, name: f.elements['name'].value, phone: f.tel.value,
+                                      memo: f.memo.value, agree: f.agree.checked, website: f.website.value });
+      btn.disabled = false;
+      if (res.ok) { msg.textContent = '접수되었습니다. 확인 후 바로 전화드리겠습니다.'; f.reset(); f.kind.onchange(); }
+      else msg.textContent = res.error;
+    };
   })();
 </script>
 </body>

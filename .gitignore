@@ -8,3 +8,8 @@ assets/bg-wide.jpg
 assets/card-building.jpg
 draft-*.html
 draft-*
+# 서버 비밀값 · 시험용 데이터 · 올린 사진 (GitHub에 올리지 않음)
+private/config.php
+private/data/
+uploads/*
+!uploads/.htaccess

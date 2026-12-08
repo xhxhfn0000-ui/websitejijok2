@@ -42,7 +42,6 @@
   </div>
   <aside>
     <p class="kind"></p><h1></h1><p class="price"></p>
-    <p class="who"></p>
     <a class="ask" href="draft-contact.html">상담 남기기<span>→</span></a>
     <p class="call">전화 상담 <a href="tel:0428228924">042-822-8924</a></p>
   </aside>
@@ -51,22 +50,39 @@
     <div class="office">지족공인중개사사무소 · 대표 조익현<br>대전 유성구 은구비로 31 상가동 103호<br>042-822-8924 · 010-9860-6256<br>중개사무소 등록번호 (확인 후 입력)</div>
     <p class="note">예시 매물입니다. 실제 정보가 아닙니다.</p>
 </footer>
+<script src="listings.js"></script>
 <script>
-  const data = [{"id": 0, "cat": "shop", "kind": "상가 · 임대", "title": "지족역 대로변 1층 상가", "info": "전용 ○○㎡ · 1층 · 주차 가능", "price": "보증금 ○,○○○ / 월 ○○○", "img": "bg-building.jpg", "pos": "30% 90%"}, {"id": 1, "cat": "shop", "kind": "빌딩 · 매매", "title": "은구비로 근린생활 빌딩", "info": "대지 ○○○㎡ · 지상 ○층 · 승강기", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "62% 30%"}, {"id": 2, "cat": "shop", "kind": "상가 · 임대", "title": "대형 매장 임대 자리", "info": "전용 ○○○㎡ · 1~2층 · 층고 ○m", "price": "보증금 · 월세 협의", "img": "lobby.jpg", "pos": "50% 50%"}, {"id": 3, "cat": "apt", "kind": "아파트 · 매매", "title": "열매마을 ○단지", "info": "전용 84㎡ · ○층 · 남향", "price": "매매 ○억 ○,○○○", "img": "lobby.jpg", "pos": "80% 60%"}, {"id": 4, "cat": "apt", "kind": "아파트 · 전세", "title": "노은동 ○○아파트", "info": "전용 59㎡ · ○층 · 즉시 입주", "price": "전세 ○억 ○,○○○", "img": "lobby.jpg", "pos": "20% 60%"}, {"id": 5, "cat": "land", "kind": "토지 · 매매", "title": "유성구 근린생활 용지", "info": "○○○㎡ · ○○지역 · 도로 접함", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "85% 75%"}, {"id": 6, "cat": "shop", "kind": "빌딩 · 매매", "title": "예시 빌딩 매물 4", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 7, "cat": "shop", "kind": "상가 · 매매", "title": "예시 상가 매물 5", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 8, "cat": "shop", "kind": "상가 · 임대", "title": "예시 상가 매물 6", "info": "전용 ○○㎡ · ○층", "price": "보증금 ○,○○○ / 월 ○○○", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 9, "cat": "shop", "kind": "빌딩 · 매매", "title": "예시 빌딩 매물 7", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 10, "cat": "shop", "kind": "상가 · 매매", "title": "예시 상가 매물 8", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 11, "cat": "shop", "kind": "상가 · 임대", "title": "예시 상가 매물 9", "info": "전용 ○○㎡ · ○층", "price": "보증금 ○,○○○ / 월 ○○○", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 12, "cat": "shop", "kind": "빌딩 · 매매", "title": "예시 빌딩 매물 10", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 13, "cat": "shop", "kind": "상가 · 매매", "title": "예시 상가 매물 11", "info": "전용 ○○㎡ · ○층", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 14, "cat": "shop", "kind": "상가 · 임대", "title": "예시 상가 매물 12", "info": "전용 ○○㎡ · ○층", "price": "보증금 ○,○○○ / 월 ○○○", "img": "bg-building.jpg", "pos": "50% 60%"}, {"id": 15, "cat": "apt", "kind": "아파트 · 월세", "title": "예시 아파트 매물 3", "info": "전용 ○○㎡ · ○층", "price": "보증금 ○,○○○ / 월 ○○", "img": "lobby.jpg", "pos": "50% 50%"}, {"id": 16, "cat": "apt", "kind": "아파트 · 월세", "title": "예시 아파트 매물 4", "info": "전용 ○○㎡ · ○층", "price": "보증금 ○,○○○ / 월 ○○", "img": "lobby.jpg", "pos": "50% 50%"}, {"id": 17, "cat": "land", "kind": "토지 · 매매", "title": "예시 토지 매물 2", "info": "○○○㎡", "price": "매매 ○○억", "img": "bg-building.jpg", "pos": "50% 80%"}], $ = s => document.querySelector(s);
-  const d = data[+new URLSearchParams(location.search).get('id')] || data[0];
-  const [cat, deal] = d.kind.split(' · ');
-  $('.kind').textContent = d.kind; $('h1').textContent = d.title; $('.price').textContent = d.price;
-  $('.who').textContent = d.cat === 'apt' ? '담당 · 아파트 전문 담당' : '담당 · 대표 조익현';
-  $('.back').href = 'draft-all.html?cat=' + d.cat;
-  $('.ask').href = 'draft-contact.html?id=' + d.id;
-  const rows = d.cat === 'land'
-    ? [['소재지','대전 유성구 ○○동'],['거래 형태',deal],['가격',d.price],['면적','○○○㎡'],['지목','○○'],['용도지역','○○지역']]
-    : [['소재지','대전 유성구 ○○동'],['거래 형태',deal],['가격',d.price],['종류',cat],['전용면적','○○㎡'],['해당층 / 총층','○층 / ○층'],['방 / 욕실','○ / ○'],['방향','○향'],['입주 가능일','협의'],['주차','○대'],['관리비','월 ○○만원'],['사용승인일','○○○○년 ○월']];
-  $('.spec').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
-  const shots = [d.pos, '20% 40%', '50% 70%', '80% 50%'], big = $('.big');
-  const show = i => { big.style.backgroundImage = `url(assets/${d.img})`; big.style.backgroundPosition = shots[i]; [...$('.thumbs').children].forEach((b, n) => b.classList.toggle('on', n === i)); };
-  $('.thumbs').innerHTML = shots.map((p, i) => `<button type="button" aria-label="사진 ${i + 1}" style="background-image:url(assets/${d.img});background-position:${p}"></button>`).join('');
-  [...$('.thumbs').children].forEach((b, i) => b.onclick = () => show(i));
-  show(0);
+  const $ = s => document.querySelector(s);
+  listingsReady.then(() => {
+    const d = LISTINGS.find(x => String(x.id) === new URLSearchParams(location.search).get('id'));
+    if (!d) {
+      $('main').innerHTML = '<p style="padding:60px 0;text-align:center;font-size:17px">이 매물은 거래가 끝났거나 내려갔습니다.<br><a href="draft-all.html" style="color:#0f2f66;font-weight:600">다른 매물 보기 →</a></p>';
+      return;
+    }
+    const kind = listingKind(d), deal = kind.split(' · ')[1], group = listingCat(d), sample = LISTINGS_SOURCE !== 'server';
+    document.title = d.title + ' · 지족공인중개사사무소';
+    $('.kind').textContent = kind + ' · ' + d.place; $('h1').textContent = d.title; $('.price').textContent = d.price;
+    $('.back').href = 'draft-all.html?cat=' + group;
+    $('.ask').href = 'draft-contact.html?id=' + d.id;
+    // 매물 정보 표: 관리 페이지의 '상세 정보'가 있으면 그것을, 없으면(예시) 빈칸 틀을 보여줌
+    const base = [['소재지', '대전 유성구 ' + d.place], ['거래 형태', deal], ['가격', d.price], ['종류', d.type]];
+    const rows = d.specs && d.specs.length ? base.concat(d.specs)
+      : !sample ? base
+      : group === 'land' ? base.concat([['면적','○○○㎡'],['지목','○○'],['용도지역','○○지역']])
+      : base.concat([['전용면적','○○㎡'],['해당층 / 총층','○층 / ○층'],['방 / 욕실','○ / ○'],['방향','○향'],['입주 가능일','협의'],['주차','○대'],['관리비','월 ○○만원'],['사용승인일','○○○○년 ○월']]);
+    $('.spec').innerHTML = rows.map(([k, v]) => `<dt>${escHtml(k)}</dt><dd>${escHtml(v)}</dd>`).join('');
+    if (d.description) $('.text').textContent = d.description;
+    else if (!sample) $('.text').closest('main').querySelectorAll('h2').forEach(h => { if (h.textContent === '상세 설명') { h.hidden = true; $('.text').hidden = true; } });
+    // 사진: 실제 매물은 올린 사진들, 예시는 한 장을 여러 위치로 잘라 보여줌
+    const shots = sample ? [d.pos, '20% 40%', '50% 70%', '80% 50%'].map(p => [listingPhoto(d), p])
+      : (d.photos.length ? d.photos : ['assets/lobby.jpg']).map(u => [u, '50% 50%']);
+    const big = $('.big');
+    if (!sample) { const tag = big.querySelector('em'); if (tag) tag.hidden = true; }
+    const show = i => { big.style.backgroundImage = `url('${shots[i][0]}')`; big.style.backgroundPosition = shots[i][1]; [...$('.thumbs').children].forEach((b, n) => b.classList.toggle('on', n === i)); };
+    $('.thumbs').innerHTML = shots.length > 1 ? shots.map(([u, p], i) => `<button type="button" aria-label="사진 ${i + 1}" style="background-image:url('${escHtml(u)}');background-position:${p}"></button>`).join('') : '';
+    [...$('.thumbs').children].forEach((b, i) => b.onclick = () => show(i));
+    show(0);
+    if (!sample) document.querySelectorAll('.note').forEach(n => n.hidden = true);
+  });
 </script>
 </body></html>

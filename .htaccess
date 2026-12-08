@@ -1,0 +1,9 @@
+# 사이트 전체 보호 설정 (호스팅어)
+Options -Indexes
+
+# .git, .gitignore 같은 숨김 파일과 개발용 폴더는 웹에서 안 열리게
+RedirectMatch 404 /\.(?!well-known/)
+RedirectMatch 404 ^/(private|tools)(/|$)
+
+# 사이트 주소로 들어오면 첫 페이지
+DirectoryIndex index.html index.php
