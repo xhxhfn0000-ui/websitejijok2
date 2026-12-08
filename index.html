@@ -279,13 +279,6 @@
   /* ===== 시안: 계약실적 ===== 숫자 → 대표 거래 → 연도별 목록 */
   #z5 { height:auto; min-height:100vh; min-height:100dvh; background:#fff; color:#0f1b2d; padding:132px clamp(18px,4.5vw,76px) 96px; }
   #z5 .wrap { max-width:1240px; }
-  #z5 .figs { display:grid; grid-template-columns:repeat(3,1fr); margin-top:40px; border-top:1px solid #0f1b2d; border-bottom:1px solid #d9dad6; }
-  #z5 .fig { padding:26px 24px; }
-  #z5 .fig + .fig { border-left:1px solid #d9dad6; }
-  #z5 .fig dt { font-size:13px; font-weight:600; letter-spacing:.08em; color:#9a7a2e; }
-  #z5 .fig dd { margin-top:8px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-size:clamp(36px,4.6vw,62px); font-weight:500; line-height:1.15; color:#0f2f66; font-variant-numeric:lining-nums tabular-nums; }
-  #z5 .fig dd small { margin-left:6px; font-family:var(--sans); font-size:15px; font-weight:500; color:#6b7280; }
-  #z5 .asof { margin-top:10px; font-size:12px; color:#9ca3af; text-align:right; }
   #z5 .years { display:flex; gap:28px; overflow-x:auto; border-bottom:1px solid #d9dad6; scrollbar-width:none; }
   #z5 .years button { flex:none; padding:0 0 12px; border:0; border-bottom:2px solid transparent; background:none; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-size:18px; color:#8a8f98; cursor:pointer; transition:color .2s, border-color .2s; }
   #z5 .years button:hover { color:#0f1b2d; }
@@ -299,10 +292,6 @@
   #z5 tbody tr:nth-child(3) { animation-delay:.1s; }
   @keyframes tlIn { from { opacity:0; translate:0 10px; } }
   @media (max-width:860px){
-    #z5 .figs { grid-template-columns:1fr; }
-    #z5 .fig { display:flex; justify-content:space-between; align-items:center; padding:16px 4px; }
-    #z5 .fig dd { margin:0; font-size:32px; }
-    #z5 .fig + .fig { border-left:0; border-top:1px solid #d9dad6; }
     #z5 tr { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:14px 4px; border-bottom:1px solid #d9dad6; }
     #z5 td { padding:0; border:0; }
     #z5 td:nth-child(1) { grid-column:1/-1; font-size:12px; color:#0f2f66; font-weight:600; }
@@ -445,10 +434,10 @@
   #z2 { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; justify-content:center; background:#ece8df; }
   #z2 .wrap { width:100%; margin-left:auto; margin-right:auto; }
   #z3 { background:#ece8df; }
-  #z5 .cases { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.4vw,32px); margin-top:24px; }
+  #z5 .cases { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.4vw,32px); margin-top:clamp(24px,5vh,48px); }
   #z5 .case-open { display:flex; flex-direction:column; align-items:flex-start; width:100%; height:100%; padding:0; border:0; background:none; font:inherit; color:inherit; text-align:left; cursor:pointer; }
   #z5 .shot { display:grid; place-items:center; background:#ece8df; font-size:13px; color:#8a8577; }
-  #z5 .case .shot { width:100%; height:clamp(110px,14vh,190px); transition:filter .3s; }
+  #z5 .case .shot { width:100%; height:clamp(140px,27vh,300px); transition:filter .3s; }
   #z5 .case-open:hover .shot { filter:brightness(.95); }
   #z5 .tag { margin-top:14px; font-size:12px; font-weight:600; letter-spacing:.08em; color:#9a7a2e; }
   #z5 .case b { margin-top:6px; font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:600; font-size:clamp(18px,1.6vw,22px); word-break:keep-all; }
@@ -477,10 +466,6 @@
     #z5 { padding-top:104px; padding-bottom:24px; display:flex; flex-direction:column; justify-content:center; }
     #z5 .wrap { width:100%; margin:0 auto; }
     #z5 .sec-h span { display:inline-block; vertical-align:top; margin-right:.25em; }
-    #z5 .figs { margin-top:18px; }
-    #z5 .fig { padding:clamp(10px,2vh,22px) 24px; }
-    #z5 .fig dd { margin-top:2px; font-size:clamp(32px,min(4vw,6vh),54px); }
-    #z5 .asof { margin-top:6px; }
     #z5 td { padding-top:clamp(9px,1.6vh,17px); padding-bottom:clamp(9px,1.6vh,17px); }
     #z5 .years button { padding-bottom:8px; }
   }
@@ -625,12 +610,6 @@
   <section class="zone" id="z5">
     <div class="wrap">
       <div class="head"><div><p class="eyebrow">계약실적</p><h2 class="sec-h"><span><i>말보다 거래로</i></span><span><i>보여드립니다</i></span></h2></div><p class="lead">빌딩 매각부터 아파트까지.</p></div>
-      <div class="figs">
-        <dl class="fig"><dt>중개 경력</dt><dd><span data-to="25">25</span><small>년</small></dd></dl>
-        <dl class="fig"><dt>누적 계약</dt><dd><span data-to="3670">3,670</span><small>건</small></dd></dl>
-        <dl class="fig"><dt>빌딩 · 상가 매각</dt><dd><span data-to="320">320</span><small>건</small></dd></dl>
-      </div>
-      <p class="asof">2026년 12월 기준</p>
       <div class="cases">
         <article class="case rv" style="--d:.2s">
           <button type="button" class="case-open" aria-label="지상 5층 근린생활 빌딩 자세히 보기">
@@ -654,7 +633,7 @@
           <template><p class="tag">아파트 매매</p><h3>열매마을 갈아타기</h3><div class="shots"><span class="shot">사진 1</span><span class="shot">사진 2</span><span class="shot">사진 3</span></div><dl><dt>고객 상황</dt><dd>파는 날과 사는 날이 어긋나면 안 되는 상황이었습니다.</dd><dt>한 일</dt><dd>양쪽 잔금일을 같은 날로 조율했습니다.</dd><dt>결과</dt><dd>매도와 매수 잔금을 같은 날 마쳤습니다.</dd></dl></template>
         </article>
       </div>
-      <div class="foot"><p>담당 대표 조익현 · 중개사무소 등록번호 (확인 후 입력)<br><span class="note">사진, 숫자, 거래 내용은 모두 예시입니다.</span></p><button type="button" class="all">전체 실적 보기 →</button></div>
+      <div class="foot"><p>담당 대표 조익현 · 중개사무소 등록번호 (확인 후 입력)<br><span class="note">사진과 거래 내용은 모두 예시입니다.</span></p><button type="button" class="all">전체 실적 보기 →</button></div>
     </div>
     <dialog class="pop one"><button type="button" class="x" aria-label="닫기">×</button><div class="body"></div><a class="ask" href="#z2">우리도 상담받기<span>→</span></a></dialog>
     <dialog class="pop log"><button type="button" class="x" aria-label="닫기">×</button><h3>연도별 거래</h3>
@@ -1036,7 +1015,7 @@
   })();
 </script>
 <script>
-  // 계약실적: 숫자 올라가기 + 연도별 거래 목록. 아래 내용은 모두 예시이니 실제 실적으로 바꾸세요: [연도, [[종류, 제목, 위치·면적, 거래], …]]
+  // 계약실적: 사진 카드 후기 + 연도별 거래 목록. 아래 내용은 모두 예시이니 실제 실적으로 바꾸세요: [연도, [[종류, 제목, 위치·면적, 거래], …]]
   (() => {
     const b = (t) => ['빌딩', t, '유성구 ○○동 · 지상 ○층', '매매'], r = (t) => ['상가', t, '지족동 · 전용 ○○㎡', '임대'],
           l = (t) => ['토지', t, '유성구 ○○동 · ○○○㎡', '매매'], a = (t) => ['아파트', t, '지족동 · 전용 84㎡', '매매'];
@@ -1068,21 +1047,6 @@
     [one, log].forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x, .ask')) d.close(); }));
     bar.onclick = e => { const b = e.target.closest('button'); if (b) pick(b.dataset.y); };
     pick(years[years.length - 1][0]);
-    // 숫자 올라가기: 처음 보일 때 한 번
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const nums = [...z.querySelectorAll('[data-to]')];
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const step = t => {
-        const p = Math.min((t - t0) / 1400, 1), k = 1 - Math.pow(1 - p, 3);
-        nums.forEach(n => n.textContent = Math.round(n.dataset.to * k).toLocaleString('ko-KR'));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, { threshold:.6 });
-    io.observe(z.querySelector('.figs'));
   })();
 </script>
 </body>
