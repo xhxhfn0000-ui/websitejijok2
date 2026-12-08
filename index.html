@@ -713,6 +713,52 @@
     const show = (text, type) => { msg.textContent = text; msg.classList.toggle('ok', type === 'ok'); msg.classList.toggle('err', type === 'err'); };
     let busy = false;
 
+    // 접수 완료 팝업. 마크업·CSS를 여기서 만들어 붙임(#inq-done 안에서만 적용)
+    const done = (() => {
+      const css = document.createElement('style');
+      css.textContent = `
+        #inq-done { margin:auto; width:min(420px, calc(100vw - 36px)); max-height:calc(100dvh - 32px); overflow:auto; padding:44px 32px 30px; border:0; border-top:3px solid #9a7a2e; background:#f6f5f2; color:#0f1b2d; text-align:center; word-break:keep-all; box-shadow:0 30px 80px rgba(8,16,30,.35); }
+        #inq-done::backdrop { background:rgba(10,20,36,.62); backdrop-filter:blur(3px); }
+        #inq-done[open] { animation:inq-up .45s cubic-bezier(.2,.8,.2,1); }
+        #inq-done svg { display:block; width:150px; height:110px; margin:0 auto 18px; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+        #inq-done .ring { stroke:#9a7a2e; stroke-width:1.5; stroke-dasharray:239; transform:rotate(-90deg); transform-origin:75px 55px; }
+        #inq-done .tick { stroke:#0f2f66; stroke-width:3; stroke-dasharray:60; }
+        #inq-done .spark { stroke:#c4a45a; stroke-width:1.5; }
+        #inq-done[open] .ring { animation:inq-draw .7s .15s ease both; }
+        #inq-done[open] .tick { animation:inq-draw .4s .65s ease both; }
+        #inq-done[open] .spark { animation:inq-fade .6s .85s ease both; }
+        #inq-done h3 { font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:500; font-size:27px; line-height:1.4; }
+        #inq-done p { margin-top:10px; font-size:15px; line-height:1.7; color:#4a5568; }
+        #inq-done .what { margin-top:20px; padding:13px 10px; border-block:1px solid #d9dad6; font-weight:600; color:#0f2f66; }
+        #inq-done button { width:100%; margin-top:24px; padding:17px; border:0; background:#0f2f66; color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+        #inq-done .call { margin-top:16px; font-size:13px; }
+        #inq-done .call a { font-weight:600; color:#0f1b2d; }
+        @keyframes inq-up { from { opacity:0; transform:translateY(18px); } }
+        @keyframes inq-draw { from { stroke-dashoffset:239; opacity:0; } 1% { opacity:1; } }
+        #inq-done[open] .tick { animation-name:inq-tick; }
+        @keyframes inq-tick { from { stroke-dashoffset:60; opacity:0; } 1% { opacity:1; } }
+        @keyframes inq-fade { from { opacity:0; } }
+        @media (prefers-reduced-motion:reduce) { #inq-done, #inq-done * { animation:none !important; } }`;
+      document.head.append(css);
+      const d = document.createElement('dialog');
+      d.id = 'inq-done';
+      d.setAttribute('aria-labelledby', 'inq-done-h');
+      d.innerHTML = `
+        <svg viewBox="0 0 150 110" aria-hidden="true">
+          <circle class="ring" cx="75" cy="55" r="38"/>
+          <path class="tick" d="M59 56l11 11 22-23"/>
+          <path class="spark" d="M20 32l9 4M16 62h8M27 88l8-6M130 30l-9 5M134 60h-8M122 90l-8-7M40 12l4 7M110 12l-4 7"/>
+        </svg>
+        <h3 id="inq-done-h">상담 신청이<br>접수되었습니다</h3>
+        <p class="what"></p>
+        <p>확인 후 바로 전화드리겠습니다.</p>
+        <form method="dialog"><button>확인</button></form>
+        <p class="call">급하시면 <a href="tel:0428228924">042-822-8924</a></p>`;
+      d.addEventListener('click', e => { if (e.target === d) d.close(); }); // 바깥 어두운 곳을 누르면 닫힘
+      document.body.append(d);
+      return what => { d.querySelector('.what').textContent = what; d.showModal(); };
+    })();
+
     f.noValidate = true; // 브라우저 기본 말풍선 대신 아래 안내(.msg)로 알려 줌
     f.kind.onchange = () => { f.querySelector('.josa').textContent = ['빌딩','단독주택'].includes(f.kind.value) ? '을' : '를'; };
     // 잘못 표시된 칸은 고치는 즉시 표시를 뗌. 안내는 남은 문제로 바꾸고, 없으면 지움
@@ -730,6 +776,7 @@
       for (const k in fields) mark(k, bad.includes(k));
       if (bad.length) { show(checks[bad[0]](), 'err'); fields[bad[0]].focus(); return; }
 
+      const what = [f.area.value.trim(), f.kind.value].filter(Boolean).join(' ') + ' · ' + f.deal.value + ' 싶음'; // 팝업에 보여줄 요약(reset 전에 만듦)
       busy = true; btn.disabled = true; f.setAttribute('aria-busy', 'true'); show('보내는 중입니다…', '');
       const res = await sendInquiry({ area: f.area.value.trim(), kind: f.kind.value, want: f.deal.value, name: f.elements['name'].value.trim(), phone: f.tel.value.trim(),
                                       memo: f.memo.value, agree: f.agree.checked, website: f.website.value });
@@ -737,6 +784,7 @@
       if (res.ok) {
         f.reset(); f.kind.onchange(); for (const k in fields) mark(k, false);
         show('접수되었습니다. 확인 후 바로 전화드리겠습니다.', 'ok');
+        done(what);
       } else {
         show(res.error, 'err');
         if (fields[res.field]) { mark(res.field, true); fields[res.field].focus(); }
