@@ -323,10 +323,14 @@
   #z2 .more summary:hover { color:#0f1b2d; }
   #z2 .more[open] summary::before { rotate:45deg; background:#9a7a2e; color:#fff; }
   #z2 .more summary:focus-visible { outline:2px solid #9a7a2e; outline-offset:4px; }
-  #z2 .more textarea { display:block; margin-top:12px; width:100%; min-height:96px; font:inherit; font-size:15px; line-height:1.7; color:#0f1b2d; padding:14px 16px; border:1px solid #d9dad6; border-radius:0; background:#fff; resize:vertical; transition:border-color .2s; }
+  #z2 .memo { margin-top:12px; background:#fff; border-top:2px solid #0f2f66; box-shadow:0 10px 28px rgba(15,27,45,.07); transition:border-color .2s, box-shadow .2s; }
+  #z2 .memo:focus-within { border-top-color:#9a7a2e; box-shadow:0 12px 32px rgba(15,27,45,.12); }
+  #z2 .memo-h { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 16px; padding:14px 20px 10px; border-bottom:1px solid #ecece8; }
+  #z2 .memo-h b { font-family:"Playfair Display","Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif; font-weight:600; font-size:16px; color:#0f1b2d; }
+  #z2 .memo-h span { font-size:12px; color:#8a8f98; }
+  #z2 .more textarea { display:block; width:100%; height:108px; font:inherit; font-size:15px; line-height:1.8; color:#0f1b2d; padding:12px 20px; border:0; border-radius:0; background:transparent; resize:none; outline:0; }
   #z2 .more textarea::placeholder { color:#a3abb8; }
-  #z2 .more textarea:focus { outline:0; border-color:#9a7a2e; }
-  #z2 .more textarea[aria-invalid="true"] { border-color:#b3261e; }
+  #z2 .more textarea[aria-invalid="true"] { background:rgba(179,38,30,.06); }
   /* 동의 + 보내기 */
   #z2 .send { margin-top:34px; border-top:1px solid #d9dad6; padding-top:24px; display:flex; flex-wrap:wrap; gap:18px 24px; justify-content:space-between; align-items:center; }
   #z2 .send label { display:inline-flex; align-items:center; gap:10px; font-size:14px; color:#4a5568; cursor:pointer; line-height:1.5; }
@@ -382,7 +386,6 @@
     #z2 .req { margin-top:clamp(14px,2.5vh,36px); padding-top:clamp(10px,2vh,32px); }
     #z2 .say { font-size:clamp(20px,min(2.9vw,4.4vh),40px); line-height:2.1; }
     #z2 .more { margin-top:1.4vh; }
-    #z2 .more textarea { min-height:56px; height:8vh; }
     #z2 .send { margin-top:2.2vh; padding-top:1.8vh; }
     #z2 .send button { padding:14px 22px; }
     #z2 .msg { margin-top:6px; }
@@ -521,7 +524,7 @@
           <p><span><select name="deal" aria-label="원하는 일"><option>팔고</option><option>임대 놓고</option><option>사고</option><option>빌리고</option></select> 싶습니다.</span></p>
           <p><span>제 이름은 <input name="name" aria-label="이름" placeholder="이름" size="8" required>이고,</span> <span><input name="tel" type="tel" aria-label="연락처" placeholder="010-0000-0000" size="14" required>로 연락 주세요.</span></p>
         </div>
-        <details class="more"><summary>더 알려주기 (면적, 희망 가격 등)</summary><textarea name="memo" aria-label="추가 내용" placeholder="예) 1층 30평, 보증금 3,000 / 월 200 희망"></textarea></details>
+        <details class="more"><summary>더 알려주기 (면적, 희망 가격 등)</summary><div class="memo"><div class="memo-h"><b>추가로 알려주실 내용</b><span>선택 · 아는 만큼만 적어 주세요</span></div><textarea name="memo" aria-label="추가 내용" rows="3" placeholder="면적   예) 1층 30평&#10;희망 가격   예) 보증금 3,000 / 월 200&#10;시기   예) 내년 3월 입주"></textarea></div></details>
         <div class="send">
           <label><input type="checkbox" name="agree" required> 개인정보 수집·이용에 동의합니다</label>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
