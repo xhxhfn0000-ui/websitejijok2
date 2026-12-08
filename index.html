@@ -456,6 +456,28 @@
   .ls-empty a { display:inline-block; margin-top:16px; font-size:14px; font-weight:600; color:#0f2f66; }
   @media (min-width:861px){ #z1 .ls-bar { margin-top:20px; } #z1 .ls-photo { height:calc(100vh - 380px); height:calc(100dvh - 380px); } }
   @media (max-width:860px){ .ls-find { width:100%; } .ls-find input { flex:1; min-width:140px; } }
+  /* ===== 구역 구분: 흰색과 베이지를 번갈아, 한 구역이 한 화면 ===== */
+  #z2 { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; justify-content:center; background:#ece8df; }
+  #z2 .wrap { width:100%; margin-left:auto; margin-right:auto; }
+  #z3 { background:#ece8df; }
+  #z5 [hidden] { display:none; }
+  #z5 .tabs { display:flex; gap:8px; margin:28px 0 20px; }
+  #z5 .tabs button { padding:10px 22px; border:1px solid #0f1b2d; background:none; font:inherit; font-size:14px; font-weight:600; color:#0f1b2d; cursor:pointer; }
+  #z5 .tabs button[aria-pressed="true"] { background:#0f1b2d; color:#fff; }
+  #z5 .sign { margin-top:24px; padding:12px 18px; font-size:13px; }
+  #z5 .note { margin-top:8px; }
+  @media (min-width:861px){
+    #z5 { padding-top:104px; padding-bottom:24px; display:flex; flex-direction:column; justify-content:center; }
+    #z5 .wrap { width:100%; margin:0 auto; }
+    #z5 .sec-h span { display:inline-block; vertical-align:top; margin-right:.25em; }
+    #z5 .figs { margin-top:18px; }
+    #z5 .fig { padding:clamp(10px,2vh,22px) 24px; }
+    #z5 .fig dd { margin-top:2px; font-size:clamp(32px,min(4vw,6vh),54px); }
+    #z5 .asof { margin-top:6px; }
+    #z5 .tabs { margin:clamp(8px,2.5vh,28px) 0 clamp(12px,2vh,20px); }
+    #z5 td { padding-top:clamp(9px,1.6vh,17px); padding-bottom:clamp(9px,1.6vh,17px); }
+    #z5 .years button { padding-bottom:8px; }
+  }
 </style>
 </head>
 <body>
@@ -603,17 +625,18 @@
         <dl class="fig"><dt>빌딩 · 상가 매각</dt><dd><span data-to="320">320</span><small>건</small></dd></dl>
       </div>
       <p class="asof">2026년 12월 기준</p>
-      <h3 class="part">대표 거래</h3>
-      <div class="picks">
+      <div class="tabs" role="group" aria-label="거래 보기"><button type="button" data-panel="picks" aria-pressed="true">대표 거래</button><button type="button" data-panel="log" aria-pressed="false">연도별 거래</button></div>
+      <div class="picks" data-p="picks">
         <article class="pick rv" style="--d:.2s"><small>빌딩 매각 · 2025</small><h4>의뢰부터 계약까지 47일</h4><p class="spec">지상 5층 근린생활 빌딩</p><details><summary>과정 보기</summary><p class="how">공실이 두 개 층이라 매수자가 망설였습니다. 임차인을 먼저 맞춘 뒤 수익률 자료를 만들어 다시 소개했습니다.</p></details></article>
         <article class="pick rv" style="--d:.3s"><small>대형 매장 임대 · 2024</small><h4>장기 임대차 5년 계약</h4><p class="spec">대로변 1·2층 통임대</p><details><summary>과정 보기</summary><p class="how">업종 제한과 주차가 걸림돌이었습니다. 가능한 업종을 미리 확인하고 맞는 업체를 직접 찾아 제안했습니다.</p></details></article>
         <article class="pick rv" style="--d:.4s"><small>아파트 매매 · 2025</small><h4>매도·매수 같은 날 잔금</h4><p class="spec">갈아타기 매도·매수</p><details><summary>과정 보기</summary><p class="how">파는 날과 사는 날이 어긋나면 안 되는 상황이었습니다. 양쪽 잔금일을 같은 날로 조율했습니다.</p></details></article>
       </div>
-      <h3 class="part">연도별 거래</h3>
+      <div data-p="log" hidden>
       <div class="years" role="group" aria-label="연도 선택"></div>
       <table>
         <tbody aria-live="polite"></tbody>
       </table>
+      </div>
       <div class="sign"><span><b>담당</b> 대표 조익현</span><span><b>중개사무소 등록번호</b> (확인 후 입력)</span></div>
       <p class="note">숫자와 거래 내용은 모두 예시입니다.</p>
     </div>
@@ -1012,6 +1035,8 @@
       bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.y == y));
       body.innerHTML = years.find(x => x[0] == y)[1].map(row => '<tr>' + row.map(c => `<td>${c}</td>`).join('') + '</tr>').join('');
     };
+    const tabs = [...z.querySelectorAll('[data-panel]')];
+    tabs.forEach(t => t.onclick = () => tabs.forEach(x => { x.setAttribute('aria-pressed', x === t); z.querySelector(`[data-p="${x.dataset.panel}"]`).hidden = x !== t; }));
     bar.onclick = e => { const b = e.target.closest('button'); if (b) pick(b.dataset.y); };
     pick(years[years.length - 1][0]);
     // 숫자 올라가기: 처음 보일 때 한 번
