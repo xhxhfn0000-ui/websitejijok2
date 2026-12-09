@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>지족공인중개사 웹사이트 마인드맵</title>
+<style>
+  body{margin:0;font-family:"Pretendard","Malgun Gothic",sans-serif;background:#f6f7f8;color:#1f2933}
+  header{padding:18px 20px 6px;text-align:center}
+  h1{margin:0;font-size:22px}
+  p{margin:4px 0 0;color:#5b6770;font-size:14px}
+  .legend{display:flex;gap:16px;justify-content:center;margin:10px 0;font-size:13px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .scroll{overflow-x:auto;padding:0 10px 30px}
+  svg{display:block;margin:0 auto;min-width:980px}
+  .leaf text{font-size:13px;fill:#1f2933}
+  .br text{font-size:15px;font-weight:700;fill:#fff}
+  .ct text{font-size:17px;font-weight:700;fill:#fff}
+  a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>지족공인중개사 웹사이트 마인드맵</h1>
+  <p>가운데가 사이트, 가지는 사이트를 이루는 부분들이에요. 작은 상자 색깔은 진행 상태예요.</p>
+</header>
+<div class="legend">
+  <span><i style="background:#2f855a"></i>완료 (내 컴퓨터에서 시험 통과)</span>
+  <span><i style="background:#c05621"></i>남은 일</span>
+  <span><i style="background:#718096"></i>보류 / 정리 예정</span>
+</div>
+<div class="scroll"><svg id="m" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script>
+const D='#2f855a', T='#c05621', H='#718096';
+const left=[
+ {t:'관리자 (아버지·직원)',c:'#c05621',k:[
+  ['처음 한 번 계정 만들기 /admin/setup',T],['로그인 · 8시간 유지',D],['매물 올리기 · 공개/비공개',D],
+  ['사진 올리기 (자동 축소)',D],['상담 신청 보기 · 처리 표시',D],['직원 계정 추가·삭제',D]]},
+ {t:'서버 (Worker)',c:'#2f855a',k:[
+  ['index.js — 안내 데스크',D],['admin.js — 관리자 페이지',D],['lib.js — 비밀번호·로그인·문자 도구함',D],['신청 도배 막기 (10분에 5번)',D]]},
+ {t:'앞으로 할 일',c:'#2b6cb0',k:[
+  ['① wrangler 설치',T],['② Cloudflare 로그인 승인 (직접)',T],['③ 창고 만들기',T],['④ 비밀 값 넣기 (직접)',T],
+  ['⑤ 임시 주소에서 시험',T],['⑥ jijokrealty.com 연결',T]]}
+];
+const right=[
+ {t:'손님 화면',c:'#2b6cb0',k:[
+  ['첫 화면 — 회사 소개',D],['매물 전체 목록',D],['매물 상세 + 지도',D],['상담 신청 폼',D],['회사 소개 글·숫자',H]]},
+ {t:'창고 (D1 데이터베이스)',c:'#c05621',k:[
+  ['listings — 매물',D],['photos — 사진 자체',D],['inquiries — 상담 신청',D],['users · sessions — 계정·로그인',D],['hits — 도배 기록',D]]},
+ {t:'바깥 서비스',c:'#718096',k:[
+  ['Cloudflare — 도메인 · 사이트 집',D],['카카오 지도 — 새 주소 등록 필요',T],['문자 알림 — 방법 아직 미정',T],['GitHub — 코드 보관 · 지금 주소',D],['옛 PHP 코드 (호스팅어용)',H]]}
+];
+const svg=document.getElementById('m'), NS='http://www.w3.org/2000/svg', ROW=34, GAP=26;
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function groupH(g){return g.k.length*ROW}
+function total(side){return side.reduce((s,g)=>s+groupH(g),0)+GAP*(side.length-1)}
+const Hh=Math.max(total(left),total(right))+60, W=1180, cx=W/2, cy=Hh/2;
+svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`); svg.setAttribute('width',W);
+function side(list,dir){
+  let y=(Hh-total(list))/2;
+  list.forEach(g=>{
+    const gh=groupH(g), gy=y+gh/2;
+    const bx=cx+dir*190, bw=170, bh=38;
+    const bl=bx-bw/2, tx=bx+dir*bw/2;
+    el('path',{d:`M${cx+dir*70},${cy} C${cx+dir*130},${cy} ${cx+dir*130},${gy} ${bx-dir*bw/2},${gy}`,stroke:g.c,'stroke-width':3,fill:'none'});
+    const b=el('g',{class:'br'});
+    el('rect',{x:bl,y:gy-bh/2,width:bw,height:bh,rx:19,fill:g.c},b);
+    const tt=el('text',{x:bx,y:gy+5,'text-anchor':'middle'},b);tt.textContent=g.t;
+    g.k.forEach((k,i)=>{
+      const ly=y+i*ROW+ROW/2, lw=240, lx=dir>0?cx+dir*190+bw/2+40:cx+dir*190-bw/2-40-lw;
+      const sx=dir>0?bx+bw/2:bx-bw/2, ex=dir>0?lx:lx+lw;
+      el('path',{d:`M${sx},${gy} C${sx+dir*20},${gy} ${ex-dir*20},${ly} ${ex},${ly}`,stroke:g.c,'stroke-width':1.5,fill:'none',opacity:.6});
+      const l=el('g',{class:'leaf'});
+      el('rect',{x:lx,y:ly-13,width:lw,height:26,rx:6,fill:'#fff',stroke:k[1],'stroke-width':2},l);
+      el('rect',{x:dir>0?lx:lx+lw-8,y:ly-13,width:8,height:26,rx:3,fill:k[1]},l);
+      const t=el('text',{x:dir>0?lx+16:lx+lw-16,y:ly+4.5,'text-anchor':dir>0?'start':'end'},l);t.textContent=k[0];
+    });
+    y+=gh+GAP;
+  });
+}
+side(left,-1); side(right,1);
+const c=el('g',{class:'ct'});
+el('ellipse',{cx:cx,cy:cy,rx:78,ry:46,fill:'#1f2933'},c);
+let t=el('text',{x:cx,y:cy-4,'text-anchor':'middle'},c);t.textContent='지족공인';
+t=el('text',{x:cx,y:cy+17,'text-anchor':'middle'},c);t.textContent='중개사 사이트';
+</script>
+</body>
+</html>
