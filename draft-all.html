@@ -24,6 +24,8 @@
   .row p { grid-column:1/-1; font-size:13px; color:#6b7280; }
   .next { margin-top:18px; width:100%; font:inherit; font-weight:600; padding:14px; border:1px solid #0f2f66; background:#fff; color:#0f2f66; cursor:pointer; }
   .map { background:#eceee9 repeating-linear-gradient(0deg,transparent 0 79px,#dfe2dc 79px 80px); display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.8; font-size:14px; color:#6b7280; }
+  .map { min-width:0; overflow:hidden; }
+  .map > iframe { display:block; width:100%; height:100%; border:0; }
   @media (max-width:760px){ body { height:auto; } main { grid-template-columns:1fr; } .list { overflow:visible; border:0; } .map { height:260px; order:-1; } }
 </style></head><body>
 <header><a href="index.html#z1"><b>← 지족공인중개사</b></a><span>문의전화 042-822-8924</span></header>
@@ -37,7 +39,7 @@
 </div>
 <main>
   <div class="list"><p class="count"></p><div class="items"></div><button class="next" type="button">더 보기</button></div>
-  <div class="map" id="map">지도를 준비하고 있습니다<br>매물은 면적과 가격 말풍선으로 표시됩니다</div>
+  <div class="map" id="map"><iframe title="대전 유성구 지족동 카카오 지도" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;html,body{margin:0;overflow:hidden} .root_daum_roughmap{width:100%!important;border:0!important;box-sizing:border-box} .root_daum_roughmap .wrap_map{height:calc(100vh - 42px)!important}&lt;/style&gt;&lt;body&gt;&lt;!-- * 카카오맵 - 지도퍼가기 --&gt;&#10;&lt;!-- 1. 지도 노드 --&gt;&#10;&lt;div id=&quot;daumRoughmapContainer1796794631321&quot; class=&quot;root_daum_roughmap root_daum_roughmap_landing&quot;&gt;&lt;/div&gt;&#10;&#10;&lt;!--&#10; 2. 설치 스크립트&#10; * 지도 퍼가기 서비스를 2개 이상 넣을 경우, 설치 스크립트는 하나만 삽입합니다.&#10;--&gt;&#10;&lt;script charset=&quot;UTF-8&quot; class=&quot;daum_roughmap_loader_script&quot; src=&quot;https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js&quot;&gt;&lt;/script&gt;&#10;&#10;&lt;!-- 3. 실행 스크립트 --&gt;&#10;&lt;script charset=&quot;UTF-8&quot;&gt;&#10; new daum.roughmap.Lander({&#10;  &quot;timestamp&quot; : &quot;1796794631321&quot;,&#10;  &quot;key&quot; : &quot;6ep69jea2ay&quot;,&#10;  &quot;mapWidth&quot;: String(document.documentElement.clientWidth),&#10;  &quot;mapHeight&quot;: String(Math.max(190, innerHeight - 42))&#10; }).render();&#10;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div>
 </main>
 <script src="listings.js"></script>
 <script>
@@ -70,6 +72,7 @@
       if (marks[i]) map.panTo(marks[i].o.getPosition());
     });
   }
+  const basicMap = $('#map iframe');
   const startMap = () => loadKakaoMaps().then(() => {
     const el = $('#map'); el.textContent = '';
     map = new kakao.maps.Map(el, { center: new kakao.maps.LatLng(36.3800, 127.3185), level: 5 });
@@ -91,7 +94,10 @@
     });
     kakao.maps.event.addListener(map, 'zoom_start', clearSides);
     draw();
-  }).catch(() => { $('#map').innerHTML = '지도를 잠시 불러오지 못했습니다<br>목록에서 매물을 확인해 주세요'; });
+  }).catch(() => {
+    map = undefined;
+    if (!basicMap.isConnected) $('#map').replaceChildren(basicMap);
+  });
   if (!tabs.some(t => t.dataset.tab === cat)) cat = '';
   const row = d => `<a class="row" href="draft-detail.html?id=${d.id}"><small>${esc(listingKind(d))} · ${esc(d.place)}</small><h3>${esc(d.title)}</h3><b>${esc(d.price)}</b><p>${esc(d.info)}</p></a>`;
   const showGroup = list => {
@@ -117,3 +123,4 @@
   listingsReady.then(() => { draw(); startMap(); if (LISTINGS_SOURCE === 'server') $('.count').dataset.real = 1; });
 </script>
 </body></html>
+
