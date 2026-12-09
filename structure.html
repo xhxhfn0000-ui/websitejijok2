@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>지족공인중개사 웹사이트 구조도</title>
+<style>
+  :root{--ink:#1f2933;--sub:#5b6770;--line:#d7dde2;--bg:#f6f7f8;--blue:#2b6cb0;--green:#2f855a;--orange:#c05621;--gray:#718096;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:28px 20px}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:26px}
+  header p{margin:0;color:var(--sub)}
+  section{padding:30px 20px 6px}
+  h2{font-size:20px;margin:0 0 4px}
+  .lead{color:var(--sub);margin:0 0 16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:22px}
+  .node{border-radius:12px;padding:14px 16px;border:2px solid;background:#fff}
+  .node h3{margin:0 0 4px;font-size:16px}
+  .node p{margin:0;font-size:14px;color:var(--sub)}
+  .b{border-color:var(--blue)} .b h3{color:var(--blue)}
+  .g{border-color:var(--green)} .g h3{color:var(--green)}
+  .o{border-color:var(--orange)} .o h3{color:var(--orange)}
+  .x{border-color:var(--gray)} .x h3{color:var(--gray)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;color:#fff;margin-right:6px;vertical-align:1px}
+  .done{background:var(--green)} .todo{background:var(--orange)} .hold{background:var(--gray)}
+  ul{margin:6px 0 0;padding-left:20px} li{margin:3px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef1f3;font-weight:600}
+  code{background:#eef1f3;padding:1px 6px;border-radius:5px;font-size:13px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  ol.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 52px;margin:8px 0;position:relative}
+  ol.steps li:before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:26px;font-size:14px}
+  ol.steps li.me:before{background:var(--orange)}
+  .who{font-size:12px;color:var(--sub)}
+  footer{padding:30px 20px 50px;color:var(--sub);font-size:13px}
+  @media(max-width:720px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>지족공인중개사 웹사이트 구조도</h1>
+  <p>처음 보는 사람도 한눈에 보도록 만든 지도예요. 맨 아래에 "지금 어디까지 왔는지"와 "남은 일"이 있어요.</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2>1. 큰 그림 — 손님이 사이트를 보면 생기는 일</h2>
+  <p class="lead">사이트는 크게 세 덩어리로 되어 있어요. 화면, 두뇌(서버), 창고(데이터베이스).</p>
+  <div class="flow">
+    <div class="node x"><h3>손님 / 아버지</h3><p>휴대폰이나 컴퓨터로 <code>jijokrealty.com</code>에 들어와요.</p></div>
+    <div class="arrow">➜</div>
+    <div class="node b"><h3>Cloudflare</h3><p>도메인을 관리하고, 사이트를 빠르게 나눠 줘요. 우리 사이트가 올라갈 집이에요.</p></div>
+    <div class="arrow">➜</div>
+    <div class="node g"><h3>우리 사이트</h3><p>화면(HTML)과 서버(Worker)가 함께 들어 있어요.</p></div>
+  </div>
+  <p style="text-align:center;color:var(--gray);margin:8px 0">▼ 서버가 필요할 때 창고를 열어요</p>
+  <div class="flow" style="grid-template-columns:1fr auto 1fr">
+    <div class="node g"><h3>서버 (Worker)</h3><p>매물 목록 주기, 상담 신청 받기, 관리자 로그인 확인, 사진 내보내기를 해요.</p></div>
+    <div class="arrow">⇄</div>
+    <div class="node o"><h3>창고 (D1 데이터베이스)</h3><p>매물, 사진, 상담 신청, 관리자 계정이 전부 여기에 저장돼요.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>2. 두 개의 입구</h2>
+  <p class="lead">같은 사이트 안에 입구가 둘이에요. 손님용과 관리자용.</p>
+  <div class="two">
+    <div class="card">
+      <h3 style="margin:0 0 6px;color:var(--blue)">손님이 보는 곳 (누구나)</h3>
+      <ul>
+        <li><code>/</code> 첫 화면 — 회사 소개, 매물 미리보기</li>
+        <li><code>/draft-all.html</code> 매물 전체 목록</li>
+        <li><code>/draft-detail.html?id=1</code> 매물 상세 + 지도</li>
+        <li><code>/draft-contact.html</code> 상담 신청</li>
+      </ul>
+      <p class="who">주소는 숨기고 지도 위치만 대략 보여 줘요.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;color:var(--orange)">관리하는 곳 (로그인 필요)</h3>
+      <ul>
+        <li><code>/admin/</code> 매물 목록, 올리기, 공개/비공개</li>
+        <li><code>/admin/listing</code> 매물 한 건 수정, 사진 올리기</li>
+        <li><code>/admin/inquiries</code> 들어온 상담 신청 보기·처리</li>
+        <li><code>/admin/users</code> 직원 계정 추가·삭제</li>
+      </ul>
+      <p class="who">처음 한 번만 <code>/admin/setup</code>에서 관리자 계정을 만들어요.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>3. 파일 지도 — 어느 파일이 무슨 일을 하나</h2>
+  <p class="lead">프로젝트 폴더 안에서 중요한 것만 골랐어요.</p>
+  <div class="card" style="padding:0;overflow:hidden">
+  <table>
+    <tr><th style="width:34%">파일 / 폴더</th><th>하는 일</th><th style="width:16%">종류</th></tr>
+    <tr><td><code>index.html</code>, <code>draft-*.html</code></td><td>손님이 보는 화면들</td><td>화면</td></tr>
+    <tr><td><code>listings.js</code></td><td>화면에서 서버에 매물을 달라고 부탁하고, 상담 신청을 보내요</td><td>화면</td></tr>
+    <tr><td><code>assets/</code></td><td>그림, 글꼴 같은 꾸미는 재료</td><td>화면</td></tr>
+    <tr><td><code>src/index.js</code></td><td>서버의 안내 데스크. 어떤 주소로 들어오면 누가 처리할지 정해요</td><td>서버</td></tr>
+    <tr><td><code>src/admin.js</code></td><td>관리자 페이지 전부 (로그인, 매물, 상담, 직원)</td><td>서버</td></tr>
+    <tr><td><code>src/lib.js</code></td><td>공통 도구함: 비밀번호 암호화, 로그인 확인, 문자 보내기, 창고 열기</td><td>서버</td></tr>
+    <tr><td><code>src/assets.js</code></td><td>관리자 화면의 디자인과 카카오 지도 코드</td><td>서버</td></tr>
+    <tr><td><code>migrations/0001_init.sql</code></td><td>창고의 서랍(표)을 처음 만드는 설계도</td><td>창고</td></tr>
+    <tr><td><code>wrangler.jsonc</code></td><td>Cloudflare에 "이렇게 올려 주세요"라고 적은 설정서</td><td>설정</td></tr>
+    <tr><td><code>build.mjs</code></td><td>올릴 화면 파일만 골라 <code>dist/</code>에 모아요</td><td>도구</td></tr>
+    <tr><td><code>tools/dev-worker.mjs</code></td><td>내 컴퓨터에서 미리 시험해 보는 가짜 Cloudflare</td><td>도구</td></tr>
+    <tr><td><code>admin/*.php</code>, <code>api/*.php</code>, <code>private/</code></td><td>예전 호스팅어용 코드. 이제 쓰지 않아요 (정리 예정)</td><td>옛날</td></tr>
+  </table>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>4. 창고(데이터베이스)에는 뭐가 들어 있나</h2>
+  <p class="lead">표 여섯 개예요. 엑셀 시트 여섯 장이라고 생각하면 돼요.</p>
+  <div class="two">
+    <div class="card"><b>listings</b> — 매물 (제목, 종류, 가격, 위치, 공개 여부)<br><b>photos</b> — 매물 사진 (사진 자체를 저장)</div>
+    <div class="card"><b>inquiries</b> — 상담 신청 (이름, 연락처, 내용, 처리 여부)<br><b>users</b> — 관리자·직원 계정 (비밀번호는 암호화)</div>
+    <div class="card"><b>sessions</b> — 로그인 상태 (8시간)</div>
+    <div class="card"><b>hits</b> — 같은 사람이 신청을 너무 자주 하면 막는 기록</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>5. 지금 어디까지 왔나</h2>
+  <div class="card">
+    <ul>
+      <li><span class="tag done">완료</span>손님용 화면 (소개, 매물 목록·상세, 상담 신청)</li>
+      <li><span class="tag done">완료</span>Cloudflare용 서버와 관리자 페이지 — 내 컴퓨터에서 시험 통과</li>
+      <li><span class="tag done">완료</span>도메인 <code>jijokrealty.com</code> 구입 (Cloudflare)</li>
+      <li><span class="tag todo">남음</span>실제 Cloudflare에 올리기 (아직 안 올림)</li>
+      <li><span class="tag todo">남음</span>문자 알림 방법 정하기</li>
+      <li><span class="tag hold">보류</span>회사 소개 글, 숫자, 아버지 매물 실제 등록</li>
+    </ul>
+    <p class="who" style="margin-bottom:0">지금 <code>jijokrealty.com</code>은 예전 방식(GitHub Pages, 화면만)으로 열려 있어요. 서버가 없어서 상담 신청이 저장되지 않아요.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>6. 앞으로 할 일 순서</h2>
+  <p class="lead">파란 숫자는 제가 하고, 주황 숫자는 직접 해 주셔야 하는 일이에요.</p>
+  <ol class="steps">
+    <li><b>배포 도구(wrangler) 설치</b><br><span class="who">Cloudflare에 올리는 공식 프로그램을 설치해요.</span></li>
+    <li class="me"><b>Cloudflare 로그인 승인</b><br><span class="who">브라우저에 뜨는 승인 버튼을 직접 눌러 주세요.</span></li>
+    <li><b>창고 만들기 + 서랍 설계도 적용</b><br><span class="who">D1 데이터베이스를 만들고 표 여섯 개를 만들어요.</span></li>
+    <li class="me"><b>비밀 값 넣기</b><br><span class="who">관리자 설정용 비밀 코드(<code>SETUP_CODE</code>), 카카오 지도 키를 직접 입력해 주세요. 화면에 안 남게 제가 대신 보지 않아요.</span></li>
+    <li><b>임시 주소(workers.dev)에 먼저 올려서 시험</b><br><span class="who">진짜 주소를 건드리지 않고 안전하게 확인해요.</span></li>
+    <li class="me"><b>관리자 계정 만들기</b><br><span class="who"><code>/admin/setup</code>에서 직접 비밀번호를 정해 주세요.</span></li>
+    <li class="me"><b>카카오 지도에 새 주소 등록</b><br><span class="who"><code>https://jijokrealty.com</code>을 허용 도메인에 추가해요.</span></li>
+    <li class="me"><b>진짜 주소 <code>jijokrealty.com</code>을 새 사이트로 돌리기</b><br><span class="who">돌리기 전에 한 번 더 물어볼게요. GitHub Pages는 그 뒤에 끄고요.</span></li>
+    <li><b>문자 알림 연결</b><br><span class="who">고정 IP가 필요한 솔라피 대신 다른 방법(이메일, 텔레그램 등)을 같이 골라요.</span></li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap">비밀번호나 키 같은 비밀 값은 이 문서와 깃허브에 절대 넣지 않아요. 구조만 설명하는 문서예요.</div></footer>
+</body>
+</html>
