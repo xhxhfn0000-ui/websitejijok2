@@ -127,7 +127,7 @@
   .cta .a1 { background:#fff; color:#0f2f66; box-shadow:0 8px 22px rgba(0,20,60,.3); }
   .cta .a2 { border:1px solid rgba(255,255,255,.85); color:#fff; background:rgba(8,30,70,.25); }
   /* ===== 건물 입구를 통과해 로비로 들어가기 ===== */
-  #z4 { height:360vh; overflow:visible; }
+  #z4 { height:200vh; overflow:visible; }
   #z4::before, #z4::after { display:none; }
   .stage { position:sticky; top:0; height:100vh; height:100dvh; overflow:hidden; background:#2b62b3; }
   .stage::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(135deg,rgba(6,28,70,.5) 0%,rgba(6,28,70,.18) 28%,rgba(6,28,70,0) 48%); opacity:var(--out,1); }
@@ -459,6 +459,26 @@
     #z5 td { padding-top:clamp(9px,1.6vh,17px); padding-bottom:clamp(9px,1.6vh,17px); }
     #z5 .years button { padding-bottom:8px; }
   }
+  /* ===== 휴대폰: 화면 폭(vw)·높이(vh)에 비례해서 커지고 작아짐. 최소·최대만 제한 ===== */
+  @media (max-width:700px){
+    .nav { height:clamp(52px,8vh,68px); }
+    .nav .tel { display:none; }
+    .brand { gap:clamp(6px,2vw,9px); }
+    .brand svg { height:clamp(20px,7vw,30px); }
+    .brand span { font-size:clamp(13px,4vw,17px); letter-spacing:.02em; }
+    .copy { top:clamp(68px,10.5vh,92px); }
+    .kicker { font-size:clamp(10px,3vw,12px); }
+    .copy .headline { font-size:clamp(20px,6.4vw,30px); line-height:1.22; margin-top:4px; }
+    .desc { font-size:clamp(11px,3.2vw,13px); margin-top:clamp(5px,1.2vh,9px); }
+    .cta { margin-top:clamp(8px,1.6vh,14px); gap:8px; }
+    .cta a { padding:clamp(6px,1.1vh,9px) clamp(12px,4vw,17px); font-size:clamp(11px,3.2vw,13px); }
+    .search { padding:clamp(4px,1.6vw,7px); border-radius:clamp(12px,4vw,18px); bottom:clamp(10px,2.2vh,20px); width:calc(100% - clamp(20px,7vw,32px)); }
+    .search small { font-size:clamp(9px,2.6vw,11px); }
+    .search select, .search input { font-size:clamp(12px,3.7vw,15px); }
+    .search label, .search label:last-of-type { padding:clamp(3px,.8vh,6px) clamp(7px,2.6vw,11px); gap:1px; }
+    .search label:last-of-type { flex:1 1 100%; }
+    .search button { padding:clamp(8px,1.5vh,11px); font-size:clamp(12px,3.7vw,15px); border-radius:clamp(9px,3vw,12px); }
+  }
 </style>
 </head>
 <body>
@@ -746,11 +766,11 @@
       copy.style.opacity = sbar.style.opacity = out; stage.style.setProperty('--out', out);
       copy.style.visibility = sbar.style.visibility = out ? 'visible' : 'hidden';
       clouds.forEach(c => c.style.visibility = p > .25 ? 'hidden' : 'visible');
-      const l = ease(seg(p, .46, .62));
+      const l = ease(seg(p, .33, .49));
       lobby.style.opacity = l;
-      lobby.style.transform = `scale(${1.45 - .45 * ease(seg(p, .46, .86))})`;
-      flash.style.opacity = Math.max(0, 1 - Math.abs(p - .53) / .11) * .95;
-      const s = ease(seg(p, .52, .64)); // 로비가 보일 때 문구와 칸도 함께 등장
+      lobby.style.transform = `scale(${1.45 - .45 * ease(seg(p, .33, .73))})`;
+      flash.style.opacity = Math.max(0, 1 - Math.abs(p - .40) / .11) * .95;
+      const s = ease(seg(p, .39, .51)); // 로비가 보일 때 문구와 칸도 함께 등장
       inside.style.opacity = s; inside.style.visibility = s ? 'visible' : 'hidden';
       inside.style.transform = `translateY(${(1 - s) * 70}px)`;
       playStats(s > .6); // 다 보이면 숫자 올라가기 + 게이지 차오르기 시작
