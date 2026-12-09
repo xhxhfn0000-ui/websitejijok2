@@ -49,20 +49,25 @@ flowchart LR
     A["도구 설치<br>wrangler"] --> B["Cloudflare 로그인 승인"]
     B --> C["창고 만들기"]
     C --> D["임시 주소에 올리기"]
-    D --> E{"비밀 코드<br>넣었나?"}
-    E -->|No| F["비밀 코드 입력<br>직접"]
-    F --> E
-    E -->|Yes| G["관리자 계정 만들기<br>직접"]
-    G --> H["카카오 지도에<br>새 주소 등록"]
-    H --> I["진짜 주소로 연결<br>jijokrealty.com"]
-    I --> J(["문자 알림 방법 정하기"])
+    D --> E["비밀 코드 넣기"]
+    E --> F["관리자 계정 만들기"]
+    F --> G["카카오 지도 연결<br>도메인 등록 + JS 키"]
+    G --> H["사진 올리기 시험"]
+    H --> I["상담 신청 시험"]
+    I --> J["문자 알림 연결<br>솔라피 키 + 충전"]
+    J --> K["시험 매물 정리<br>진짜 매물 등록"]
+    K --> L["회사 소개 글 점검"]
+    L --> M["진짜 주소로 연결<br>jijokrealty.com"]
+    M --> N(["정리<br>main 합치기 · 옛 PHP 삭제"])
 
     classDef base fill:#ececff,stroke:#9b8fd4,color:#333,stroke-width:1.5px
     classDef done fill:#e3f4e8,stroke:#7bb88f,color:#2d4a37,stroke-width:1.5px
     classDef todo fill:#fdeedd,stroke:#e0a35e,color:#5a3b17,stroke-width:1.5px
-    class A,B,C,D done
-    class E,F,G,H,I,J todo
+    class A,B,C,D,E,F,G done
+    class H,I,J,K,L,M,N todo
 ```
+
+기준일 2026-12-09. 초록은 끝난 것이고, 주황은 남은 것이에요. 문자 알림은 솔라피 새 키를 만들고 잔액을 충전해야 해서 저녁에 하기로 했어요.
 
 ## 4. 사이트 안의 구성 (어디에 무엇이 있나)
 
@@ -73,12 +78,12 @@ flowchart TB
     CF --> W["서버 Worker<br>매물 주기 · 신청 받기 · 로그인 확인"]
     W --> DB[("창고 D1<br>매물 · 사진 · 상담 · 계정")]
     W -.-> K["카카오 지도"]
-    W -.-> M["문자 알림<br>방법 미정"]
+    W -.-> M["문자 알림<br>솔라피 연결 예정"]
 
     classDef base fill:#ececff,stroke:#9b8fd4,color:#333,stroke-width:1.5px
     classDef done fill:#e3f4e8,stroke:#7bb88f,color:#2d4a37,stroke-width:1.5px
     classDef todo fill:#fdeedd,stroke:#e0a35e,color:#5a3b17,stroke-width:1.5px
     class U base
-    class CF,S,W,DB done
-    class K,M todo
+    class CF,S,W,DB,K done
+    class M todo
 ```
